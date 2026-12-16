@@ -25,7 +25,9 @@ Sempre que surgir uma regra, definição ou planejamento novo nas conversas, atu
 - Acessibilidade: papéis ARIA, teclado (setas, Home/End, Esc) e foco visível como no DSGOV. Nada de identidade visual do gov.br.
 - **Uma entrada por pasta** (desde a 0.2.0): `src/lib/<pasta>/index.ts`, a linha `"./<pasta>"` nos `exports` de `projects/ui/package.json` e o `export * from '@linkless/ui/<pasta>'` em `src/public-api.ts`. Import entre pastas é sempre pelo pacote (`@linkless/ui/core`, nunca `../core/...`), senão o código (e o `LK_CONFIGURACAO`) sai duplicado em duas entradas. Só as pastas de formulário importam o `@angular/forms`.
 - Componente novo: entrada própria (acima), no catálogo (`projects/catalogo`) e no mapa do `README.md`.
-- Lógica pura (ordenar, paginar, filtrar) fica em arquivo `.ts` separado e tem teste.
+- Lógica pura (ordenar, paginar, filtrar, datas) fica em arquivo `.ts` separado e tem teste (as datas e horas em `core/datas.ts`).
+- **Painel que abre sob o campo** (calendário do `lk-data`, relógio do `lk-hora`): `popover="manual"` e `mostrarPainel()` (`core/painel.ts`), que põe o painel na camada de cima e o posiciona pela âncora. Assim ele não é cortado por modal nem por rolagem. Estilo base em `core/_painel.scss`.
+- Data e hora são **dois componentes** (`lk-data` e `lk-hora`), com o visual do Datetimepicker do DSGOV, sem flatpickr. O `lk-data-hora` (seletor nativo) continua para quem quiser o do navegador.
 
 ## Testes
 

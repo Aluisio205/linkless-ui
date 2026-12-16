@@ -113,8 +113,10 @@
     <section [id]="ancora('Data e hora')" class="secao">
       <h2>Data e hora <small>Datetimepicker</small></h2>
       <div class="pilha">
-        <lk-data-hora rotulo="Dia da prova" [(value)]="data" />
-        <lk-data-hora rotulo="Horário" modo="hora" [(value)]="hora" />
+        <lk-data rotulo="Dia da prova" [(value)]="data" ajuda="Digite ou abra o calendário (Alt+↓). Setas, PageUp/PageDown e Esc funcionam." />
+        <lk-hora rotulo="Horário" [passo]="5" [(value)]="hora" ajuda="Minutos de 5 em 5 nas setas." />
+        <lk-data rotulo="Inscrição (até hoje)" [maximo]="hoje" [(value)]="inscricao" />
+        <lk-data-hora rotulo="Nativo do navegador (lk-data-hora)" modo="data-hora" [(value)]="dataHora" />
       </div>
     </section>
 

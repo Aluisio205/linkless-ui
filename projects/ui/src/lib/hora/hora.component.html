@@ -1,0 +1,72 @@
+@if (rotulo()) {
+  <label class="rotulo" [for]="id()">{{ rotulo() }}@if (obrigatorio()) {<span class="obrigatorio" aria-hidden="true">*</span>}</label>
+}
+<div class="moldura" #moldura>
+  <input
+    #campo
+    class="nativo"
+    type="text"
+    inputmode="numeric"
+    autocomplete="off"
+    maxlength="5"
+    [id]="id()"
+    [value]="texto()"
+    [placeholder]="placeholder() ?? textos().exemploHora"
+    [disabled]="inativo()"
+    [required]="obrigatorio()"
+    [attr.aria-invalid]="estado() === 'erro' || null"
+    [attr.aria-describedby]="ajuda() ? id() + '-ajuda' : null"
+    (input)="digitar($event)"
+    (keydown)="teclarCampo($event)"
+  >
+  <button
+    type="button"
+    class="acao"
+    [disabled]="inativo()"
+    [attr.aria-label]="textos().abrirRelogio"
+    [attr.aria-expanded]="aberta()"
+    [attr.aria-controls]="idPainel()"
+    (click)="alternar()"
+  >
+    <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+  </button>
+</div>
+@if (aberta()) {
+  <div #painel class="painel" popover="manual" role="dialog" [id]="idPainel()" [attr.aria-label]="rotulo() || textos().abrirRelogio" (keydown)="teclarPainel($event)">
+    <div class="relogio">
+      @for (parte of ['hora', 'minuto']; track parte) {
+        @let nome = parte === 'hora' ? textos().hora : textos().minutos;
+        @if (parte === 'minuto') { <span class="separador" aria-hidden="true">:</span> }
+        <div class="coluna">
+          <button type="button" class="seta" tabindex="-1" [attr.aria-label]="textos().aumentar(nome)" (click)="ajustar($any(parte), 1)">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"></path></svg>
+          </button>
+          <input
+            class="parte"
+            type="text"
+            inputmode="numeric"
+            maxlength="2"
+            role="spinbutton"
+            [attr.aria-label]="nome"
+            [attr.aria-valuemin]="0"
+            [attr.aria-valuemax]="parte === 'hora' ? 23 : 59"
+            [attr.aria-valuenow]="+(parte === 'hora' ? partes().hora : partes().minuto)"
+            [value]="parte === 'hora' ? partes().hora : partes().minuto"
+            (focus)="$any($event.target).select()"
+            (input)="digitarParte($any(parte), $event)"
+            (keydown)="teclarParte($any(parte), $event)"
+          >
+          <button type="button" class="seta" tabindex="-1" [attr.aria-label]="textos().diminuir(nome)" (click)="ajustar($any(parte), -1)">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg>
+          </button>
+        </div>
+      }
+    </div>
+  </div>
+}
+@if (ajuda()) {
+  <span class="ajuda" [id]="id() + '-ajuda'">{{ ajuda() }}</span>
+}
+@if (mostraMensagem()) {
+  <lk-mensagem feedback [tipo]="estado() === 'erro' ? 'perigo' : $any(estado())">{{ mensagem() }}</lk-mensagem>
+}

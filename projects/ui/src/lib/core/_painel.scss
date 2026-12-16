@@ -1,0 +1,35 @@
+// Painel que abre sob o campo (calendário, relógio). Com popover, vai para a camada de cima e o JS o posiciona.
+.painel {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: var(--lk-z-dropdown);
+  box-sizing: border-box;
+  width: max-content;
+  max-width: calc(100vw - 16px);
+  margin: 0;
+  padding: var(--lk-espaco-3) var(--lk-espaco-4) var(--lk-espaco-4);
+  border: 1px solid var(--lk-borda);
+  border-radius: var(--lk-raio-md);
+  background: var(--lk-superficie);
+  color: var(--lk-texto);
+  box-shadow: var(--lk-sombra-forte);
+  font: var(--lk-tamanho-base) var(--lk-fonte);
+}
+.painel:popover-open { position: fixed; inset: auto; }
+.seta {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--lk-primaria);
+  cursor: pointer;
+}
+.seta:hover:not(:disabled) { background: var(--lk-superficie-2); }
+.seta:focus-visible { outline: none; box-shadow: var(--lk-foco); }
+.seta:disabled { opacity: .35; cursor: not-allowed; }

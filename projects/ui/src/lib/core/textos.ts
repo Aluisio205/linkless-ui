@@ -1,4 +1,5 @@
 import { InjectionToken, Signal, computed, inject, isSignal, signal } from '@angular/core';
+import type { LkOrdemData } from './datas';
 
 /** Idiomas que a lib traz prontos. */
 export type LkIdioma = 'pt-BR' | 'en';
@@ -55,7 +56,30 @@ export interface LkTextos {
   limpar: string;
   voceEstaAqui: string;
   mais: string;
+  /** Ordem do dia e do mês nas datas digitadas. */
+  formatoData: LkOrdemData;
+  exemploData: string;
+  exemploHora: string;
+  abrirCalendario: string;
+  mesAnterior: string;
+  proximoMes: string;
+  mes: string;
+  ano: string;
+  meses: string[];
+  /** Domingo primeiro. */
+  diasDaSemana: string[];
+  diasDaSemanaCurtos: string[];
+  dataPorExtenso: (dia: number, mes: number, ano: number) => string;
+  hoje: string;
+  abrirRelogio: string;
+  hora: string;
+  minutos: string;
+  aumentar: (parte: string) => string;
+  diminuir: (parte: string) => string;
 }
+
+const LK_MESES_PT = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
+const LK_MESES_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
 export const LK_TEXTOS_PT: LkTextos = {
   fechar: 'Fechar',
@@ -107,7 +131,25 @@ export const LK_TEXTOS_PT: LkTextos = {
   ocultarSenha: 'Ocultar senha',
   limpar: 'Limpar',
   voceEstaAqui: 'Você está aqui',
-  mais: 'Mais'
+  mais: 'Mais',
+  formatoData: 'dma',
+  exemploData: 'dd/mm/aaaa',
+  exemploHora: 'hh:mm',
+  abrirCalendario: 'Abrir o calendário',
+  mesAnterior: 'Mês anterior',
+  proximoMes: 'Próximo mês',
+  mes: 'Mês',
+  ano: 'Ano',
+  meses: LK_MESES_PT,
+  diasDaSemana: ['Domingo', 'Segunda-feira', 'Terça-feira', 'Quarta-feira', 'Quinta-feira', 'Sexta-feira', 'Sábado'],
+  diasDaSemanaCurtos: ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'],
+  dataPorExtenso: (d, m, a) => `${d} de ${LK_MESES_PT[m - 1].toLowerCase()} de ${a}`,
+  hoje: 'hoje',
+  abrirRelogio: 'Escolher a hora',
+  hora: 'Hora',
+  minutos: 'Minutos',
+  aumentar: (p) => `Aumentar ${p.toLowerCase()}`,
+  diminuir: (p) => `Diminuir ${p.toLowerCase()}`
 };
 
 export const LK_TEXTOS_EN: LkTextos = {
@@ -160,7 +202,25 @@ export const LK_TEXTOS_EN: LkTextos = {
   ocultarSenha: 'Hide password',
   limpar: 'Clear',
   voceEstaAqui: 'You are here',
-  mais: 'More'
+  mais: 'More',
+  formatoData: 'mda',
+  exemploData: 'mm/dd/yyyy',
+  exemploHora: 'hh:mm',
+  abrirCalendario: 'Open calendar',
+  mesAnterior: 'Previous month',
+  proximoMes: 'Next month',
+  mes: 'Month',
+  ano: 'Year',
+  meses: LK_MESES_EN,
+  diasDaSemana: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+  diasDaSemanaCurtos: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+  dataPorExtenso: (d, m, a) => `${LK_MESES_EN[m - 1]} ${d}, ${a}`,
+  hoje: 'today',
+  abrirRelogio: 'Choose the time',
+  hora: 'Hour',
+  minutos: 'Minutes',
+  aumentar: (p) => `Increase ${p.toLowerCase()}`,
+  diminuir: (p) => `Decrease ${p.toLowerCase()}`
 };
 
 /** Configuração da lib: idioma (fixo ou um signal, para trocar em tempo real) e textos próprios por cima. */

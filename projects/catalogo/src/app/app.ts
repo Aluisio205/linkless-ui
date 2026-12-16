@@ -3,9 +3,10 @@ import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import {
   LkAba, LkAbas, LkAcordeao, LkAcordeaoItem, LkAreaDeTexto, LkAssistente, LkAssistentePasso, LkAvatar, LkAvisoDeCookies,
   LkBotao, LkBotaoMagico, LkCabecalho, LkCaixaDeSelecao, LkCampo, LkCarregamento, LkCarrossel, LkCarrosselSlide, LkCartao,
-  LkCelula, LkColuna, LkDataHora, LkDica, LkDivisor, LkEntrar, LkEnvio, LkGrupoRadio, LkInterruptor, LkItem, LkLinksDeAtalho,
+  LkCelula, LkColuna, LkData, LkDataHora, LkDica, LkDivisor, LkEntrar, LkEnvio, LkGrupoRadio, LkHora, LkInterruptor, LkItem, LkLinksDeAtalho,
   LkLista, LkMenu, LkMenuItem, LkMensagem, LkModal, LkNotificacao, LkNotificacaoItem, LkOpcao, LkPaginacao, LkPasso, LkPassos,
-  LkRadio, LkRodape, LkRodapeColuna, LkSelecao, LkSobreposicao, LkTabela, LkTag, LkTrilha, LkTrilhaItem, LkUsuario
+  LkRadio, LkRodape, LkRodapeColuna, LkSelecao, LkSobreposicao, LkTabela, LkTag, LkTrilha, LkTrilhaItem, LkUsuario,
+  hojeIso
 } from '@linkless/ui';
 import { idiomaDoCatalogo } from './preferencias';
 
@@ -23,7 +24,7 @@ interface Bloco {
     ReactiveFormsModule,
     LkAba, LkAbas, LkAcordeao, LkAcordeaoItem, LkAreaDeTexto, LkAssistente, LkAssistentePasso, LkAvatar, LkAvisoDeCookies,
     LkBotao, LkBotaoMagico, LkCabecalho, LkCaixaDeSelecao, LkCampo, LkCarregamento, LkCarrossel, LkCarrosselSlide, LkCartao,
-    LkCelula, LkDataHora, LkDica, LkDivisor, LkEntrar, LkEnvio, LkGrupoRadio, LkInterruptor, LkItem, LkLinksDeAtalho, LkLista,
+    LkCelula, LkData, LkDataHora, LkDica, LkDivisor, LkEntrar, LkEnvio, LkGrupoRadio, LkHora, LkInterruptor, LkItem, LkLinksDeAtalho, LkLista,
     LkMenu, LkMensagem, LkModal, LkNotificacao, LkPaginacao, LkPassos, LkRadio, LkRodape, LkSelecao, LkSobreposicao, LkTabela,
     LkTag, LkTrilha
   ],
@@ -53,6 +54,9 @@ export class App {
   readonly desconta = signal(true);
   readonly data = signal('2027-03-15');
   readonly hora = signal('08:30');
+  readonly hoje = hojeIso();
+  readonly inscricao = signal('');
+  readonly dataHora = signal('2027-03-15T08:30');
   readonly obs = signal('');
   readonly arquivos = signal<File[]>([]);
   readonly etapaValida = signal(true);

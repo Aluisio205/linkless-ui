@@ -1,0 +1,25 @@
+@use '../campo/campo-moldura';
+@use '../core/painel';
+
+:host { position: relative; }
+.moldura > .acao { color: var(--lk-primaria); }
+:host(.aberta) .moldura { border-color: var(--lk-primaria); }
+
+.painel { padding: var(--lk-espaco-3) var(--lk-espaco-6); }
+.relogio { display: flex; align-items: center; justify-content: center; gap: var(--lk-espaco-3); }
+.coluna { display: flex; flex-direction: column; align-items: center; gap: var(--lk-espaco-1); }
+.parte {
+  width: 64px;
+  height: var(--lk-altura-lg);
+  padding: 0;
+  border: 1px solid var(--lk-borda-forte);
+  border-radius: var(--lk-raio-sm);
+  background: var(--lk-superficie);
+  color: var(--lk-texto);
+  font: var(--lk-peso-medio) var(--lk-tamanho-xl) var(--lk-fonte);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.parte:hover { border-color: var(--lk-primaria); }
+.parte:focus { outline: none; border-color: var(--lk-primaria); box-shadow: var(--lk-foco); }
+.separador { font: var(--lk-peso-forte) var(--lk-tamanho-xl) var(--lk-fonte); color: var(--lk-texto-2); }

@@ -55,7 +55,7 @@ A entrada principal (`@linkless/ui`) continua exportando tudo.
 <lk-modal titulo="Confirmar" [(aberta)]="aberta">Tem certeza?</lk-modal>
 ```
 
-Os campos (`lk-campo`, `lk-selecao`, `lk-caixa-de-selecao`, `lk-grupo-radio`, `lk-interruptor`, `lk-data-hora`, `lk-area-de-texto`) aceitam `[(value)]`, `formControl` e `ngModel`.
+Os campos (`lk-campo`, `lk-selecao`, `lk-caixa-de-selecao`, `lk-grupo-radio`, `lk-interruptor`, `lk-data`, `lk-hora`, `lk-data-hora`, `lk-area-de-texto`) aceitam `[(value)]`, `formControl` e `ngModel`.
 
 ## Temas
 
@@ -78,7 +78,7 @@ Para criar a sua marca, basta redefinir as variáveis `--lk-primaria`, `--lk-des
 | Checkbox | `lk-caixa-de-selecao` |
 | Collapse / Accordion | `lk-acordeao`, `lk-acordeao-item` |
 | Cookiebar | `lk-aviso-de-cookies` |
-| Datetimepicker | `lk-data-hora` |
+| Datetimepicker | `lk-data` (calendário próprio, máscara dd/mm/aaaa), `lk-hora` (hh:mm, setas, `passo`) e `lk-data-hora` (seletor nativo do navegador) |
 | Divider | `lk-divisor` |
 | Footer | `lk-rodape` |
 | Header | `lk-cabecalho` |
