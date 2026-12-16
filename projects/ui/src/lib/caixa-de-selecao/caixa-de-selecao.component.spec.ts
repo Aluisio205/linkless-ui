@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
-import { LkInterruptor } from '../interruptor/interruptor.component';
+import { LkInterruptor } from '@linkless/ui/interruptor';
 import { LkCaixaDeSelecao } from './caixa-de-selecao.component';
 
 @Component({

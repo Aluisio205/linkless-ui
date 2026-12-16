@@ -1,7 +1,7 @@
 import { booleanAttribute, ChangeDetectionStrategy, Component, computed, contentChildren, input, model, TemplateRef } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
-import { LkCarregamento } from '../carregamento/carregamento.component';
-import { injetarTextos } from '../core/textos';
+import { LkCarregamento } from '@linkless/ui/carregamento';
+import { injetarTextos } from '@linkless/ui/core';
 import { LkCelula, LkColuna, LkOrdem, ordenarLinhas, proximaOrdem } from './coluna';
 
 /**

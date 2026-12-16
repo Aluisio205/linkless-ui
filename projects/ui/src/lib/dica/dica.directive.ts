@@ -1,5 +1,5 @@
 import { ApplicationRef, ComponentRef, Directive, ElementRef, EnvironmentInjector, OnDestroy, createComponent, inject, input } from '@angular/core';
-import { lkId } from '../core/ids';
+import { lkId } from '@linkless/ui/core';
 import { LkDicaBalao } from './dica.component';
 
 export type LkDicaPosicao = 'cima' | 'baixo' | 'esquerda' | 'direita';

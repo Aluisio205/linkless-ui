@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { injetarTextos } from '../core/textos';
+import { injetarTextos } from '@linkless/ui/core';
 
 /** Um passo da trilha: com `rota` (routerLink) ou `href`; o último é a página atual. */
 export interface LkTrilhaItem {

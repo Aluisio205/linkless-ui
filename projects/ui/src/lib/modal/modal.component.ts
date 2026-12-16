@@ -1,6 +1,6 @@
 import { booleanAttribute, ChangeDetectionStrategy, Component, computed, effect, ElementRef, input, model, output, viewChild } from '@angular/core';
-import { lkId } from '../core/ids';
-import { injetarTextos } from '../core/textos';
+import { lkId } from '@linkless/ui/core';
+import { injetarTextos } from '@linkless/ui/core';
 
 /**
  * Modal (DSGOV: Modal). Usa o `<dialog>` nativo: prende o foco, fecha no Esc e devolve o foco a quem abriu.

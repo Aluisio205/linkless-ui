@@ -1,6 +1,6 @@
 import { booleanAttribute, ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { injetarTextos } from '../core/textos';
-import { LkCarregamento } from '../carregamento/carregamento.component';
+import { injetarTextos } from '@linkless/ui/core';
+import { LkCarregamento } from '@linkless/ui/carregamento';
 
 export type LkBotaoVariante = 'primario' | 'secundario' | 'terciario' | 'perigo' | 'destaque';
 

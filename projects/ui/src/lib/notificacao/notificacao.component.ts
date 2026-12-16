@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
-import { injetarTextos } from '../core/textos';
+import { injetarTextos } from '@linkless/ui/core';
 
 export interface LkNotificacaoItem {
   id: string | number;

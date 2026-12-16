@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, ElementRef, inject, input, output, signal } from '@angular/core';
-import { LkAvatar } from '../avatar/avatar.component';
-import { lkId } from '../core/ids';
-import { injetarTextos } from '../core/textos';
+import { LkAvatar } from '@linkless/ui/avatar';
+import { lkId } from '@linkless/ui/core';
+import { injetarTextos } from '@linkless/ui/core';
 
 export interface LkUsuario {
   nome: string;

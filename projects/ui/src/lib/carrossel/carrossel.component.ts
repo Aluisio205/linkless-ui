@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, ElementRef, computed, contentChildren, effect, input, model, signal, viewChild } from '@angular/core';
-import { injetarTextos } from '../core/textos';
+import { injetarTextos } from '@linkless/ui/core';
 import { LkCarrosselSlide } from './carrossel-slide.component';
 
 /**

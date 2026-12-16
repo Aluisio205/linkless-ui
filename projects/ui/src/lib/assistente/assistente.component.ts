@@ -1,7 +1,7 @@
 import { booleanAttribute, ChangeDetectionStrategy, Component, computed, contentChildren, effect, input, model, output } from '@angular/core';
-import { LkBotao } from '../botao/botao.component';
-import { injetarTextos } from '../core/textos';
-import { LkPasso, LkPassos } from '../passos/passos.component';
+import { LkBotao } from '@linkless/ui/botao';
+import { injetarTextos } from '@linkless/ui/core';
+import { LkPasso, LkPassos } from '@linkless/ui/passos';
 import { LkAssistentePasso } from './assistente-passo.component';
 
 /**

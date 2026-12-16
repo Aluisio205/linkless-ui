@@ -1,5 +1,5 @@
 import { booleanAttribute, ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
-import { lkId } from '../core/ids';
+import { lkId } from '@linkless/ui/core';
 import { LkGrupoRadio } from './grupo-radio.component';
 
 /** Uma opção do `lk-grupo-radio`. */

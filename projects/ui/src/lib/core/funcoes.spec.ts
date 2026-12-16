@@ -1,9 +1,9 @@
-import { iniciais } from '../avatar/avatar.component';
-import { posicionarDica } from '../dica/dica.directive';
-import { conferirArquivo, tamanhoLegivel } from '../envio/arquivos';
-import { paginasVisiveis, totalDePaginas } from '../paginacao/paginas';
-import { filtrarOpcoes, normalizar, proximoHabilitado } from '../selecao/opcoes';
-import { ordenarLinhas, proximaOrdem } from '../tabela/coluna';
+import { iniciais } from '@linkless/ui/avatar';
+import { posicionarDica } from '@linkless/ui/dica';
+import { conferirArquivo, tamanhoLegivel } from '@linkless/ui/envio';
+import { paginasVisiveis, totalDePaginas } from '@linkless/ui/paginacao';
+import { filtrarOpcoes, normalizar, proximoHabilitado } from '@linkless/ui/selecao';
+import { ordenarLinhas, proximaOrdem } from '@linkless/ui/tabela';
 
 describe('iniciais', () => {
   it('pega o primeiro e o último nome', () => {

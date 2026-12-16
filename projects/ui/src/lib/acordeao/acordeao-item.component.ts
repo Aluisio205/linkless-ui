@@ -1,5 +1,5 @@
 import { booleanAttribute, ChangeDetectionStrategy, Component, DestroyRef, inject, input, model } from '@angular/core';
-import { lkId } from '../core/ids';
+import { lkId } from '@linkless/ui/core';
 import { LkAcordeao } from './acordeao.component';
 
 /** Um painel do `lk-acordeao`: título clicável e conteúdo que abre e fecha (`[(aberto)]`). */

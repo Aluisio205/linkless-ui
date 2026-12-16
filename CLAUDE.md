@@ -23,7 +23,8 @@ Sempre que surgir uma regra, definição ou planejamento novo nas conversas, atu
 - Nenhum texto fixo na interface: entra em `LkTextos` (`core/textos.ts`) em português e inglês.
 - Cores, espaços e raios só pelos tokens `--lk-*` de `projects/ui/styles/linkless-ui.css`. Token novo entra nas quatro variações (Petróleo claro/escuro e reserva claro/escuro).
 - Acessibilidade: papéis ARIA, teclado (setas, Home/End, Esc) e foco visível como no DSGOV. Nada de identidade visual do gov.br.
-- Componente novo: exportar em `src/public-api.ts`, mostrar no catálogo (`projects/catalogo`) e pôr no mapa do `README.md`.
+- **Uma entrada por pasta** (desde a 0.2.0): `src/lib/<pasta>/index.ts`, a linha `"./<pasta>"` nos `exports` de `projects/ui/package.json` e o `export * from '@linkless/ui/<pasta>'` em `src/public-api.ts`. Import entre pastas é sempre pelo pacote (`@linkless/ui/core`, nunca `../core/...`), senão o código (e o `LK_CONFIGURACAO`) sai duplicado em duas entradas. Só as pastas de formulário importam o `@angular/forms`.
+- Componente novo: entrada própria (acima), no catálogo (`projects/catalogo`) e no mapa do `README.md`.
 - Lógica pura (ordenar, paginar, filtrar) fica em arquivo `.ts` separado e tem teste.
 
 ## Testes

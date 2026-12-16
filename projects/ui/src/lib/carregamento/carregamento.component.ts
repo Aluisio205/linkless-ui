@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { injetarTextos } from '../core/textos';
+import { injetarTextos } from '@linkless/ui/core';
 
 /**
  * Carregamento (DSGOV: Loading). Sem `progresso`, gira (indeterminado); com `progresso` (0 a 100), mostra a porcentagem.

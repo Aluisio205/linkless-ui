@@ -1,5 +1,5 @@
 import { booleanAttribute, ChangeDetectionStrategy, Component, input, output } from '@angular/core';
-import { injetarTextos } from '../core/textos';
+import { injetarTextos } from '@linkless/ui/core';
 
 export type LkTagVariante = 'neutra' | 'primaria' | 'destaque' | 'sucesso' | 'aviso' | 'perigo' | 'info';
 

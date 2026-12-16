@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { LkBotao } from '../botao/botao.component';
+import { LkBotao } from '@linkless/ui/botao';
 import { LkMensagem } from './mensagem.component';
 
 @Component({

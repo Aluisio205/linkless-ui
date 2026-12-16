@@ -1,9 +1,9 @@
 import { booleanAttribute, ChangeDetectionStrategy, Component, computed, effect, ElementRef, forwardRef, inject, input, signal, viewChild } from '@angular/core';
 import { NG_VALUE_ACCESSOR } from '@angular/forms';
-import { LkControle, LkEstado } from '../core/controle';
-import { lkId } from '../core/ids';
-import { injetarTextos } from '../core/textos';
-import { LkMensagem } from '../mensagem/mensagem.component';
+import { LkControle, LkEstado } from '@linkless/ui/core';
+import { lkId } from '@linkless/ui/core';
+import { injetarTextos } from '@linkless/ui/core';
+import { LkMensagem } from '@linkless/ui/mensagem';
 import { LkOpcao, filtrarOpcoes, proximoHabilitado } from './opcoes';
 
 /**

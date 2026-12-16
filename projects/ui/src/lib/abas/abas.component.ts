@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, contentChildren, effect, input, model } from '@angular/core';
-import { lkId } from '../core/ids';
+import { lkId } from '@linkless/ui/core';
 import { LkAba } from './aba.component';
 
 /**

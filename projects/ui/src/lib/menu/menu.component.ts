@@ -1,8 +1,8 @@
 import { booleanAttribute, ChangeDetectionStrategy, Component, input, model, signal } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { RouterLink, RouterLinkActive } from '@angular/router';
-import { injetarTextos } from '../core/textos';
-import { LkSobreposicao } from '../sobreposicao/sobreposicao.component';
+import { injetarTextos } from '@linkless/ui/core';
+import { LkSobreposicao } from '@linkless/ui/sobreposicao';
 
 export interface LkMenuItem {
   rotulo: string;

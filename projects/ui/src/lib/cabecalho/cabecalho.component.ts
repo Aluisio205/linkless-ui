@@ -1,5 +1,5 @@
 import { booleanAttribute, ChangeDetectionStrategy, Component, input, output, signal } from '@angular/core';
-import { injetarTextos } from '../core/textos';
+import { injetarTextos } from '@linkless/ui/core';
 
 /**
  * Cabeçalho (DSGOV: Header): marca (`lkCabecalhoMarca`), título do sistema, ações à direita (`lkCabecalhoAcoes`)

@@ -1,6 +1,6 @@
 import { booleanAttribute, ChangeDetectionStrategy, Component, input, model, output } from '@angular/core';
-import { LkBotao } from '../botao/botao.component';
-import { injetarTextos } from '../core/textos';
+import { LkBotao } from '@linkless/ui/botao';
+import { injetarTextos } from '@linkless/ui/core';
 
 /**
  * Aviso de cookies (DSGOV: Cookiebar): barra fixa embaixo com o texto e os botões. Guardar a escolha é da aplicação

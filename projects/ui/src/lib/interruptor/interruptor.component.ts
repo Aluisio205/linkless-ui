@@ -1,7 +1,7 @@
 import { booleanAttribute, ChangeDetectionStrategy, Component, computed, forwardRef, input } from '@angular/core';
 import { NG_VALUE_ACCESSOR } from '@angular/forms';
-import { LkControle } from '../core/controle';
-import { lkId } from '../core/ids';
+import { LkControle } from '@linkless/ui/core';
+import { lkId } from '@linkless/ui/core';
 
 /** Interruptor (DSGOV: Switch): liga e desliga na hora, sem botão de salvar. */
 @Component({

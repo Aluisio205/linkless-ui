@@ -1,8 +1,8 @@
 import { booleanAttribute, ChangeDetectionStrategy, Component, computed, forwardRef, input } from '@angular/core';
 import { NG_VALUE_ACCESSOR } from '@angular/forms';
-import { LkControle, LkEstado } from '../core/controle';
-import { lkId } from '../core/ids';
-import { LkMensagem } from '../mensagem/mensagem.component';
+import { LkControle, LkEstado } from '@linkless/ui/core';
+import { lkId } from '@linkless/ui/core';
+import { LkMensagem } from '@linkless/ui/mensagem';
 
 /**
  * Data e hora (DSGOV: Datetimepicker). Usa o seletor nativo do navegador e do celular (acessível e no idioma do aparelho).

@@ -1,7 +1,7 @@
 import { booleanAttribute, ChangeDetectionStrategy, Component, computed, input, model, output, signal } from '@angular/core';
-import { lkId } from '../core/ids';
-import { injetarTextos } from '../core/textos';
-import { LkMensagem } from '../mensagem/mensagem.component';
+import { lkId } from '@linkless/ui/core';
+import { injetarTextos } from '@linkless/ui/core';
+import { LkMensagem } from '@linkless/ui/mensagem';
 import { conferirArquivo, tamanhoLegivel } from './arquivos';
 
 /**

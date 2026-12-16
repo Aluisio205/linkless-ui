@@ -1,13 +1,27 @@
 {
   "name": "@linkless/ui",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Componentes Angular do Linkless, baseados no Padrão Digital de Governo (DSGOV), com identidade própria, tema claro e escuro e textos em português e inglês.",
   "license": "MIT",
   "author": "Linkless",
   "homepage": "https://github.com/Aluisio205/linkless-ui#readme",
-  "repository": { "type": "git", "url": "git+https://github.com/Aluisio205/linkless-ui.git" },
-  "bugs": { "url": "https://github.com/Aluisio205/linkless-ui/issues" },
-  "keywords": ["angular", "componentes", "design-system", "dsgov", "gov.br", "ui", "acessibilidade", "pt-br"],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Aluisio205/linkless-ui.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Aluisio205/linkless-ui/issues"
+  },
+  "keywords": [
+    "angular",
+    "componentes",
+    "design-system",
+    "dsgov",
+    "gov.br",
+    "ui",
+    "acessibilidade",
+    "pt-br"
+  ],
   "peerDependencies": {
     "@angular/common": "^22.0.0",
     "@angular/core": "^22.0.0",
@@ -17,10 +31,52 @@
   "dependencies": {
     "tslib": "^2.3.0"
   },
-  "sideEffects": ["*.css"],
-  "publishConfig": { "access": "public", "provenance": true },
+  "sideEffects": [
+    "*.css"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
   "exports": {
     ".": "./src/public-api.ts",
+    "./abas": "./src/lib/abas/index.ts",
+    "./acordeao": "./src/lib/acordeao/index.ts",
+    "./area-de-texto": "./src/lib/area-de-texto/index.ts",
+    "./assistente": "./src/lib/assistente/index.ts",
+    "./avatar": "./src/lib/avatar/index.ts",
+    "./aviso-de-cookies": "./src/lib/aviso-de-cookies/index.ts",
+    "./botao": "./src/lib/botao/index.ts",
+    "./botao-magico": "./src/lib/botao-magico/index.ts",
+    "./cabecalho": "./src/lib/cabecalho/index.ts",
+    "./caixa-de-selecao": "./src/lib/caixa-de-selecao/index.ts",
+    "./campo": "./src/lib/campo/index.ts",
+    "./carregamento": "./src/lib/carregamento/index.ts",
+    "./carrossel": "./src/lib/carrossel/index.ts",
+    "./cartao": "./src/lib/cartao/index.ts",
+    "./core": "./src/lib/core/index.ts",
+    "./data-hora": "./src/lib/data-hora/index.ts",
+    "./dica": "./src/lib/dica/index.ts",
+    "./divisor": "./src/lib/divisor/index.ts",
+    "./entrar": "./src/lib/entrar/index.ts",
+    "./envio": "./src/lib/envio/index.ts",
+    "./interruptor": "./src/lib/interruptor/index.ts",
+    "./item": "./src/lib/item/index.ts",
+    "./links-de-atalho": "./src/lib/links-de-atalho/index.ts",
+    "./lista": "./src/lib/lista/index.ts",
+    "./mensagem": "./src/lib/mensagem/index.ts",
+    "./menu": "./src/lib/menu/index.ts",
+    "./modal": "./src/lib/modal/index.ts",
+    "./notificacao": "./src/lib/notificacao/index.ts",
+    "./paginacao": "./src/lib/paginacao/index.ts",
+    "./passos": "./src/lib/passos/index.ts",
+    "./radio": "./src/lib/radio/index.ts",
+    "./rodape": "./src/lib/rodape/index.ts",
+    "./selecao": "./src/lib/selecao/index.ts",
+    "./sobreposicao": "./src/lib/sobreposicao/index.ts",
+    "./tabela": "./src/lib/tabela/index.ts",
+    "./tag": "./src/lib/tag/index.ts",
+    "./trilha": "./src/lib/trilha/index.ts",
     "./styles/*": "./styles/*"
   }
 }

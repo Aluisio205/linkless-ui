@@ -38,9 +38,16 @@ export const appConfig = {
 
 ## Uso
 
+Cada componente tem a sua entrada (`@linkless/ui/<pasta>`): importe dela, para o bundle levar só o que a tela usa. Só os campos de formulário puxam o `@angular/forms`.
+
 ```ts
-import { LkBotao, LkCampo, LkModal } from '@linkless/ui';
+import { LkBotao } from '@linkless/ui/botao';
+import { LkCampo } from '@linkless/ui/campo';
+import { LkModal } from '@linkless/ui/modal';
+import { provideLinklessUi } from '@linkless/ui/core';
 ```
+
+A entrada principal (`@linkless/ui`) continua exportando tudo.
 
 ```html
 <lk-campo rotulo="E-mail" tipo="email" [formControl]="email" />
