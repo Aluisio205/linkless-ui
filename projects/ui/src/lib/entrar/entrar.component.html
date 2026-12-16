@@ -1,0 +1,22 @@
+@if (usuario(); as u) {
+  <button type="button" class="conta" aria-haspopup="menu" [attr.aria-expanded]="aberto()" [attr.aria-controls]="id" (click)="aberto.set(!aberto())">
+    <lk-avatar tamanho="pequeno" [nome]="u.nome" [imagem]="u.imagem ?? null" />
+    <span class="nome">{{ u.nome }}</span>
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg>
+  </button>
+  @if (aberto()) {
+    <div class="painel" [id]="id">
+      <div class="quem">
+        <strong>{{ u.nome }}</strong>
+        @if (u.email) { <span>{{ u.email }}</span> }
+      </div>
+      <div class="itens" (click)="aberto.set(false)"><ng-content /></div>
+      <button type="button" class="sair" (click)="sairDaConta()">{{ textos().sair }}</button>
+    </div>
+  }
+} @else {
+  <button type="button" class="botao-entrar" (click)="entrar.emit()">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"></path></svg>
+    {{ textoEntrar() ?? textos().entrar }}
+  </button>
+}

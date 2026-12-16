@@ -1,0 +1,22 @@
+:host {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: var(--lk-raio-pill);
+  font: var(--lk-peso-forte) var(--lk-tamanho-xs) var(--lk-fonte);
+  white-space: nowrap;
+  background: var(--lk-superficie-2);
+  color: var(--lk-texto-2);
+}
+:host(.primaria) { background: var(--lk-primaria-suave); color: var(--lk-primaria); }
+:host(.destaque) { background: var(--lk-destaque-suave); color: var(--lk-texto); }
+:host(.sucesso) { background: var(--lk-sucesso-suave); color: var(--lk-sucesso); }
+:host(.aviso) { background: var(--lk-aviso-suave); color: var(--lk-aviso); }
+:host(.perigo) { background: var(--lk-perigo-suave); color: var(--lk-perigo); }
+:host(.info) { background: var(--lk-info-suave); color: var(--lk-info); }
+.remover { display: grid; place-items: center; width: 18px; height: 18px; margin-right: -4px; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; opacity: .7; }
+.remover:hover { opacity: 1; background: rgb(0 0 0 / 8%); }
+.remover:focus-visible { outline: none; box-shadow: var(--lk-foco); }
+.remover svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; }

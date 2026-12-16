@@ -1,0 +1,7 @@
+@if (valor() !== null) {
+  <span class="anel" role="progressbar" aria-valuemin="0" aria-valuemax="100" [attr.aria-valuenow]="valor()" [attr.aria-label]="texto()" [style.--progresso]="valor()">
+    <span class="valor">{{ valor() }}%</span>
+  </span>
+} @else {
+  <span class="giro" role="progressbar" [attr.aria-label]="texto()"></span>
+}

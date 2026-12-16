@@ -1,0 +1,27 @@
+<div class="topo">
+  <div class="marca"><ng-content select="[lkRodapeMarca]" /></div>
+  @if (colunas().length) {
+    <nav class="colunas">
+      @for (c of colunas(); track c.titulo) {
+        <div class="coluna">
+          <h2>{{ c.titulo }}</h2>
+          <ul>
+            @for (l of c.links; track l.rotulo) {
+              <li>
+                @if (l.rota) {
+                  <a [routerLink]="l.rota">{{ l.rotulo }}</a>
+                } @else {
+                  <a [href]="l.href">{{ l.rotulo }}</a>
+                }
+              </li>
+            }
+          </ul>
+        </div>
+      }
+    </nav>
+  }
+</div>
+<div class="final">
+  <div class="legal"><ng-content /></div>
+  <div class="redes"><ng-content select="[lkRodapeRedes]" /></div>
+</div>

@@ -1,0 +1,5 @@
+:host { display: flex; align-items: center; gap: var(--lk-espaco-3); color: var(--lk-texto-3); font-size: var(--lk-tamanho-sm); }
+:host(.horizontal) { width: 100%; margin: var(--lk-espaco-4) 0; }
+:host(.horizontal)::before, :host(.horizontal)::after { content: ''; flex: 1; height: 1px; background: var(--lk-borda); }
+:host(.horizontal:not(:has(span)))::after { display: none; }
+:host(.vertical) { align-self: stretch; width: 1px; min-height: 1em; margin: 0 var(--lk-espaco-3); background: var(--lk-borda); }

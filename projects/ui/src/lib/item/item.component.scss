@@ -1,0 +1,11 @@
+:host { display: flex; align-items: center; gap: var(--lk-espaco-3); min-height: 56px; padding: var(--lk-espaco-2) var(--lk-espaco-3); color: var(--lk-texto); font: var(--lk-tamanho-base) var(--lk-fonte); }
+:host(.compacto) { min-height: 40px; padding-block: 4px; }
+:host(.clicavel) { cursor: pointer; border-radius: var(--lk-raio-md); transition: background var(--lk-duracao); }
+:host(.clicavel:hover) { background: var(--lk-superficie-2); }
+:host(.clicavel:focus-within) { box-shadow: var(--lk-foco); }
+:host(.selecionado) { background: var(--lk-primaria-suave); box-shadow: inset 3px 0 0 var(--lk-primaria); }
+:host(.desabilitado) { opacity: .5; pointer-events: none; }
+.textos { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.titulo { font-weight: var(--lk-peso-forte); overflow: hidden; text-overflow: ellipsis; }
+.descricao { color: var(--lk-texto-3); font-size: var(--lk-tamanho-sm); }
+::ng-deep [lkItemFim] { margin-left: auto; flex: none; }

@@ -1,0 +1,2 @@
+:host { display: block; overflow: hidden; border: 1px solid var(--lk-borda); border-radius: var(--lk-raio-lg); background: var(--lk-superficie); }
+:host ::ng-deep > lk-acordeao-item + lk-acordeao-item { border-top: 1px solid var(--lk-borda); }

@@ -1,0 +1,86 @@
+@if (rotulo()) {
+  <label class="rotulo" [id]="id() + '-rotulo'" [for]="id()">{{ rotulo() }}@if (obrigatorio()) {<span class="obrigatorio" aria-hidden="true">*</span>}</label>
+}
+<div class="caixa" (keydown)="teclar($event)">
+  <button
+    #gatilho
+    type="button"
+    class="moldura gatilho"
+    role="combobox"
+    [id]="id()"
+    [disabled]="inativo()"
+    aria-haspopup="listbox"
+    [attr.aria-expanded]="aberta()"
+    [attr.aria-controls]="idLista()"
+    [attr.aria-activedescendant]="aberta() && !busca() && ativo() >= 0 ? idOpcao(ativo()) : null"
+    [attr.aria-invalid]="estado() === 'erro' || null"
+    [attr.aria-required]="obrigatorio() || null"
+    (click)="alternar()"
+  >
+    <span class="valor" [class.vazio]="!resumo()">{{ resumo() || placeholder() || textos().selecione }}</span>
+    <svg class="seta" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg>
+  </button>
+  @if (aberta()) {
+    <div class="painel">
+      @if (busca()) {
+        <div class="busca">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+          <input
+            #campoBusca
+            type="search"
+            [value]="termo()"
+            [attr.aria-label]="textos().buscar"
+            role="combobox"
+            aria-autocomplete="list"
+            aria-expanded="true"
+            [attr.aria-controls]="idLista()"
+            [attr.aria-activedescendant]="ativo() >= 0 ? idOpcao(ativo()) : null"
+            (input)="buscar($event)"
+          >
+        </div>
+      }
+      @if (multiplo() && visiveis().length > 1) {
+        <button type="button" class="opcao todos" [class.marcada]="todosMarcados()" (click)="marcarTodos()">
+          <span class="marca" aria-hidden="true"></span>{{ textos().selecionarTodos }}
+        </button>
+      }
+      <ul role="listbox" [id]="idLista()" [attr.aria-multiselectable]="multiplo() || null" [attr.aria-labelledby]="rotulo() ? id() + '-rotulo' : null">
+        @for (o of visiveis(); track $index; let i = $index) {
+          <li
+            role="option"
+            class="opcao"
+            [id]="idOpcao(i)"
+            [class.ativa]="i === ativo()"
+            [class.marcada]="marcada(o)"
+            [class.multiplo]="multiplo()"
+            [attr.aria-selected]="marcada(o)"
+            [attr.aria-disabled]="o.desabilitada || null"
+            (click)="escolher(o)"
+            (mousemove)="ativo.set(i)"
+          >
+            @if (multiplo()) {
+              <span class="marca" aria-hidden="true"></span>
+            }
+            <span class="textos">
+              <span>{{ o.rotulo }}</span>
+              @if (o.descricao) {
+                <small>{{ o.descricao }}</small>
+              }
+            </span>
+            @if (!multiplo() && marcada(o)) {
+              <svg class="certo" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"></path></svg>
+            }
+          </li>
+        } @empty {
+          <li class="vazio-lista" role="presentation">{{ textos().nenhumResultado }}</li>
+        }
+      </ul>
+    </div>
+  }
+</div>
+@if (ajuda()) {
+  <span class="ajuda">{{ ajuda() }}</span>
+}
+@if (mostraMensagem()) {
+  <lk-mensagem feedback [tipo]="estado() === 'erro' ? 'perigo' : $any(estado())">{{ mensagem() }}</lk-mensagem>
+}

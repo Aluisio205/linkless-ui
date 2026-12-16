@@ -1,0 +1,11 @@
+<ng-content select="[lkItemInicio]" />
+<div class="textos">
+  @if (titulo()) {
+    <span class="titulo">{{ titulo() }}</span>
+  }
+  @if (descricao()) {
+    <span class="descricao">{{ descricao() }}</span>
+  }
+  <ng-content />
+</div>
+<ng-content select="[lkItemFim]" />

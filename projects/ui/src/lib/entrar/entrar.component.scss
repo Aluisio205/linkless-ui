@@ -1,0 +1,18 @@
+:host { position: relative; display: inline-block; font: var(--lk-tamanho-md) var(--lk-fonte); color: var(--lk-texto); }
+svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.botao-entrar { display: inline-flex; align-items: center; gap: var(--lk-espaco-2); height: var(--lk-altura-md); padding: 0 var(--lk-espaco-4); border: 0; border-radius: var(--lk-botao-raio); background: var(--lk-primaria); color: var(--lk-sobre-primaria); font: var(--lk-peso-forte) var(--lk-tamanho-md) var(--lk-fonte); cursor: pointer; }
+.botao-entrar:hover { background: var(--lk-primaria-hover); }
+.conta { display: inline-flex; align-items: center; gap: var(--lk-espaco-2); height: var(--lk-altura-md); padding: 0 var(--lk-espaco-2) 0 4px; border: 1px solid var(--lk-borda); border-radius: var(--lk-raio-pill); background: var(--lk-superficie); color: inherit; font: var(--lk-peso-forte) var(--lk-tamanho-md) var(--lk-fonte); cursor: pointer; }
+.conta:hover { background: var(--lk-superficie-2); }
+.botao-entrar:focus-visible, .conta:focus-visible, .sair:focus-visible { outline: none; box-shadow: var(--lk-foco); }
+.nome { max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.painel { position: absolute; top: calc(100% + 6px); right: 0; z-index: var(--lk-z-dropdown); min-width: 240px; overflow: hidden; border: 1px solid var(--lk-borda); border-radius: var(--lk-raio-lg); background: var(--lk-superficie); box-shadow: var(--lk-sombra-forte); }
+.quem { display: flex; flex-direction: column; padding: var(--lk-espaco-3) var(--lk-espaco-4); border-bottom: 1px solid var(--lk-borda); }
+.quem span { color: var(--lk-texto-3); font-size: var(--lk-tamanho-sm); overflow-wrap: anywhere; }
+.itens { display: flex; flex-direction: column; padding: 4px; }
+.itens:empty { display: none; }
+.itens ::ng-deep > a, .itens ::ng-deep > button { display: block; padding: 10px 12px; border: 0; border-radius: var(--lk-raio-md); background: none; color: var(--lk-texto); font: inherit; text-align: left; text-decoration: none; cursor: pointer; }
+.itens ::ng-deep > a:hover, .itens ::ng-deep > button:hover { background: var(--lk-superficie-2); }
+.sair { width: 100%; padding: 12px 16px; border: 0; border-top: 1px solid var(--lk-borda); background: none; color: var(--lk-perigo); font: var(--lk-peso-forte) var(--lk-tamanho-md) var(--lk-fonte); text-align: left; cursor: pointer; }
+.sair:hover { background: var(--lk-perigo-suave); }
+@media (max-width: 575px) { .nome { display: none; } }

@@ -1,0 +1,8 @@
+<lk-passos [passos]="passos()" [(atual)]="atual" navegavel />
+<div class="etapa"><ng-content /></div>
+<div class="acoes">
+  <button lkBotao variante="terciario" type="button" (click)="voltar()">{{ textos().voltar }}</button>
+  <button lkBotao variante="primario" type="button" [disabled]="!podeAvancar()" [carregando]="concluindo()" (click)="avancar()">
+    {{ ultimo() ? (textoConcluir() ?? textos().concluir) : textos().avancar }}
+  </button>
+</div>

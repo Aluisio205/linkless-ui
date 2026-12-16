@@ -1,0 +1,19 @@
+@if (rotulo()) {
+  <label class="rotulo" [for]="id()">{{ rotulo() }}@if (obrigatorio()) {<span class="obrigatorio" aria-hidden="true">*</span>}</label>
+}
+<div class="moldura">
+  <svg aria-hidden="true" viewBox="0 0 24 24">
+    @if (modo() === 'hora') {
+      <circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path>
+    } @else {
+      <rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path>
+    }
+  </svg>
+  <input class="nativo" [id]="id()" [type]="tipoNativo()" [value]="value()" [disabled]="inativo()" [required]="obrigatorio()" [attr.min]="minimo()" [attr.max]="maximo()" [attr.aria-invalid]="estado() === 'erro' || null" (input)="mudar($event)" (change)="mudar($event)" (blur)="sair()">
+</div>
+@if (ajuda()) {
+  <span class="ajuda">{{ ajuda() }}</span>
+}
+@if (mostraMensagem()) {
+  <lk-mensagem feedback [tipo]="estado() === 'erro' ? 'perigo' : $any(estado())">{{ mensagem() }}</lk-mensagem>
+}

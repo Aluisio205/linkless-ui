@@ -1,0 +1,40 @@
+:host {
+  --altura: var(--lk-altura-md);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--lk-espaco-2);
+  height: var(--altura);
+  padding: 0 calc(var(--altura) * .45);
+  border: 1px solid transparent;
+  border-radius: var(--lk-botao-raio);
+  font: var(--lk-peso-forte) var(--lk-tamanho-md) var(--lk-fonte);
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  transition: background var(--lk-duracao), color var(--lk-duracao), border-color var(--lk-duracao), box-shadow var(--lk-duracao);
+}
+:host:focus-visible { outline: none; box-shadow: var(--lk-foco); }
+:host:active:not(:disabled) { transform: translateY(1px); }
+:host(.pequeno) { --altura: var(--lk-altura-sm); font-size: var(--lk-tamanho-sm); }
+:host(.grande) { --altura: var(--lk-altura-lg); font-size: var(--lk-tamanho-base); }
+:host(.circulo) { width: var(--altura); padding: 0; border-radius: 50%; }
+:host(.bloco) { display: flex; width: 100%; }
+
+:host(.primario) { background: var(--lk-primaria); color: var(--lk-sobre-primaria); }
+:host(.primario:hover:not(:disabled)) { background: var(--lk-primaria-hover); }
+:host(.secundario) { background: transparent; color: var(--lk-primaria); border-color: var(--lk-primaria); }
+:host(.secundario:hover:not(:disabled)) { background: var(--lk-primaria-suave); }
+:host(.terciario) { background: transparent; color: var(--lk-primaria); }
+:host(.terciario:hover:not(:disabled)) { background: var(--lk-superficie-2); }
+:host(.perigo) { background: var(--lk-perigo); color: #fff; }
+:host(.perigo:hover:not(:disabled)) { background: var(--lk-perigo-hover); }
+:host(.destaque) { background: var(--lk-destaque); color: var(--lk-sobre-destaque); }
+
+:host(:disabled), :host([aria-disabled='true']) { opacity: .45; cursor: not-allowed; pointer-events: none; }
+:host(.carregando) { opacity: 1; cursor: progress; }
+
+::ng-deep [lkBotao] svg { width: 1.25em; height: 1.25em; flex: none; }
+.lk-botao-carregamento { --lk-carregamento-cor: currentColor; }

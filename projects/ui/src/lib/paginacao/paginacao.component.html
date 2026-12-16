@@ -1,0 +1,38 @@
+<nav [attr.aria-label]="textos().paginacao">
+  @if (opcoesPorPagina().length) {
+    <label class="por-pagina">
+      <span>{{ textos().itensPorPagina }}</span>
+      <select [value]="porPagina()" (change)="mudarPorPagina($event)">
+        @for (n of opcoesPorPagina(); track n) {
+          <option [value]="n" [selected]="n === porPagina()">{{ n }}</option>
+        }
+      </select>
+    </label>
+    <span class="intervalo">{{ textos().intervalo(inicio(), fim(), total()) }}</span>
+  }
+  <ul>
+    <li>
+      <button type="button" class="seta" [disabled]="pagina() <= 1" [attr.aria-label]="textos().anterior" (click)="ir(pagina() - 1)">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"></path></svg>
+      </button>
+    </li>
+    @if (compacta()) {
+      <li class="posicao" aria-live="polite">{{ pagina() }} / {{ paginas() }}</li>
+    } @else {
+      @for (p of visiveis(); track $index) {
+        <li>
+          @if (p === '…') {
+            <span class="reticencias" aria-hidden="true">…</span>
+          } @else {
+            <button type="button" [attr.aria-current]="p === pagina() ? 'page' : null" [attr.aria-label]="textos().pagina(p)" (click)="ir(p)">{{ p }}</button>
+          }
+        </li>
+      }
+    }
+    <li>
+      <button type="button" class="seta" [disabled]="pagina() >= paginas()" [attr.aria-label]="textos().proxima" (click)="ir(pagina() + 1)">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"></path></svg>
+      </button>
+    </li>
+  </ul>
+</nav>

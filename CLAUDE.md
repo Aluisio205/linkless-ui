@@ -1,0 +1,31 @@
+# CLAUDE.md — linkless-ui
+
+Biblioteca Angular de componentes do Linkless (`@linkless/ui`, npm público, licença MIT), recriando os componentes do DSGOV com a identidade do Linkless. Repositório público `Aluisio205/linkless-ui`. O uso e o mapa de componentes estão no `README.md`; este arquivo guarda as **regras e combinados**.
+
+## Manter este arquivo atualizado
+
+Sempre que surgir uma regra, definição ou planejamento novo nas conversas, atualize este `CLAUDE.md` no mesmo commit. Regra que mudou: troque o texto, não acumule versões.
+
+## Fluxo de trabalho
+
+- A conversa com o dono do projeto é em **português**. Commits e comentários de código também.
+- **Não abrir PR nem fazer merge sem o pedido explícito.** O primeiro envio foi direto na `main` (repositório novo), a pedido do dono.
+- Publicar = criar a tag `vX.Y.Z` igual ao `version` de `projects/ui/package.json` (o workflow `publicar.yml` publica com provenance). Versão publicada não muda: correção é versão nova. A tag é criada pelo dono.
+- O segredo `NPM_TOKEN` fica só nos secrets do GitHub. Nunca no código nem no chat.
+
+## Código
+
+- **Componente em três arquivos:** `*.component.ts`, `*.component.html` e `*.component.scss` (`templateUrl` e `styleUrl`). Nada de `template` ou `styles` no `.ts`. Diretiva sem visual fica só no `.ts`.
+- Seletores e nomes em português com prefixo `lk-` (classes `Lk*`). Signals (`input`, `model`, `output`, `computed`), standalone, `ChangeDetectionStrategy.OnPush`, sem zone.
+- Todo `input` booleano usa `{ transform: booleanAttribute }` (para funcionar como atributo solto).
+- Campo de formulário estende `LkControle<T>` (`core/controle.ts`) e registra `NG_VALUE_ACCESSOR`.
+- Nenhum texto fixo na interface: entra em `LkTextos` (`core/textos.ts`) em português e inglês.
+- Cores, espaços e raios só pelos tokens `--lk-*` de `projects/ui/styles/linkless-ui.css`. Token novo entra nas quatro variações (Petróleo claro/escuro e reserva claro/escuro).
+- Acessibilidade: papéis ARIA, teclado (setas, Home/End, Esc) e foco visível como no DSGOV. Nada de identidade visual do gov.br.
+- Componente novo: exportar em `src/public-api.ts`, mostrar no catálogo (`projects/catalogo`) e pôr no mapa do `README.md`.
+- Lógica pura (ordenar, paginar, filtrar) fica em arquivo `.ts` separado e tem teste.
+
+## Testes
+
+- `npm run test:ui` (Vitest + jsdom) e `npm run build:ui`; `npm run build:catalogo` quando mexer no visual.
+- O jsdom não tem `scrollIntoView` nem `showModal`: chame com `?.()`.

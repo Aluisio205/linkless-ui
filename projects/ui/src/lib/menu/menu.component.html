@@ -1,0 +1,48 @@
+<lk-sobreposicao class="fundo" [ativa]="aberto()" (fechar)="fechar()" />
+<nav class="gaveta" [attr.aria-label]="titulo() || textos().menu" [attr.aria-hidden]="!aberto() && !fixo() ? true : null" [attr.inert]="!aberto() && !fixo() ? '' : null">
+  <div class="topo">
+    <span class="titulo">{{ titulo() }}</span>
+    <button type="button" class="fechar" [attr.aria-label]="textos().fecharMenu" (click)="fechar()">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+    </button>
+  </div>
+  <ng-content select="[lkMenuTopo]" />
+  <ul>
+    @for (item of itens(); track item.rotulo) {
+      <li>
+        @if (item.filhos?.length) {
+          <button type="button" class="link" [attr.aria-expanded]="expandido(item)" (click)="alternar(item)">
+            <span>{{ item.rotulo }}</span>
+            <svg class="seta" [class.virada]="expandido(item)" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg>
+          </button>
+          @if (expandido(item)) {
+            <ul class="filhos">
+              @for (f of item.filhos; track f.rotulo) {
+                <li>
+                  <ng-container *ngTemplateOutlet="link; context: { $implicit: f }" />
+                </li>
+              }
+            </ul>
+          }
+        } @else {
+          <ng-container *ngTemplateOutlet="link; context: { $implicit: item }" />
+        }
+      </li>
+    }
+  </ul>
+  <ng-content />
+</nav>
+
+<ng-template #link let-item>
+  @if (item.rota) {
+    <a class="link" [routerLink]="item.rota" routerLinkActive="ativo" ariaCurrentWhenActive="page" (click)="navegou()">
+      <span>{{ item.rotulo }}</span>
+      @if (item.selo !== undefined) { <span class="selo">{{ item.selo }}</span> }
+    </a>
+  } @else {
+    <a class="link" [href]="item.href" (click)="navegou()">
+      <span>{{ item.rotulo }}</span>
+      @if (item.selo !== undefined) { <span class="selo">{{ item.selo }}</span> }
+    </a>
+  }
+</ng-template>

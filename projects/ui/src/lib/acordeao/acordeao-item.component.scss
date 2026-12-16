@@ -1,0 +1,13 @@
+:host { display: block; font: var(--lk-tamanho-base)/1.5 var(--lk-fonte); color: var(--lk-texto); }
+.cabecalho { margin: 0; font: inherit; }
+button { display: flex; align-items: center; gap: var(--lk-espaco-3); width: 100%; padding: var(--lk-espaco-4); border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+button:hover:not(:disabled) { background: var(--lk-superficie-2); }
+button:focus-visible { outline: none; box-shadow: inset var(--lk-foco); }
+button:disabled { opacity: .5; cursor: not-allowed; }
+.textos { display: flex; flex-direction: column; flex: 1; }
+.titulo { font-weight: var(--lk-peso-forte); }
+.descricao { color: var(--lk-texto-3); font-size: var(--lk-tamanho-sm); }
+svg { width: 20px; height: 20px; flex: none; fill: none; stroke: var(--lk-texto-2); stroke-width: 2; stroke-linecap: round; transition: transform var(--lk-duracao); }
+:host(.aberto) svg { transform: rotate(180deg); stroke: var(--lk-primaria); }
+:host(.aberto) .titulo { color: var(--lk-primaria); }
+.painel { padding: 0 var(--lk-espaco-4) var(--lk-espaco-4); color: var(--lk-texto-2); }

@@ -1,0 +1,329 @@
+<lk-links-de-atalho />
+
+<lk-cabecalho titulo="Linkless UI" subtitulo="Componentes Angular · baseado no DSGOV" menu [menuAberto]="menuAberto()" busca (abrirMenu)="menuAberto.set(!menuAberto())">
+  <span lkCabecalhoMarca class="marca" aria-hidden="true"><i></i></span>
+  <div lkCabecalhoAcoes class="preferencias">
+    <button lkBotao variante="terciario" tamanho="pequeno" type="button" (click)="idioma.set(idioma() === 'en' ? 'pt-BR' : 'en')">{{ idioma() === 'en' ? 'PT' : 'EN' }}</button>
+    <button lkBotao variante="terciario" tamanho="pequeno" type="button" (click)="reserva.set(!reserva())" [lkDica]="reserva() ? 'Ver a proposta Petróleo' : 'Ver os tokens de reserva (verde)'" lkDicaPosicao="baixo">{{ reserva() ? 'Reserva' : 'Petróleo' }}</button>
+    <button lkBotao variante="secundario" tamanho="pequeno" circulo type="button" [attr.aria-label]="escuro() ? 'Tema claro' : 'Tema escuro'" (click)="escuro.set(!escuro())">
+      @if (escuro()) {
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4m11.4-11.4 1.4-1.4"></path></svg>
+      } @else {
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20.3 15.1A8.7 8.7 0 0 1 8.9 3.7 8.8 8.8 0 1 0 20.3 15.1Z"></path></svg>
+      }
+    </button>
+    <lk-entrar [usuario]="usuario()" (entrar)="usuario.set({ nome: 'Ana Souza', email: 'ana@exemplo.com' })" (sair)="usuario.set(null)">
+      <a href="#entrar">Minha conta</a>
+      <a href="#entrar">Minhas áreas</a>
+    </lk-entrar>
+  </div>
+</lk-cabecalho>
+
+<lk-menu titulo="Linkless UI" [itens]="menu" [(aberto)]="menuAberto" />
+
+<main id="conteudo" class="pagina">
+  <section id="comecar" class="intro">
+    <lk-trilha [itens]="[{ rotulo: 'Linkless UI', href: '#' }, { rotulo: 'Catálogo' }]" />
+    <h1>Linkless UI</h1>
+    <p>Os 36 componentes do Padrão Digital de Governo (DSGOV), recriados em Angular com a identidade do Linkless: tema claro e escuro, textos em português e inglês e acessibilidade de série. Troque tema, marca e idioma no topo.</p>
+    <pre><code>npm i &#64;linkless/ui</code></pre>
+  </section>
+
+  <section id="cores" class="secao">
+    <h2>Cores</h2>
+    <p class="nota">Tokens <code>--lk-*</code>: os mesmos nomes na proposta Petróleo e na reserva, só os valores mudam.</p>
+    <div class="cores">
+      @for (c of cores; track c) {
+        <div class="cor"><b [style.background]="'var(--lk-' + c + ')'"></b><code>--lk-{{ c }}</code></div>
+      }
+    </div>
+  </section>
+
+  <section id="tipografia" class="secao">
+    <h2>Tipografia</h2>
+    <p class="exemplo-titulo">Estude com foco, sem perder nada</p>
+    <p class="exemplo-sub">Título de seção</p>
+    <p>Texto corrido: o cronograma do concurso, os gabaritos e os PDFs ficam no mesmo lugar. 0123456789 · R$ 1.234,56</p>
+  </section>
+
+  <div class="grade">
+    <section [id]="ancora('Botão')" class="secao larga">
+      <h2>Botão <small>Button</small></h2>
+      <div class="linha">
+        <button lkBotao variante="primario" type="button">Salvar</button>
+        <button lkBotao variante="secundario" type="button">Cancelar</button>
+        <button lkBotao variante="terciario" type="button">Ver mais</button>
+        <button lkBotao variante="perigo" type="button">Excluir</button>
+        <button lkBotao variante="destaque" type="button">Destaque</button>
+        <button lkBotao variante="primario" type="button" disabled>Desabilitado</button>
+      </div>
+      <div class="linha">
+        <button lkBotao variante="primario" tamanho="pequeno" type="button">Pequeno</button>
+        <button lkBotao variante="primario" type="button">Médio</button>
+        <button lkBotao variante="primario" tamanho="grande" type="button">Grande</button>
+        <button lkBotao variante="secundario" circulo type="button" aria-label="Adicionar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></button>
+        <button lkBotao variante="primario" type="button" [carregando]="carregando()" (click)="simularCarregamento()">{{ carregando() ? 'Enviando…' : 'Enviar (carrega)' }}</button>
+        <a lkBotao variante="secundario" href="#botao">Link com cara de botão</a>
+      </div>
+    </section>
+
+    <section [id]="ancora('Botão mágico')" class="secao">
+      <h2>Botão mágico <small>Magic button</small></h2>
+      <div class="linha centro">
+        <button lkBotaoMagico tamanho="pequeno" type="button" aria-label="Novo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></button>
+        <button lkBotaoMagico type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>Novo concurso</button>
+      </div>
+    </section>
+
+    <section [id]="ancora('Carregamento')" class="secao">
+      <h2>Carregamento <small>Loading</small></h2>
+      <div class="linha centro">
+        <lk-carregamento />
+        <lk-carregamento tamanho="medio" />
+        <lk-carregamento [progresso]="progresso()" rotulo="Enviando o PDF" />
+        <button lkBotao variante="terciario" tamanho="pequeno" type="button" (click)="progresso.set((progresso() + 20) % 120)">+20%</button>
+      </div>
+    </section>
+
+    <section [id]="ancora('Campo')" class="secao">
+      <h2>Campo <small>Input</small></h2>
+      <div class="pilha">
+        <lk-campo rotulo="Órgão" placeholder="Ex.: Controladoria-Geral da União" ajuda="Como aparece no edital." limpavel>
+          <svg lkPrefixo width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"></path></svg>
+        </lk-campo>
+        <lk-campo rotulo="E-mail" tipo="email" obrigatorio [formControl]="email" [estado]="emailErro()" [mensagem]="emailErro() === 'erro' ? 'Digite um e-mail válido.' : 'Tudo certo.'" />
+        <lk-campo rotulo="Senha" tipo="password" autocomplete="current-password" />
+        <lk-campo rotulo="Desabilitado" desabilitado value="Não dá para mudar" />
+      </div>
+    </section>
+
+    <section [id]="ancora('Área de texto')" class="secao">
+      <h2>Área de texto <small>Textarea</small></h2>
+      <lk-area-de-texto rotulo="Observações" placeholder="Ex.: levar documento com foto" [maximo]="200" [(value)]="obs" ajuda="Aparece no cronograma." />
+    </section>
+
+    <section [id]="ancora('Seleção')" class="secao">
+      <h2>Seleção <small>Select</small></h2>
+      <div class="pilha">
+        <lk-selecao rotulo="Matéria" [opcoes]="opcoes" [(value)]="materia" ajuda="Setas, Home/End, Enter e Esc funcionam." />
+        <lk-selecao rotulo="Matérias (várias, com busca)" [opcoes]="opcoes" multiplo busca [(value)]="materias" />
+      </div>
+    </section>
+
+    <section [id]="ancora('Data e hora')" class="secao">
+      <h2>Data e hora <small>Datetimepicker</small></h2>
+      <div class="pilha">
+        <lk-data-hora rotulo="Dia da prova" [(value)]="data" />
+        <lk-data-hora rotulo="Horário" modo="hora" [(value)]="hora" />
+      </div>
+    </section>
+
+    <section class="secao" [id]="ancora('Caixa de seleção')">
+      <h2>Caixa de seleção · Radio · Interruptor <small>Checkbox · Radio · Switch</small></h2>
+      <div class="pilha">
+        <lk-caixa-de-selecao [(value)]="desconta">Cada errada anula uma certa</lk-caixa-de-selecao>
+        <lk-caixa-de-selecao indeterminado>Algumas matérias (indeterminado)</lk-caixa-de-selecao>
+        <span [id]="ancora('Radio')"></span>
+        <lk-grupo-radio rotulo="Alternativas" horizontal [(value)]="alternativas">
+          <lk-radio [valor]="4">A a D</lk-radio>
+          <lk-radio [valor]="5">A a E</lk-radio>
+        </lk-grupo-radio>
+        <span [id]="ancora('Interruptor')"></span>
+        <lk-interruptor [(value)]="lembretes">Lembretes por e-mail</lk-interruptor>
+        <lk-interruptor tamanho="pequeno">Modo noturno no leitor</lk-interruptor>
+      </div>
+    </section>
+
+    <section [id]="ancora('Envio')" class="secao">
+      <h2>Envio <small>Upload</small></h2>
+      <lk-envio rotulo="PDFs da matéria" aceitar=".pdf" [maxBytes]="20 * 1024 * 1024" [(arquivos)]="arquivos" ajuda="Só PDF" />
+    </section>
+
+    <section [id]="ancora('Mensagem')" class="secao larga">
+      <h2>Mensagem <small>Message</small></h2>
+      <div class="grade-2">
+        <lk-mensagem tipo="info" titulo="Gabarito preliminar">A banca publica o definitivo em 10 dias.</lk-mensagem>
+        <lk-mensagem tipo="sucesso" titulo="Importado">170 questões em 3 blocos.</lk-mensagem>
+        <lk-mensagem tipo="aviso" titulo="Abaixo do mínimo em 1 bloco">P2 precisa de 13 pontos.</lk-mensagem>
+        <lk-mensagem tipo="perigo" titulo="Não foi possível salvar" fechavel [(visivel)]="mensagemVisivel">Sem conexão com o servidor.</lk-mensagem>
+      </div>
+      @if (!mensagemVisivel()) {
+        <button lkBotao variante="terciario" tamanho="pequeno" type="button" (click)="mensagemVisivel.set(true)">Mostrar a mensagem de novo</button>
+      }
+    </section>
+
+    <section [id]="ancora('Tag')" class="secao">
+      <h2>Tag · Avatar · Dica <small>Tag · Avatar · Tooltip</small></h2>
+      <div class="linha">
+        <lk-tag variante="primaria">Concursos</lk-tag>
+        <lk-tag variante="destaque">Em andamento</lk-tag>
+        <lk-tag variante="sucesso">Aprovado</lk-tag>
+        <lk-tag variante="perigo">Eliminado</lk-tag>
+        <lk-tag variante="info">Novo</lk-tag>
+        @for (t of tagsMaterias(); track t) {
+          <lk-tag removivel (remover)="removerTag(t)">{{ t }}</lk-tag>
+        }
+      </div>
+      <div class="linha" [id]="ancora('Avatar')">
+        <lk-avatar nome="Ana Lúcia Souza" tamanho="pequeno" />
+        <lk-avatar nome="Dr Focus" />
+        <lk-avatar tamanho="grande" />
+        <span [id]="ancora('Dica')"></span>
+        <button lkBotao variante="secundario" tamanho="pequeno" type="button" lkDica="Questões de 1 a 50">Passe o mouse ou o Tab</button>
+      </div>
+    </section>
+
+    <section [id]="ancora('Divisor')" class="secao">
+      <h2>Divisor <small>Divider</small></h2>
+      <p>Antes</p>
+      <lk-divisor />
+      <lk-divisor texto="ou" />
+      <div class="linha">Esquerda <lk-divisor orientacao="vertical" /> Direita</div>
+    </section>
+
+    <section [id]="ancora('Abas')" class="secao larga">
+      <h2>Abas <small>Tab</small></h2>
+      <lk-abas [(ativa)]="aba" rotulo="Seções do concurso">
+        <lk-aba rotulo="Estudos" valor="estudos" [contador]="12">Matérias, tópicos e PDFs.</lk-aba>
+        <lk-aba rotulo="Cronograma" valor="cronograma">Datas do edital.</lk-aba>
+        <lk-aba rotulo="Gabarito" valor="gabarito">Provas e respostas.</lk-aba>
+        <lk-aba rotulo="Anexos" valor="anexos" desabilitada>Em breve.</lk-aba>
+      </lk-abas>
+    </section>
+
+    <section [id]="ancora('Tabela')" class="secao larga">
+      <h2>Tabela <small>Table</small></h2>
+      <lk-tabela titulo="Por bloco" [colunas]="colunas" [linhas]="linhas" selecionavel [(selecionadas)]="selecionadas" [carregando]="carregando()">
+        <ng-template lkCelula="situacao" let-linha let-valor="valor">
+          <lk-tag [variante]="valor === 'ok' ? 'sucesso' : 'perigo'">{{ valor === 'ok' ? 'Ok' : 'Abaixo' }}</lk-tag>
+        </ng-template>
+      </lk-tabela>
+      <p class="nota">{{ selecionadas().length }} selecionada(s). Clique em "Bloco" ou "Pontos" para ordenar.</p>
+    </section>
+
+    <section [id]="ancora('Paginação')" class="secao larga">
+      <h2>Paginação <small>Pagination</small></h2>
+      <lk-paginacao [total]="187" [(pagina)]="pagina" [(porPagina)]="porPagina" [opcoesPorPagina]="[10, 20, 50]" />
+      <lk-paginacao [total]="187" [(pagina)]="pagina" [porPagina]="porPagina()" compacta />
+    </section>
+
+    <section [id]="ancora('Lista')" class="secao">
+      <h2>Lista · Item <small>List · Item</small></h2>
+      <lk-lista titulo="PDFs da matéria">
+        <lk-item titulo="Edital CGU 2026.pdf" descricao="p. 12 de 84 · 2h10" clicavel [id]="ancora('Item')">
+          <lk-avatar lkItemInicio tamanho="pequeno" nome="PDF" />
+          <lk-tag lkItemFim variante="primaria">Estudar</lk-tag>
+        </lk-item>
+        <lk-item titulo="Direito Administrativo.pdf" descricao="Lido" clicavel selecionado>
+          <lk-avatar lkItemInicio tamanho="pequeno" nome="PDF" />
+          <lk-tag lkItemFim>Lido</lk-tag>
+        </lk-item>
+        <lk-item titulo="Resumo.pdf" descricao="Enviando…" desabilitado>
+          <lk-carregamento lkItemInicio />
+        </lk-item>
+      </lk-lista>
+    </section>
+
+    <section [id]="ancora('Acordeão')" class="secao">
+      <h2>Acordeão <small>Accordion</small></h2>
+      <lk-acordeao unico>
+        <lk-acordeao-item titulo="Língua Portuguesa" descricao="12 tópicos" [aberto]="true">Interpretação de texto, ortografia, concordância…</lk-acordeao-item>
+        <lk-acordeao-item titulo="Direito Constitucional" descricao="8 tópicos">Direitos fundamentais, organização do Estado…</lk-acordeao-item>
+        <lk-acordeao-item titulo="Raciocínio lógico" desabilitado>Sem tópicos ainda.</lk-acordeao-item>
+      </lk-acordeao>
+    </section>
+
+    <section [id]="ancora('Cartão')" class="secao">
+      <h2>Cartão <small>Card</small></h2>
+      <lk-cartao interativo>
+        <div lkCartaoCapa class="capa"></div>
+        <span lkCartaoCabecalho>CGU · Auditor</span>
+        Prova em 15/03 · 3 de 12 matérias revisadas
+        <div lkCartaoRodape>
+          <button lkBotao variante="terciario" tamanho="pequeno" type="button">Compartilhar</button>
+          <button lkBotao variante="primario" tamanho="pequeno" type="button">Abrir</button>
+        </div>
+      </lk-cartao>
+    </section>
+
+    <section [id]="ancora('Carrossel')" class="secao">
+      <h2>Carrossel <small>Carousel</small></h2>
+      <lk-carrossel rotulo="Novidades" [automatico]="5000">
+        <lk-carrossel-slide><div class="slide s1">Gabarito com blocos e nota mínima</div></lk-carrossel-slide>
+        <lk-carrossel-slide><div class="slide s2">Leitor de PDF com caneta</div></lk-carrossel-slide>
+        <lk-carrossel-slide><div class="slide s3">Dr. Focus conta seu tempo</div></lk-carrossel-slide>
+      </lk-carrossel>
+    </section>
+
+    <section [id]="ancora('Passos')" class="secao larga">
+      <h2>Passos <small>Step</small></h2>
+      <lk-passos [passos]="passos" [(atual)]="passo" navegavel />
+      <div class="linha">
+        <button lkBotao variante="terciario" tamanho="pequeno" type="button" (click)="passo.set(Math.max(0, passo() - 1))">Voltar</button>
+        <button lkBotao variante="secundario" tamanho="pequeno" type="button" (click)="passo.set(Math.min(passos.length - 1, passo() + 1))">Avançar</button>
+      </div>
+    </section>
+
+    <section [id]="ancora('Assistente')" class="secao larga">
+      <h2>Assistente <small>Wizard</small></h2>
+      <lk-assistente textoConcluir="Importar" (concluir)="cookies.set(true)">
+        <lk-assistente-passo rotulo="Arquivo" [valido]="etapaValida()">
+          <lk-caixa-de-selecao [(value)]="etapaValida">Já tenho o JSON do edital (libera o Avançar)</lk-caixa-de-selecao>
+        </lk-assistente-passo>
+        <lk-assistente-passo rotulo="Conferir">Prévia: 12 matérias, 30 datas e 2 provas.</lk-assistente-passo>
+        <lk-assistente-passo rotulo="Pronto">Tudo certo para importar.</lk-assistente-passo>
+      </lk-assistente>
+    </section>
+
+    <section [id]="ancora('Modal')" class="secao">
+      <h2>Modal · Sobreposição <small>Modal · Scrim</small></h2>
+      <div class="linha">
+        <button lkBotao variante="primario" type="button" (click)="modalAberta.set(true)">Abrir modal</button>
+        <button lkBotao variante="secundario" type="button" (click)="sobreposicao.set(true)" [id]="ancora('Sobreposição')">Só a sobreposição</button>
+      </div>
+      <lk-modal titulo="Remover as questões de 1 a 10?" [(aberta)]="modalAberta" tamanho="pequeno">
+        As respostas dessas questões também saem. Não dá para desfazer.
+        <div lkModalRodape>
+          <button lkBotao variante="secundario" type="button" (click)="modalAberta.set(false)">Cancelar</button>
+          <button lkBotao variante="perigo" type="button" (click)="modalAberta.set(false)">Remover</button>
+        </div>
+      </lk-modal>
+      <lk-sobreposicao [ativa]="sobreposicao()" desfoque (fechar)="sobreposicao.set(false)">
+        <lk-mensagem tipo="info" titulo="Clique fora para fechar">A sobreposição escurece o fundo atrás de menus e diálogos.</lk-mensagem>
+      </lk-sobreposicao>
+    </section>
+
+    <section [id]="ancora('Notificação')" class="secao">
+      <h2>Notificação <small>Notification</small></h2>
+      <lk-notificacao [itens]="notificacoes()" (marcarLidas)="marcarLidas()" (abrir)="ler($event)" />
+    </section>
+
+    <section [id]="ancora('Cabeçalho')" class="secao">
+      <h2>Cabeçalho · Menu · Entrar <small>Header · Menu · Sign-in</small></h2>
+      <p>O topo desta página é o <code>lk-cabecalho</code>, com o <code>lk-entrar</code> à direita. O botão ☰ abre o <code>lk-menu</code>.</p>
+      <div class="linha" [id]="ancora('Menu')">
+        <button lkBotao variante="secundario" type="button" (click)="menuAberto.set(true)">Abrir o menu</button>
+        <span [id]="ancora('Entrar')"></span>
+        <lk-entrar [usuario]="null" (entrar)="usuario.set({ nome: 'Ana Souza', email: 'ana@exemplo.com' })" />
+      </div>
+    </section>
+
+    <section [id]="ancora('Trilha')" class="secao">
+      <h2>Trilha · Links de atalho <small>Breadcrumb · Skiplink</small></h2>
+      <lk-trilha [itens]="trilha" />
+      <p class="nota" [id]="ancora('Links de atalho')">Recarregue a página e aperte Tab: os links de atalho aparecem no topo.</p>
+    </section>
+
+    <section [id]="ancora('Aviso de cookies')" class="secao">
+      <h2>Aviso de cookies <small>Cookiebar</small></h2>
+      <button lkBotao variante="secundario" type="button" (click)="cookies.set(true)">Mostrar o aviso</button>
+    </section>
+  </div>
+</main>
+
+<lk-aviso-de-cookies [(visivel)]="cookies" linkPolitica="#">Usamos cookies para lembrar suas preferências e medir o uso do site.</lk-aviso-de-cookies>
+
+<lk-rodape [colunas]="rodape" [id]="ancora('Rodapé')">
+  <div lkRodapeMarca class="rodape-marca"><span class="marca" aria-hidden="true"><i></i></span><strong>Linkless UI</strong><p>Componentes do Linkless para qualquer projeto Angular.</p></div>
+  MIT · Baseado no Padrão Digital de Governo (DSGOV, MIT, © 2022 SERPRO)
+</lk-rodape>

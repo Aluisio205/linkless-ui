@@ -1,0 +1,3 @@
+:host { display: block; padding: var(--lk-espaco-4) 0; }
+:host([hidden]) { display: none; }
+:host(:focus-visible) { outline: none; box-shadow: var(--lk-foco); border-radius: var(--lk-raio-sm); }

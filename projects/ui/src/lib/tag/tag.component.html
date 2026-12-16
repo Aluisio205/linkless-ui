@@ -1,0 +1,6 @@
+<ng-content />
+@if (removivel()) {
+  <button type="button" class="remover" [attr.aria-label]="textos().remover" (click)="remover.emit()">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+  </button>
+}

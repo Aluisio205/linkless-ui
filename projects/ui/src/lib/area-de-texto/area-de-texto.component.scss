@@ -1,0 +1,5 @@
+@use '../campo/campo-moldura';
+.moldura { padding: var(--lk-espaco-2) var(--lk-espaco-3); align-items: stretch; }
+.nativo { height: auto; min-height: 60px; resize: vertical; line-height: 1.5; }
+.linha-ajuda { display: flex; justify-content: space-between; gap: var(--lk-espaco-3); }
+.contador { margin-left: auto; white-space: nowrap; }

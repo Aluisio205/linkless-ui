@@ -1,0 +1,9 @@
+:host { position: fixed; left: 0; right: 0; bottom: 0; z-index: var(--lk-z-cabecalho); padding: var(--lk-espaco-3); padding-bottom: calc(var(--lk-espaco-3) + env(safe-area-inset-bottom, 0px)); font: var(--lk-tamanho-md)/1.5 var(--lk-fonte); }
+:host([hidden]) { display: none; }
+.barra { display: flex; flex-wrap: wrap; align-items: center; gap: var(--lk-espaco-4); max-width: 1100px; margin: 0 auto; padding: var(--lk-espaco-4) var(--lk-espaco-5); border: 1px solid var(--lk-borda); border-radius: var(--lk-raio-lg); background: var(--lk-superficie); color: var(--lk-texto); box-shadow: var(--lk-sombra-forte); animation: lk-subir .25s ease-out; }
+.texto { flex: 1 1 360px; }
+.texto p { margin: 2px 0 0; color: var(--lk-texto-2); }
+a { color: var(--lk-primaria); font-weight: var(--lk-peso-forte); }
+.acoes { display: flex; gap: var(--lk-espaco-2); margin-left: auto; }
+@media (max-width: 575px) { .acoes { width: 100%; } .acoes ::ng-deep > * { flex: 1; } }
+@keyframes lk-subir { from { opacity: 0; transform: translateY(16px); } }

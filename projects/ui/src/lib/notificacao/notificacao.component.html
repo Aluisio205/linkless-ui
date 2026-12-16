@@ -1,0 +1,25 @@
+<section [attr.aria-label]="titulo() ?? textos().notificacoes">
+  <header>
+    <h2>{{ titulo() ?? textos().notificacoes }}</h2>
+    @if (naoLidas()) {
+      <span class="contador">{{ textos().naoLidas(naoLidas()) }}</span>
+      <button type="button" class="marcar" (click)="marcarLidas.emit()">{{ textos().marcarComoLidas }}</button>
+    }
+  </header>
+  <ul>
+    @for (n of itens(); track n.id) {
+      <li>
+        <button type="button" class="aviso" [class.nao-lida]="!n.lida" (click)="abrir.emit(n)">
+          <span class="ponto" aria-hidden="true"></span>
+          <span class="textos">
+            <span class="titulo">{{ n.titulo }}</span>
+            @if (n.texto) { <span class="texto">{{ n.texto }}</span> }
+            @if (n.quando) { <span class="quando">{{ n.quando }}</span> }
+          </span>
+        </button>
+      </li>
+    } @empty {
+      <li class="vazio">{{ textos().nenhumaNotificacao }}</li>
+    }
+  </ul>
+</section>

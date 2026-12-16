@@ -1,0 +1,14 @@
+:host { display: none; }
+:host(.ativa) {
+  position: fixed;
+  inset: 0;
+  z-index: var(--lk-z-scrim);
+  display: grid;
+  place-items: center;
+  padding: var(--lk-espaco-4);
+  background: var(--lk-scrim);
+  animation: lk-aparecer var(--lk-duracao) ease-out;
+}
+:host(.ativa.local) { position: absolute; }
+:host(.ativa.desfoque) { backdrop-filter: blur(3px); }
+@keyframes lk-aparecer { from { opacity: 0; } }

@@ -1,0 +1,88 @@
+/*
+ * Linkless UI: tokens, temas e base.
+ * Importe uma vez na aplicação (angular.json "styles" ou @import "@linkless/ui/styles/linkless-ui.css").
+ * Temas: escuro com data-lk-tema="escuro" (ou data-theme="dark") no <html>.
+ * Marca de reserva (verde do site antigo) com data-lk-marca="reserva".
+ * Estrutura dos componentes baseada no Padrão Digital de Governo (DSGOV, MIT, © 2022 SERPRO).
+ */
+
+:root {
+  /* Forma e tipografia */
+  --lk-fonte: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --lk-fonte-titulo: var(--lk-fonte);
+  --lk-fonte-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --lk-tamanho-xs: 12px; --lk-tamanho-sm: 13px; --lk-tamanho-md: 14px; --lk-tamanho-base: 15px;
+  --lk-tamanho-lg: 17px; --lk-tamanho-xl: 20px; --lk-tamanho-2xl: 24px; --lk-tamanho-3xl: 30px;
+  --lk-peso-normal: 400; --lk-peso-medio: 500; --lk-peso-forte: 600; --lk-peso-titulo: 700;
+  --lk-espaco-1: 4px; --lk-espaco-2: 8px; --lk-espaco-3: 12px; --lk-espaco-4: 16px;
+  --lk-espaco-5: 20px; --lk-espaco-6: 24px; --lk-espaco-8: 32px; --lk-espaco-10: 40px;
+  --lk-raio-sm: 6px; --lk-raio-md: 10px; --lk-raio-lg: 16px; --lk-raio-pill: 999px;
+  --lk-botao-raio: var(--lk-raio-pill);
+  --lk-altura-sm: 32px; --lk-altura-md: 40px; --lk-altura-lg: 48px;
+  --lk-duracao: .15s;
+  --lk-z-dropdown: 1000; --lk-z-cabecalho: 1100; --lk-z-scrim: 1200; --lk-z-modal: 1300; --lk-z-tooltip: 1400;
+
+  /* Cores: proposta "Petróleo", tema claro */
+  --lk-fundo: #f5f7f8; --lk-superficie: #ffffff; --lk-superficie-2: #eef2f3; --lk-borda: #dfe5e8; --lk-borda-forte: #b9c4c9;
+  --lk-texto: #142026; --lk-texto-2: #56656d; --lk-texto-3: #82919a;
+  --lk-primaria: #0e7c7b; --lk-primaria-hover: #0a6362; --lk-primaria-suave: #d4efed; --lk-sobre-primaria: #ffffff;
+  --lk-destaque: #f2a93b; --lk-destaque-suave: #fdefd6; --lk-sobre-destaque: #2a1a00;
+  --lk-sucesso: #23845a; --lk-sucesso-suave: #dcf2e6;
+  --lk-aviso: #b7791f; --lk-aviso-suave: #fcf0d7;
+  --lk-perigo: #cf3f3f; --lk-perigo-hover: #b33333; --lk-perigo-suave: #fbe1e1;
+  --lk-info: #2f68d8; --lk-info-suave: #e0eafb;
+  --lk-scrim: rgba(10, 18, 22, .5);
+  --lk-sombra: 0 1px 2px rgba(20, 32, 38, .06), 0 8px 24px rgba(20, 32, 38, .08);
+  --lk-sombra-forte: 0 4px 12px rgba(20, 32, 38, .1), 0 20px 48px rgba(20, 32, 38, .16);
+  --lk-foco: 0 0 0 3px rgba(14, 124, 123, .35);
+  color-scheme: light;
+}
+
+:root[data-lk-tema="escuro"], :root[data-theme="dark"], .lk-tema-escuro {
+  --lk-fundo: #0d1417; --lk-superficie: #152024; --lk-superficie-2: #1c2a2f; --lk-borda: #2a3a40; --lk-borda-forte: #42565e;
+  --lk-texto: #e7eef0; --lk-texto-2: #a6b5bc; --lk-texto-3: #7c8c93;
+  --lk-primaria: #4cc9c0; --lk-primaria-hover: #6fd8d0; --lk-primaria-suave: #17403f; --lk-sobre-primaria: #06201f;
+  --lk-destaque: #f5bb5c; --lk-destaque-suave: #3d2f17; --lk-sobre-destaque: #2a1a00;
+  --lk-sucesso: #5ccb94; --lk-sucesso-suave: #173326;
+  --lk-aviso: #e7b65a; --lk-aviso-suave: #3a2e16;
+  --lk-perigo: #f07a7a; --lk-perigo-hover: #f49494; --lk-perigo-suave: #3d1d1d;
+  --lk-info: #7aa5f5; --lk-info-suave: #1b2a47;
+  --lk-scrim: rgba(0, 0, 0, .6);
+  --lk-sombra: 0 1px 2px rgba(0, 0, 0, .3), 0 10px 28px rgba(0, 0, 0, .35);
+  --lk-sombra-forte: 0 4px 12px rgba(0, 0, 0, .35), 0 20px 48px rgba(0, 0, 0, .5);
+  --lk-foco: 0 0 0 3px rgba(76, 201, 192, .4);
+  color-scheme: dark;
+}
+
+/* Marca de reserva: tokens do site atual do Linkless (verde), mesmos nomes */
+:root[data-lk-marca="reserva"] {
+  --lk-fonte: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --lk-fonte-titulo: Manrope, ui-sans-serif, sans-serif;
+  --lk-raio-sm: 8px; --lk-raio-lg: 12px; --lk-botao-raio: var(--lk-raio-md);
+  --lk-fundo: #f7f8f5; --lk-superficie: #ffffff; --lk-superficie-2: #f1f4ec; --lk-borda: #e0e7da; --lk-borda-forte: #c3cdbc;
+  --lk-texto: #20251f; --lk-texto-2: #626b5d; --lk-texto-3: #858d81;
+  --lk-primaria: #496735; --lk-primaria-hover: #3a5329; --lk-primaria-suave: #e3f1c2; --lk-sobre-primaria: #ffffff;
+  --lk-destaque: #d5ed85; --lk-destaque-suave: #eef7cf; --lk-sobre-destaque: #20251f;
+  --lk-sucesso: #3f7d3a; --lk-sucesso-suave: #e1f0dc; --lk-aviso: #a8741a; --lk-aviso-suave: #f8ecd2;
+  --lk-perigo: #b83a3a; --lk-perigo-hover: #9c2f2f; --lk-perigo-suave: #f7e0dd; --lk-info: #3c6aa8; --lk-info-suave: #e1eaf5;
+  --lk-sombra: 0 14px 40px rgba(46, 59, 36, .08);
+  --lk-foco: 0 0 0 3px rgba(73, 103, 53, .3);
+}
+:root[data-lk-marca="reserva"][data-lk-tema="escuro"], :root[data-lk-marca="reserva"][data-theme="dark"] {
+  --lk-fundo: #151a16; --lk-superficie: #202820; --lk-superficie-2: #273427; --lk-borda: #384238; --lk-borda-forte: #4d5a4d;
+  --lk-texto: #edf1e9; --lk-texto-2: #c0c9bb; --lk-texto-3: #aab4a7;
+  --lk-primaria: #c6dda9; --lk-primaria-hover: #d6e8bf; --lk-primaria-suave: #40533a; --lk-sobre-primaria: #1b2417;
+  --lk-destaque: #c6dda9; --lk-destaque-suave: #40533a; --lk-sobre-destaque: #1b2417;
+  --lk-sucesso: #8fcf8a; --lk-sucesso-suave: #233a22; --lk-aviso: #e3bb6a; --lk-aviso-suave: #3b301a;
+  --lk-perigo: #f08b84; --lk-perigo-hover: #f4a49e; --lk-perigo-suave: #402320; --lk-info: #8fb3e8; --lk-info-suave: #1f2c40;
+  --lk-sombra: 0 14px 40px rgba(0, 0, 0, .25);
+  --lk-foco: 0 0 0 3px rgba(198, 221, 169, .35);
+}
+
+/* Base opcional: aplique a classe lk-base no <body> para usar fonte, cores e fundo da lib */
+.lk-base { margin: 0; background: var(--lk-fundo); color: var(--lk-texto); font: var(--lk-peso-normal) var(--lk-tamanho-base)/1.5 var(--lk-fonte); -webkit-font-smoothing: antialiased; }
+.lk-visualmente-oculto { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --lk-duracao: 0s; }
+}

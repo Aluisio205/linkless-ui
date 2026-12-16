@@ -1,0 +1,22 @@
+// Comum a caixa de seleção e radio.
+:host { display: inline-flex; font: var(--lk-tamanho-md)/1.4 var(--lk-fonte); color: var(--lk-texto); }
+label { display: inline-flex; align-items: flex-start; gap: var(--lk-espaco-2); cursor: pointer; }
+:host(.inativo) label { cursor: not-allowed; opacity: .5; }
+input {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  border: 2px solid var(--lk-borda-forte);
+  background: var(--lk-superficie);
+  cursor: inherit;
+  transition: background var(--lk-duracao), border-color var(--lk-duracao);
+}
+input:hover:not(:disabled) { border-color: var(--lk-primaria); }
+input:checked { background: var(--lk-primaria); border-color: var(--lk-primaria); }
+input:focus-visible { outline: none; box-shadow: var(--lk-foco); }
+:host(.erro) input { border-color: var(--lk-perigo); }
+.texto:empty { display: none; }

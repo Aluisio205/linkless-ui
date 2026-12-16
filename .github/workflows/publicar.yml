@@ -1,0 +1,27 @@
+name: Publicar no npm
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          registry-url: https://registry.npmjs.org
+      - run: npm ci
+      - name: Conferir a versão com a tag
+        run: |
+          VERSAO=$(node -p "require('./projects/ui/package.json').version")
+          [ "v$VERSAO" = "$GITHUB_REF_NAME" ] || { echo "Tag $GITHUB_REF_NAME diferente da versão $VERSAO"; exit 1; }
+      - run: npm run test:ui
+      - run: npm run build:ui
+      - run: npm publish dist/ui --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

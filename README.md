@@ -1,1 +1,111 @@
-# linkless-ui
+# Linkless UI
+
+Componentes Angular do [Linkless](https://www.linkless.com.br), baseados no **Padrão Digital de Governo (DSGOV)** e redesenhados com a identidade própria do Linkless. São 36 componentes, todos standalone e com signals, prontos para formulários reativos. Funcionam no tema claro e no escuro, têm textos em português e inglês e seguem as regras de acessibilidade do DSGOV.
+
+- Angular 22 ou mais novo: standalone, zoneless e OnPush
+- Tokens em CSS (`--lk-*`) com duas marcas: **Petróleo**, a padrão, e **reserva**, as cores atuais do Linkless
+- Licença MIT ([LICENSE](LICENSE)); veja os créditos do DSGOV em [NOTICE.md](NOTICE.md)
+
+## Instalação
+
+```bash
+npm i @linkless/ui
+```
+
+No `angular.json` (ou no seu `styles.scss`), inclua os tokens:
+
+```json
+"styles": ["node_modules/@linkless/ui/styles/linkless-ui.css", "src/styles.scss"]
+```
+
+A fonte é a Plus Jakarta Sans:
+
+```html
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<body class="lk-base">
+```
+
+Configuração opcional, para o idioma e para trocar textos:
+
+```ts
+import { provideLinklessUi } from '@linkless/ui';
+
+export const appConfig = {
+  providers: [provideLinklessUi({ idioma: 'pt-BR' /* ou um Signal<'pt-BR' | 'en'> */, textos: { fechar: 'Fechar' } })],
+};
+```
+
+## Uso
+
+```ts
+import { LkBotao, LkCampo, LkModal } from '@linkless/ui';
+```
+
+```html
+<lk-campo rotulo="E-mail" tipo="email" [formControl]="email" />
+<button lkBotao variante="primario" (click)="aberta.set(true)">Abrir</button>
+<lk-modal titulo="Confirmar" [(aberta)]="aberta">Tem certeza?</lk-modal>
+```
+
+Os campos (`lk-campo`, `lk-selecao`, `lk-caixa-de-selecao`, `lk-grupo-radio`, `lk-interruptor`, `lk-data-hora`, `lk-area-de-texto`) aceitam `[(value)]`, `formControl` e `ngModel`.
+
+## Temas
+
+| Atributo no `<html>` | Efeito |
+|---|---|
+| `data-lk-tema="escuro"` (ou `data-theme="dark"`) | tema escuro |
+| `data-lk-marca="reserva"` | cores de reserva (verde do site atual) |
+
+Para criar a sua marca, basta redefinir as variáveis `--lk-primaria`, `--lk-destaque` e as outras `--lk-*` de `styles/linkless-ui.css`.
+
+## Componentes (DSGOV → Linkless UI)
+
+| DSGOV | Linkless UI |
+|---|---|
+| Avatar | `lk-avatar` |
+| Breadcrumb | `lk-trilha` |
+| Button | `button[lkBotao]`, `a[lkBotao]` |
+| Card | `lk-cartao` |
+| Carousel | `lk-carrossel`, `lk-carrossel-slide` |
+| Checkbox | `lk-caixa-de-selecao` |
+| Collapse / Accordion | `lk-acordeao`, `lk-acordeao-item` |
+| Cookiebar | `lk-aviso-de-cookies` |
+| Datetimepicker | `lk-data-hora` |
+| Divider | `lk-divisor` |
+| Footer | `lk-rodape` |
+| Header | `lk-cabecalho` |
+| Input | `lk-campo` |
+| Item | `lk-item` |
+| List | `lk-lista` |
+| Loading | `lk-carregamento` |
+| Magic button | `button[lkBotaoMagico]` |
+| Menu | `lk-menu` |
+| Message | `lk-mensagem` |
+| Modal | `lk-modal` |
+| Notification | `lk-notificacao` |
+| Pagination | `lk-paginacao` |
+| Radio | `lk-grupo-radio`, `lk-radio` |
+| Scrim | `lk-sobreposicao` |
+| Select | `lk-selecao` |
+| Sign-in | `lk-entrar` |
+| Skiplink | `lk-links-de-atalho` |
+| Step | `lk-passos` |
+| Switch | `lk-interruptor` |
+| Tab | `lk-abas`, `lk-aba` |
+| Table | `lk-tabela` (+ `ng-template[lkCelula]`) |
+| Tag | `lk-tag` |
+| Textarea | `lk-area-de-texto` |
+| Tooltip | `[lkDica]` |
+| Upload | `lk-envio` |
+| Wizard | `lk-assistente`, `lk-assistente-passo` |
+
+## Desenvolvimento
+
+```bash
+npm ci
+npm start             # catálogo em http://localhost:4200
+npm run test:ui       # testes (Vitest)
+npm run build:ui      # pacote em dist/ui
+```
+
+A publicação no npm é feita pelo GitHub Actions quando uma tag `vX.Y.Z` é criada, igual ao `version` de `projects/ui/package.json`.

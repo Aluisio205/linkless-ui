@@ -1,0 +1,16 @@
+<dialog #dialogo [class]="classes()" [attr.aria-labelledby]="titulo() ? idTitulo : null" (close)="aoFechar()" (cancel)="aoCancelar($event)" (click)="cliqueNoFundo($event)">
+  <div class="caixa">
+    <header>
+      @if (titulo()) {
+        <h2 [id]="idTitulo">{{ titulo() }}</h2>
+      }
+      @if (!semFechar()) {
+        <button type="button" class="fechar" [attr.aria-label]="textos().fechar" (click)="fechar()">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+        </button>
+      }
+    </header>
+    <div class="corpo"><ng-content /></div>
+    <footer><ng-content select="[lkModalRodape]" /></footer>
+  </div>
+</dialog>

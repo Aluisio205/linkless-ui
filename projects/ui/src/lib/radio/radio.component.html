@@ -1,0 +1,4 @@
+<label [for]="id()">
+  <input type="radio" [id]="id()" [name]="grupo.nome()" [checked]="marcado()" [disabled]="inativo()" (change)="grupo.escolher(valor())" (blur)="grupo.sair()">
+  <span class="texto"><ng-content /></span>
+</label>

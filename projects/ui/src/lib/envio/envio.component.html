@@ -1,0 +1,31 @@
+@if (rotulo()) {
+  <label class="rotulo" [for]="id">{{ rotulo() }}</label>
+}
+<div class="zona" (dragover)="sobre($event)" (dragleave)="arrastando.set(false)" (drop)="soltar($event)">
+  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 16V4m0 0-4 4m4-4 4 4"></path><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"></path></svg>
+  <span>{{ textos().arrasteArquivos }} {{ textos().ou }} <label class="escolher" [for]="id">{{ textos().escolherArquivos }}</label></span>
+  @if (ajuda() || limite()) {
+    <small>{{ ajuda() }}@if (ajuda() && limite()) { · }@if (limite()) {≤ {{ limite() }}}</small>
+  }
+  <input class="lk-visualmente-oculto" type="file" [id]="id" [accept]="aceitar()" [multiple]="multiplo()" [disabled]="desabilitado()" (change)="escolher($event)">
+</div>
+@for (erro of erros(); track $index) {
+  <lk-mensagem feedback tipo="perigo">{{ erro }}</lk-mensagem>
+}
+@if (arquivos().length) {
+  <ul class="arquivos">
+    @for (a of arquivos(); track $index; let i = $index) {
+      <li>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"></path><path d="M14 3v5h5"></path></svg>
+        <span class="nome">{{ a.name }}</span>
+        <span class="tamanho">{{ tamanho(a.size) }}</span>
+        @if (progresso()[a.name] !== undefined) {
+          <progress max="100" [value]="progresso()[a.name]">{{ progresso()[a.name] }}%</progress>
+        }
+        <button type="button" [attr.aria-label]="textos().remover + ' ' + a.name" (click)="remover(i)">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+        </button>
+      </li>
+    }
+  </ul>
+}

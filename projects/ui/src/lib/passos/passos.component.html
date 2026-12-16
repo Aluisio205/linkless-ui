@@ -1,0 +1,21 @@
+<ol [attr.aria-label]="textos().passo(atual() + 1, passos().length)">
+  @for (p of passos(); track $index; let i = $index) {
+    <li [class]="estados()[i]">
+      <button type="button" [disabled]="!navegavel() || p.desabilitado || i > atual()" [attr.aria-current]="i === atual() ? 'step' : null" (click)="ir(i)">
+        <span class="numero" aria-hidden="true">
+          @switch (estados()[i]) {
+            @case ('feito') { <svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"></path></svg> }
+            @case ('erro') { ! }
+            @default { {{ i + 1 }} }
+          }
+        </span>
+        <span class="textos">
+          <span class="rotulo">{{ p.rotulo }}</span>
+          @if (p.descricao) {
+            <small>{{ p.descricao }}</small>
+          }
+        </span>
+      </button>
+    </li>
+  }
+</ol>

@@ -1,0 +1,4 @@
+@use '../campo/campo-moldura';
+.moldura > svg { color: var(--lk-texto-2); }
+.nativo::-webkit-calendar-picker-indicator { cursor: pointer; opacity: .6; }
+:host-context([data-lk-tema='escuro']) .nativo::-webkit-calendar-picker-indicator, :host-context([data-theme='dark']) .nativo::-webkit-calendar-picker-indicator { filter: invert(1); }

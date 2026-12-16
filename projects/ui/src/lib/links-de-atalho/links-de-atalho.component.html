@@ -1,0 +1,5 @@
+<nav [attr.aria-label]="textos().atalhos">
+  @for (a of lista(); track a.alvo; let i = $index) {
+    <a [href]="'#' + a.alvo" [attr.accesskey]="i + 1" (click)="ir($event, a.alvo)">{{ a.rotulo }} <kbd>{{ i + 1 }}</kbd></a>
+  }
+</nav>

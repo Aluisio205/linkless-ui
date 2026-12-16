@@ -1,0 +1,21 @@
+<div class="lista" role="tablist" [attr.aria-label]="rotulo() || null">
+  @for (aba of abas(); track aba; let i = $index) {
+    <button
+      type="button"
+      role="tab"
+      [id]="aba.idAba() || null"
+      [attr.aria-selected]="i === indiceAtivo()"
+      [attr.aria-controls]="aba.idPainel() || null"
+      [tabindex]="i === indiceAtivo() ? 0 : -1"
+      [disabled]="aba.desabilitada()"
+      (click)="escolher(i)"
+      (keydown)="teclar($event, i)"
+    >
+      {{ aba.rotulo() }}
+      @if (aba.contador() !== null) {
+        <span class="contador">{{ aba.contador() }}</span>
+      }
+    </button>
+  }
+</div>
+<ng-content />

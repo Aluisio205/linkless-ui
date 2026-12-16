@@ -1,0 +1,19 @@
+:host { display: block; width: min(380px, 100%); overflow: hidden; border: 1px solid var(--lk-borda); border-radius: var(--lk-raio-lg); background: var(--lk-superficie); color: var(--lk-texto); box-shadow: var(--lk-sombra-forte); font: var(--lk-tamanho-md)/1.45 var(--lk-fonte); }
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 6px var(--lk-espaco-2); padding: var(--lk-espaco-4); border-bottom: 1px solid var(--lk-borda); }
+h2 { margin: 0; font: var(--lk-peso-titulo) var(--lk-tamanho-lg) var(--lk-fonte-titulo); }
+.contador { padding: 0 8px; border-radius: var(--lk-raio-pill); background: var(--lk-destaque-suave); font-size: var(--lk-tamanho-xs); font-weight: var(--lk-peso-forte); }
+.marcar { margin-left: auto; padding: 4px 6px; border: 0; border-radius: var(--lk-raio-sm); background: none; color: var(--lk-primaria); font: var(--lk-peso-forte) var(--lk-tamanho-sm) var(--lk-fonte); cursor: pointer; }
+.marcar:hover { text-decoration: underline; }
+ul { max-height: 420px; margin: 0; padding: 0; overflow-y: auto; list-style: none; }
+li + li { border-top: 1px solid var(--lk-borda); }
+.aviso { display: flex; gap: var(--lk-espaco-3); width: 100%; padding: var(--lk-espaco-3) var(--lk-espaco-4); border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.aviso:hover { background: var(--lk-superficie-2); }
+.aviso:focus-visible, .marcar:focus-visible { outline: none; box-shadow: inset var(--lk-foco); }
+.ponto { flex: none; width: 8px; height: 8px; margin-top: 7px; border-radius: 50%; }
+.nao-lida { background: color-mix(in srgb, var(--lk-primaria-suave) 45%, transparent); }
+.nao-lida .ponto { background: var(--lk-primaria); }
+.textos { display: flex; flex-direction: column; min-width: 0; }
+.titulo { font-weight: var(--lk-peso-forte); }
+.texto { color: var(--lk-texto-2); }
+.quando { color: var(--lk-texto-3); font-size: var(--lk-tamanho-xs); margin-top: 2px; }
+.vazio { padding: var(--lk-espaco-6); color: var(--lk-texto-3); text-align: center; }

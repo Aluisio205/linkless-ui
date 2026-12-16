@@ -1,0 +1,59 @@
+<div class="rolagem">
+  <table [attr.aria-busy]="carregando() || null">
+    @if (titulo()) {
+      <caption>{{ titulo() }}</caption>
+    }
+    <thead>
+      <tr>
+        @if (selecionavel()) {
+          <th class="selecao" scope="col">
+            <input type="checkbox" [checked]="todas()" [indeterminate]="algumas()" [attr.aria-label]="textos().selecionarTodos" (change)="alternarTodas()">
+          </th>
+        }
+        @for (c of colunas(); track c.chave) {
+          <th scope="col" [class]="c.alinhamento ?? 'esquerda'" [class.celular-oculta]="c.esconderNoCelular" [attr.aria-sort]="direcao(c)">
+            @if (c.ordenavel) {
+              <button type="button" class="ordenar" [attr.aria-label]="textos().ordenarPor(c.titulo)" (click)="ordenar(c)">
+                {{ c.titulo }}
+                <svg aria-hidden="true" viewBox="0 0 24 24" [class]="direcao(c)"><path class="cima" d="m8 10 4-4 4 4"></path><path class="baixo" d="m8 14 4 4 4-4"></path></svg>
+              </button>
+            } @else {
+              {{ c.titulo }}
+            }
+          </th>
+        }
+      </tr>
+    </thead>
+    <tbody>
+      @for (linha of visiveis(); track rastrear()(linha)) {
+        <tr [class.marcada]="marcada(linha)">
+          @if (selecionavel()) {
+            <td class="selecao"><input type="checkbox" [checked]="marcada(linha)" [attr.aria-label]="textos().selecionarTodos" (change)="alternar(linha)"></td>
+          }
+          @for (c of colunas(); track c.chave) {
+            <td [class]="c.alinhamento ?? 'esquerda'" [class.celular-oculta]="c.esconderNoCelular" [attr.data-titulo]="c.titulo">
+              @if (template(c.chave); as t) {
+                <ng-container *ngTemplateOutlet="t; context: { $implicit: linha, valor: texto(linha, c) }" />
+              } @else {
+                {{ texto(linha, c) }}
+              }
+            </td>
+          }
+        </tr>
+      } @empty {
+        <tr class="vazia">
+          <td [attr.colspan]="colunas().length + (selecionavel() ? 1 : 0)">
+            @if (carregando()) {
+              <lk-carregamento tamanho="medio" />
+            } @else {
+              {{ textos().semDados }}
+            }
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+  @if (carregando() && visiveis().length) {
+    <div class="carregando"><lk-carregamento tamanho="medio" /></div>
+  }
+</div>

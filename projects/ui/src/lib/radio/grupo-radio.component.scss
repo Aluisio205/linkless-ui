@@ -1,0 +1,4 @@
+:host { display: block; font: var(--lk-tamanho-md) var(--lk-fonte); color: var(--lk-texto); }
+.rotulo { display: block; margin-bottom: var(--lk-espaco-2); font-weight: var(--lk-peso-forte); }
+.opcoes { display: flex; flex-direction: column; gap: var(--lk-espaco-2); }
+:host(.horizontal) .opcoes { flex-direction: row; flex-wrap: wrap; gap: var(--lk-espaco-4); }

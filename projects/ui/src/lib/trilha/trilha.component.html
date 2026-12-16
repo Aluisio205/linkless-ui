@@ -1,0 +1,17 @@
+<nav [attr.aria-label]="textos().voceEstaAqui">
+  <ol>
+    @for (item of itens(); track $index; let ultimo = $last; let i = $index) {
+      <li [class.meio]="i > 0 && i < itens().length - 2">
+        @if (ultimo) {
+          <span aria-current="page">{{ item.rotulo }}</span>
+        } @else if (item.rota) {
+          <a [routerLink]="item.rota">{{ item.rotulo }}</a>
+        } @else if (item.href) {
+          <a [href]="item.href">{{ item.rotulo }}</a>
+        } @else {
+          <span>{{ item.rotulo }}</span>
+        }
+      </li>
+    }
+  </ol>
+</nav>

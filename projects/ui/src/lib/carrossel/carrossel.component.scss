@@ -1,0 +1,14 @@
+:host { display: block; }
+.janela { position: relative; overflow: hidden; border-radius: var(--lk-raio-lg); }
+.trilho { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.trilho::-webkit-scrollbar { display: none; }
+.seta { position: absolute; top: 50%; display: grid; place-items: center; width: 40px; height: 40px; margin-top: -20px; padding: 0; border: 1px solid var(--lk-borda); border-radius: 50%; background: var(--lk-superficie); color: var(--lk-texto); box-shadow: var(--lk-sombra); cursor: pointer; }
+.seta:disabled { opacity: 0; pointer-events: none; }
+.seta:focus-visible { outline: none; box-shadow: var(--lk-foco); }
+.anterior { left: var(--lk-espaco-3); } .proxima { right: var(--lk-espaco-3); }
+.seta svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.bolinhas { display: flex; justify-content: center; gap: 8px; padding: var(--lk-espaco-3) 0 0; }
+.bolinhas button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: var(--lk-raio-pill); background: var(--lk-borda-forte); cursor: pointer; transition: width var(--lk-duracao), background var(--lk-duracao); }
+.bolinhas button.ativa { width: 24px; background: var(--lk-primaria); }
+.bolinhas button:focus-visible { outline: none; box-shadow: var(--lk-foco); }
+@media (hover: none) { .seta { display: none; } }

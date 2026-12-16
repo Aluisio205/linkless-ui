@@ -1,0 +1,33 @@
+// Partes comuns dos campos (rótulo, ajuda, borda e estados). Importado pelos componentes de formulário.
+:host { display: flex; flex-direction: column; gap: 6px; font: var(--lk-tamanho-base) var(--lk-fonte); color: var(--lk-texto); min-width: 0; }
+.rotulo { font-weight: var(--lk-peso-forte); font-size: var(--lk-tamanho-md); }
+.rotulo .obrigatorio { color: var(--lk-perigo); margin-left: 2px; }
+.ajuda { font-size: var(--lk-tamanho-sm); color: var(--lk-texto-3); }
+.moldura {
+  --altura: var(--lk-altura-md);
+  display: flex;
+  align-items: center;
+  gap: var(--lk-espaco-2);
+  min-height: var(--altura);
+  padding: 0 var(--lk-espaco-3);
+  border: 1px solid var(--lk-borda);
+  border-radius: var(--lk-raio-md);
+  background: var(--lk-superficie);
+  transition: border-color var(--lk-duracao), box-shadow var(--lk-duracao);
+}
+.moldura:hover { border-color: var(--lk-borda-forte); }
+.moldura:focus-within { border-color: var(--lk-primaria); box-shadow: var(--lk-foco); }
+:host(.pequeno) .moldura { --altura: var(--lk-altura-sm); }
+:host(.grande) .moldura { --altura: var(--lk-altura-lg); }
+:host(.erro) .moldura { border-color: var(--lk-perigo); }
+:host(.sucesso) .moldura { border-color: var(--lk-sucesso); }
+:host(.aviso) .moldura { border-color: var(--lk-aviso); }
+:host(.inativo) .moldura { background: var(--lk-superficie-2); opacity: .6; cursor: not-allowed; }
+.nativo { flex: 1; min-width: 0; height: calc(var(--altura) - 2px); padding: 0; border: 0; outline: 0; background: none; color: inherit; font: inherit; }
+.nativo::placeholder { color: var(--lk-texto-3); }
+.nativo:disabled { cursor: not-allowed; }
+.acao { display: grid; place-items: center; width: 28px; height: 28px; margin-right: -6px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--lk-texto-2); cursor: pointer; flex: none; }
+.acao:hover { background: var(--lk-superficie-2); }
+.acao:focus-visible { outline: none; box-shadow: var(--lk-foco); }
+svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+::ng-deep [lkPrefixo], ::ng-deep [lkSufixo] { display: inline-flex; align-items: center; color: var(--lk-texto-2); }

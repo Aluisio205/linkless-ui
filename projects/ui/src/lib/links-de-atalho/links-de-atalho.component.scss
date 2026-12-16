@@ -1,0 +1,15 @@
+nav { position: absolute; top: 0; left: 0; z-index: calc(var(--lk-z-tooltip) + 1); display: flex; gap: var(--lk-espaco-2); padding: var(--lk-espaco-2); }
+a {
+  position: absolute;
+  left: -10000px;
+  padding: var(--lk-espaco-2) var(--lk-espaco-4);
+  border-radius: var(--lk-raio-md);
+  background: var(--lk-primaria);
+  color: var(--lk-sobre-primaria);
+  font: var(--lk-peso-forte) var(--lk-tamanho-md) var(--lk-fonte);
+  text-decoration: none;
+  box-shadow: var(--lk-sombra-forte);
+}
+nav:focus-within a { position: static; }
+a:focus-visible { outline: none; box-shadow: var(--lk-foco), var(--lk-sombra-forte); }
+kbd { margin-left: 6px; padding: 0 5px; border-radius: 4px; background: rgb(255 255 255 / 20%); font: inherit; font-size: var(--lk-tamanho-xs); }

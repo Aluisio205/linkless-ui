@@ -1,0 +1,4 @@
+<label [for]="id()">
+  <input type="checkbox" role="switch" [id]="id()" [checked]="value()" [disabled]="inativo()" [attr.aria-checked]="value()" (change)="mudar($event)" (blur)="sair()">
+  <span class="texto"><ng-content /></span>
+</label>

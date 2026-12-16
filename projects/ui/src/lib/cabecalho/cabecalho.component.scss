@@ -1,0 +1,26 @@
+:host { display: block; background: var(--lk-superficie); border-bottom: 1px solid var(--lk-borda); color: var(--lk-texto); font: var(--lk-tamanho-base) var(--lk-fonte); }
+:host(.fixo) { position: sticky; top: 0; z-index: var(--lk-z-cabecalho); }
+.barra { display: flex; align-items: center; gap: var(--lk-espaco-3); min-height: 64px; padding: calc(env(safe-area-inset-top, 0px) + 8px) var(--lk-espaco-5) 8px; }
+.icone { display: grid; place-items: center; flex: none; width: 40px; height: 40px; margin-left: -8px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--lk-texto); cursor: pointer; }
+.icone:hover { background: var(--lk-superficie-2); }
+.icone:focus-visible { outline: none; box-shadow: var(--lk-foco); }
+svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.marca { display: flex; align-items: center; }
+.marca:empty { display: none; }
+.titulos { display: flex; flex-direction: column; min-width: 0; padding-left: var(--lk-espaco-3); border-left: 1px solid var(--lk-borda); }
+.marca:empty + .titulos { padding-left: 0; border-left: 0; }
+.titulo { font: var(--lk-peso-titulo) var(--lk-tamanho-lg)/1.2 var(--lk-fonte-titulo); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.subtitulo { color: var(--lk-texto-3); font-size: var(--lk-tamanho-sm); }
+.direita { display: flex; align-items: center; gap: var(--lk-espaco-2); margin-left: auto; }
+.busca { display: flex; align-items: center; gap: 6px; height: 40px; padding: 0 var(--lk-espaco-3); border: 1px solid var(--lk-borda); border-radius: var(--lk-raio-pill); background: var(--lk-fundo); color: var(--lk-texto-2); transition: width var(--lk-duracao); width: 220px; }
+.busca:focus-within { border-color: var(--lk-primaria); box-shadow: var(--lk-foco); width: 300px; }
+.busca svg { width: 18px; height: 18px; }
+.busca input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; color: var(--lk-texto); font: inherit; }
+@media (max-width: 767px) {
+  .barra { padding-inline: var(--lk-espaco-3); }
+  .subtitulo { display: none; }
+  .busca { width: 40px; padding: 0 10px; }
+  .busca input { width: 0; }
+  :host(.buscando) .busca { position: absolute; left: var(--lk-espaco-3); right: var(--lk-espaco-3); width: auto; background: var(--lk-superficie); }
+  :host(.buscando) .busca input { width: auto; }
+}

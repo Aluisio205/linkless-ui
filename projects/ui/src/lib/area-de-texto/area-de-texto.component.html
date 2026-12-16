@@ -1,0 +1,30 @@
+@if (rotulo()) {
+  <label class="rotulo" [for]="id()">{{ rotulo() }}@if (obrigatorio()) {<span class="obrigatorio" aria-hidden="true">*</span>}</label>
+}
+<div class="moldura">
+  <textarea
+    class="nativo"
+    [id]="id()"
+    [rows]="linhas()"
+    [value]="value()"
+    [placeholder]="placeholder()"
+    [disabled]="inativo()"
+    [required]="obrigatorio()"
+    [attr.maxlength]="maximo()"
+    [attr.aria-invalid]="estado() === 'erro' || null"
+    [attr.aria-describedby]="ajuda() || maximo() ? idAjuda() : null"
+    (input)="digitar($event)"
+    (blur)="sair()"
+  ></textarea>
+</div>
+@if (ajuda() || maximo()) {
+  <span class="ajuda linha-ajuda" [id]="idAjuda()">
+    <span>{{ ajuda() }}</span>
+    @if (maximo(); as max) {
+      <span class="contador" aria-live="polite">{{ textos().caracteres(value().length, max) }}</span>
+    }
+  </span>
+}
+@if (mostraMensagem()) {
+  <lk-mensagem feedback [tipo]="estado() === 'erro' ? 'perigo' : $any(estado())">{{ mensagem() }}</lk-mensagem>
+}

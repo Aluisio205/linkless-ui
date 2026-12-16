@@ -1,0 +1,12 @@
+<div class="barra">
+  <div class="texto">
+    <strong>{{ titulo() }}</strong>
+    <p><ng-content />@if (linkPolitica()) { <a [href]="linkPolitica()">{{ textoLink() }}</a>}</p>
+  </div>
+  <div class="acoes">
+    @if (!semRecusar()) {
+      <button lkBotao variante="secundario" type="button" (click)="escolher(false)">{{ textos().recusar }}</button>
+    }
+    <button lkBotao variante="primario" type="button" (click)="escolher(true)">{{ textos().aceitar }}</button>
+  </div>
+</div>

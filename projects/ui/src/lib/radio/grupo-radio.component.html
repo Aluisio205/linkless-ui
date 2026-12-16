@@ -1,0 +1,6 @@
+<div role="radiogroup" [attr.aria-label]="rotulo() || null" [attr.aria-invalid]="estado() === 'erro' || null">
+  @if (rotulo()) {
+    <span class="rotulo" aria-hidden="true">{{ rotulo() }}</span>
+  }
+  <div class="opcoes"><ng-content /></div>
+</div>

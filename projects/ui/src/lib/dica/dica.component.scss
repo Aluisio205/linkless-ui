@@ -1,0 +1,18 @@
+:host {
+  position: fixed;
+  z-index: var(--lk-z-tooltip);
+  max-width: 260px;
+  padding: 6px 10px;
+  border-radius: var(--lk-raio-sm);
+  background: var(--lk-texto);
+  color: var(--lk-superficie);
+  font: var(--lk-peso-medio) var(--lk-tamanho-sm)/1.4 var(--lk-fonte);
+  pointer-events: none;
+  animation: lk-dica .12s ease-out;
+}
+:host::after { content: ''; position: absolute; border: 5px solid transparent; }
+:host(.cima)::after { top: 100%; left: calc(50% - 5px); border-top-color: var(--lk-texto); }
+:host(.baixo)::after { bottom: 100%; left: calc(50% - 5px); border-bottom-color: var(--lk-texto); }
+:host(.esquerda)::after { left: 100%; top: calc(50% - 5px); border-left-color: var(--lk-texto); }
+:host(.direita)::after { right: 100%; top: calc(50% - 5px); border-right-color: var(--lk-texto); }
+@keyframes lk-dica { from { opacity: 0; } }
