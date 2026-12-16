@@ -11,6 +11,7 @@ Sempre que surgir uma regra, definição ou planejamento novo nas conversas, atu
 - A conversa com o dono do projeto é em **português**. Commits e comentários de código também.
 - **Não abrir PR nem fazer merge sem o pedido explícito.** O primeiro envio foi direto na `main` (repositório novo), a pedido do dono.
 - Publicar = criar a tag `vX.Y.Z` igual ao `version` de `projects/ui/package.json` (o workflow `publicar.yml` publica com provenance). Versão publicada não muda: correção é versão nova. A tag é criada pelo dono.
+- O catálogo (`projects/catalogo`) sai no GitHub Pages (`https://aluisio205.github.io/linkless-ui/`) pelo workflow `catalogo.yml` a cada push na `main` (build com `--base-href /linkless-ui/`).
 - O segredo `NPM_TOKEN` fica só nos secrets do GitHub. Nunca no código nem no chat.
 
 ## Código

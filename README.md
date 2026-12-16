@@ -4,6 +4,7 @@ Componentes Angular do [Linkless](https://www.linkless.com.br), baseados no **Pa
 
 - Angular 22 ou mais novo: standalone, zoneless e OnPush
 - Tokens em CSS (`--lk-*`) com duas marcas: **Petróleo**, a padrão, e **reserva**, as cores atuais do Linkless
+- Catálogo com todos os componentes: https://aluisio205.github.io/linkless-ui/
 - Licença MIT ([LICENSE](LICENSE)); veja os créditos do DSGOV em [NOTICE.md](NOTICE.md)
 
 ## Instalação
