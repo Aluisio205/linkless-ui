@@ -4,8 +4,7 @@
   display: flex;
   align-items: flex-start;
   gap: var(--lk-espaco-3);
-  padding: var(--lk-espaco-3) var(--lk-espaco-4);
-  border-left: 4px solid var(--cor);
+  padding: var(--lk-espaco-4);
   border-radius: var(--lk-raio-md);
   background: var(--fundo);
   color: var(--lk-texto);
@@ -15,7 +14,7 @@
 :host(.sucesso) { --cor: var(--lk-sucesso); --fundo: var(--lk-sucesso-suave); }
 :host(.aviso) { --cor: var(--lk-aviso); --fundo: var(--lk-aviso-suave); }
 :host(.perigo) { --cor: var(--lk-perigo); --fundo: var(--lk-perigo-suave); }
-:host(.feedback) { padding: 4px 8px; border-left-width: 0; border-radius: var(--lk-raio-sm); font-size: var(--lk-tamanho-sm); gap: 6px; align-items: center; color: var(--cor); }
+:host(.feedback) { padding: 4px 8px; border-radius: var(--lk-raio-sm); font-size: var(--lk-tamanho-sm); gap: 6px; align-items: center; color: var(--cor); }
 .icone { display: flex; color: var(--cor); padding-top: 1px; }
 :host(.feedback) .icone { padding: 0; }
 .icone svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }

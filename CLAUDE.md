@@ -23,6 +23,7 @@ Sempre que surgir uma regra, definição ou planejamento novo nas conversas, atu
 - Nenhum texto fixo na interface: entra em `LkTextos` (`core/textos.ts`) em português e inglês.
 - Cores, espaços e raios só pelos tokens `--lk-*` de `projects/ui/styles/linkless-ui.css`. Token novo entra nas quatro variações (Petróleo claro/escuro e reserva claro/escuro).
 - Acessibilidade: papéis ARIA, teclado (setas, Home/End, Esc) e foco visível como no DSGOV. Nada de identidade visual do gov.br.
+- **Forma e tamanho seguem o DSGOV** (comparado em 16/12/2026 com o `@govbr-ds/core` 3.7): caixa de seleção e radio de 24 px, interruptor 52×30 (pequeno 40×24), abas de 56 px, células da tabela 16/24 px, páginas de 32 px redondas, passos de 40 px, tag de 24 px, mensagem sem faixa lateral e envio em barra de 40 px. Ficam da marca: cores, raios (`--lk-raio-*`), fonte e a escala de texto (base 15 px; o DSGOV usa 16,8 px).
 - **Uma entrada por pasta** (desde a 0.2.0): `src/lib/<pasta>/index.ts`, a linha `"./<pasta>"` nos `exports` de `projects/ui/package.json` e o `export * from '@linkless/ui/<pasta>'` em `src/public-api.ts`. Import entre pastas é sempre pelo pacote (`@linkless/ui/core`, nunca `../core/...`), senão o código (e o `LK_CONFIGURACAO`) sai duplicado em duas entradas. Só as pastas de formulário importam o `@angular/forms`.
 - Componente novo: entrada própria (acima), no catálogo (`projects/catalogo`) e no mapa do `README.md`.
 - Lógica pura (ordenar, paginar, filtrar, datas) fica em arquivo `.ts` separado e tem teste (as datas e horas em `core/datas.ts`).

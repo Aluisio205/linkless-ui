@@ -2,8 +2,8 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  height: 26px;
-  padding: 0 10px;
+  height: 24px;
+  padding: 0 var(--lk-espaco-2);
   border-radius: var(--lk-raio-pill);
   font: var(--lk-peso-forte) var(--lk-tamanho-xs) var(--lk-fonte);
   white-space: nowrap;

@@ -1,5 +1,5 @@
 @use 'escolha';
-input { border-radius: var(--lk-raio-sm); }
-input:checked::after { content: ''; width: 5px; height: 10px; border: solid var(--lk-sobre-primaria); border-width: 0 2px 2px 0; transform: translateY(-1px) rotate(45deg); }
+input { border-radius: 4px; }
+input:checked::after { content: ''; width: 6px; height: 12px; border: solid var(--lk-sobre-primaria); border-width: 0 2px 2px 0; transform: translateY(-1px) rotate(45deg); }
 input:indeterminate { background: var(--lk-primaria); border-color: var(--lk-primaria); }
-input:indeterminate::after { content: ''; width: 10px; height: 2px; background: var(--lk-sobre-primaria); }
+input:indeterminate::after { content: ''; width: 12px; height: 2px; background: var(--lk-sobre-primaria); }

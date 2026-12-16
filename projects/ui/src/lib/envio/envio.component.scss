@@ -1,9 +1,9 @@
 :host { display: flex; flex-direction: column; gap: var(--lk-espaco-2); font: var(--lk-tamanho-md) var(--lk-fonte); color: var(--lk-texto); }
 .rotulo { font-weight: var(--lk-peso-forte); }
-.zona { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: var(--lk-espaco-6); border: 2px dashed var(--lk-borda-forte); border-radius: var(--lk-raio-lg); background: var(--lk-superficie); color: var(--lk-texto-2); text-align: center; transition: border-color var(--lk-duracao), background var(--lk-duracao); }
+.zona { display: flex; align-items: center; gap: var(--lk-espaco-2); min-height: var(--lk-altura-md); padding: 6px var(--lk-espaco-4); border: 1px dashed var(--lk-borda-forte); border-radius: var(--lk-raio-md); background: var(--lk-superficie); color: var(--lk-texto-2); transition: border-color var(--lk-duracao), background var(--lk-duracao); }
 :host(.arrastando) .zona { border-color: var(--lk-primaria); background: var(--lk-primaria-suave); }
 :host(.inativo) .zona { opacity: .5; }
-.zona > svg { width: 32px; height: 32px; color: var(--lk-primaria); }
+.zona > svg { width: 20px; height: 20px; flex: none; color: var(--lk-primaria); }
 .zona:focus-within { box-shadow: var(--lk-foco); }
 .escolher { color: var(--lk-primaria); font-weight: var(--lk-peso-forte); text-decoration: underline; cursor: pointer; }
 small { color: var(--lk-texto-3); font-size: var(--lk-tamanho-sm); }

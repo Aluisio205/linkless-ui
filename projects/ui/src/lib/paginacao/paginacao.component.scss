@@ -4,11 +4,11 @@ ul { display: flex; align-items: center; gap: 6px; margin: 0 0 0 auto; padding: 
 button {
   display: grid;
   place-items: center;
-  min-width: 36px;
-  height: 36px;
+  min-width: 32px;
+  height: 32px;
   padding: 0 8px;
   border: 1px solid var(--lk-borda);
-  border-radius: var(--lk-raio-md);
+  border-radius: var(--lk-raio-pill);
   background: var(--lk-superficie);
   color: var(--lk-texto);
   font: var(--lk-peso-forte) var(--lk-tamanho-md) var(--lk-fonte);
@@ -18,6 +18,7 @@ button:hover:not(:disabled):not([aria-current]) { border-color: var(--lk-primari
 button[aria-current='page'] { background: var(--lk-primaria); border-color: var(--lk-primaria); color: var(--lk-sobre-primaria); }
 button:disabled { opacity: .4; cursor: not-allowed; }
 button:focus-visible { outline: none; box-shadow: var(--lk-foco); }
+.seta { padding: 0; }
 svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 .reticencias { padding: 0 4px; color: var(--lk-texto-3); }
 .posicao { padding: 0 var(--lk-espaco-2); font-weight: var(--lk-peso-forte); }

@@ -1,14 +1,14 @@
 :host { display: block; font: var(--lk-tamanho-sm) var(--lk-fonte); color: var(--lk-texto-3); }
 ol { display: flex; margin: 0; padding: 0; list-style: none; }
 li { position: relative; flex: 1; min-width: 0; }
-li + li::before { content: ''; position: absolute; top: 16px; right: 50%; width: 100%; height: 2px; background: var(--lk-borda); }
+li + li::before { content: ''; position: absolute; top: 20px; right: 50%; width: 100%; height: 2px; background: var(--lk-borda); }
 li.feito + li::before, li.feito + li.atual::before { background: var(--lk-primaria); }
 button { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; padding: 0 4px; border: 0; background: none; color: inherit; font: inherit; text-align: center; cursor: default; }
 button:not(:disabled) { cursor: pointer; }
 button:not(:disabled):hover .rotulo { text-decoration: underline; }
 button:focus-visible { outline: none; }
 button:focus-visible .numero { box-shadow: var(--lk-foco); }
-.numero { display: grid; place-items: center; width: 34px; height: 34px; border: 2px solid var(--lk-borda); border-radius: 50%; background: var(--lk-superficie); color: var(--lk-texto-2); font-weight: var(--lk-peso-titulo); }
+.numero { box-sizing: border-box; display: grid; place-items: center; width: 40px; height: 40px; border: 2px solid var(--lk-borda); border-radius: 50%; background: var(--lk-superficie); color: var(--lk-texto-2); font-weight: var(--lk-peso-titulo); }
 .numero svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; }
 .feito .numero { background: var(--lk-primaria); border-color: var(--lk-primaria); color: var(--lk-sobre-primaria); }
 .atual .numero { border-color: var(--lk-primaria); color: var(--lk-primaria); }
@@ -19,10 +19,10 @@ button:focus-visible .numero { box-shadow: var(--lk-foco); }
 .rotulo { overflow: hidden; text-overflow: ellipsis; }
 small { color: var(--lk-texto-3); }
 :host(.vertical) ol { flex-direction: column; gap: var(--lk-espaco-5); }
-:host(.vertical) li + li::before { top: auto; bottom: 100%; right: auto; left: 16px; width: 2px; height: var(--lk-espaco-5); }
+:host(.vertical) li + li::before { top: auto; bottom: 100%; right: auto; left: 20px; width: 2px; height: var(--lk-espaco-5); }
 :host(.vertical) button { flex-direction: row; text-align: left; gap: var(--lk-espaco-3); }
 @media (max-width: 575px) {
   :host(:not(.vertical)) .textos { display: none; }
-  :host(:not(.vertical)) li.atual .textos { display: flex; position: absolute; top: 40px; width: max-content; max-width: 60vw; }
+  :host(:not(.vertical)) li.atual .textos { display: flex; position: absolute; top: 46px; width: max-content; max-width: 60vw; }
   :host(:not(.vertical)) { padding-bottom: 24px; }
 }

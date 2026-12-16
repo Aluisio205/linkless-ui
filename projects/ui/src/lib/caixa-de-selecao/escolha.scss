@@ -7,10 +7,10 @@ input {
   display: grid;
   place-items: center;
   flex: none;
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
   margin: 0;
-  border: 2px solid var(--lk-borda-forte);
+  border: 1px solid var(--lk-borda-forte);
   background: var(--lk-superficie);
   cursor: inherit;
   transition: background var(--lk-duracao), border-color var(--lk-duracao);
@@ -19,4 +19,5 @@ input:hover:not(:disabled) { border-color: var(--lk-primaria); }
 input:checked { background: var(--lk-primaria); border-color: var(--lk-primaria); }
 input:focus-visible { outline: none; box-shadow: var(--lk-foco); }
 :host(.erro) input { border-color: var(--lk-perigo); }
+.texto { padding-top: 2px; }
 .texto:empty { display: none; }
