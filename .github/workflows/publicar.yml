@@ -9,8 +9,8 @@ jobs:
   publicar:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
@@ -22,6 +22,6 @@ jobs:
           [ "v$VERSAO" = "$GITHUB_REF_NAME" ] || { echo "Tag $GITHUB_REF_NAME diferente da versão $VERSAO"; exit 1; }
       - run: npm run test:ui
       - run: npm run build:ui
-      - run: npm publish dist/ui --provenance --access public
+      - run: npm publish ./dist/ui --provenance --access public
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
