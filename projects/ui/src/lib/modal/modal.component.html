@@ -1,4 +1,4 @@
-<dialog #dialogo [class]="classes()" [attr.aria-labelledby]="titulo() ? idTitulo : null" (close)="aoFechar()" (cancel)="aoCancelar($event)" (click)="cliqueNoFundo($event)">
+<dialog #dialogo [class]="classes()" [attr.aria-labelledby]="titulo() ? idTitulo : null" (close)="aoFechar()" (cancel)="aoCancelar($event)">
   <div class="caixa">
     <header>
       @if (titulo()) {

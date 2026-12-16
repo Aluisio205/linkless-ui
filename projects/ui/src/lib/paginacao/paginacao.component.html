@@ -1,13 +1,9 @@
 <nav [attr.aria-label]="textos().paginacao">
   @if (opcoesPorPagina().length) {
-    <label class="por-pagina">
-      <span>{{ textos().itensPorPagina }}</span>
-      <select [value]="porPagina()" (change)="mudarPorPagina($event)">
-        @for (n of opcoesPorPagina(); track n) {
-          <option [value]="n" [selected]="n === porPagina()">{{ n }}</option>
-        }
-      </select>
-    </label>
+    <div class="por-pagina">
+      <span aria-hidden="true">{{ textos().itensPorPagina }}</span>
+      <lk-selecao tamanho="pequeno" [opcoes]="opcoesSelecao()" [value]="porPagina()" [rotuloAcessivel]="textos().itensPorPagina" (valueChange)="mudarPorPagina($event)" />
+    </div>
     <span class="intervalo">{{ textos().intervalo(inicio(), fim(), total()) }}</span>
   }
   <ul>

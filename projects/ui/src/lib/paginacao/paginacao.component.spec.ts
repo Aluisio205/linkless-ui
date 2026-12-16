@@ -28,9 +28,12 @@ describe('LkPaginacao', () => {
     const f = TestBed.createComponent(Hospedeiro);
     f.componentInstance.pagina.set(5);
     await f.whenStable();
-    const select: HTMLSelectElement = f.nativeElement.querySelector('select');
-    select.value = '50';
-    select.dispatchEvent(new Event('change'));
+    const gatilho: HTMLButtonElement = f.nativeElement.querySelector('lk-selecao [role=combobox]');
+    expect(gatilho.getAttribute('aria-label')).toBe('Itens por página');
+    gatilho.click();
+    await f.whenStable();
+    const opcao = [...f.nativeElement.querySelectorAll('[role=option]')].find((o: HTMLElement) => o.textContent?.trim() === '50') as HTMLElement;
+    opcao.click();
     await f.whenStable();
     expect(f.componentInstance.porPagina()).toBe(50);
     expect(f.componentInstance.pagina()).toBe(1);

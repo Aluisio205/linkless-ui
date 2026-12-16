@@ -87,7 +87,8 @@ export class App {
     { valor: 'dir', rotulo: 'Direito Constitucional', descricao: 'P1 · Conhecimentos básicos' },
     { valor: 'adm', rotulo: 'Direito Administrativo' },
     { valor: 'mat', rotulo: 'Matemática', desabilitada: true },
-    { valor: 'aud', rotulo: 'Auditoria Governamental', descricao: 'P3 · Específicos' }
+    { valor: 'aud', rotulo: 'Auditoria Governamental', descricao: 'P3 · Específicos' },
+    { valor: 'leg', rotulo: 'Legislação Específica: Lei Orgânica do Distrito Federal e Regimento Interno da Câmara Legislativa' }
   ];
   readonly passos: LkPasso[] = [{ rotulo: 'Dados' }, { rotulo: 'Matérias' }, { rotulo: 'Cronograma', descricao: '12 datas' }, { rotulo: 'Gabaritos' }];
   readonly colunas: LkColuna<Bloco>[] = [

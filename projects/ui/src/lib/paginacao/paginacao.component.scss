@@ -23,6 +23,6 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
 .reticencias { padding: 0 4px; color: var(--lk-texto-3); }
 .posicao { padding: 0 var(--lk-espaco-2); font-weight: var(--lk-peso-forte); }
 .por-pagina { display: inline-flex; align-items: center; gap: var(--lk-espaco-2); color: var(--lk-texto-2); }
-.por-pagina select { height: 32px; padding: 0 8px; border: 1px solid var(--lk-borda); border-radius: var(--lk-raio-sm); background: var(--lk-superficie); color: var(--lk-texto); font: inherit; }
+.por-pagina lk-selecao { width: 84px; }
 .intervalo { color: var(--lk-texto-2); }
 @media (max-width: 575px) { ul { margin-left: 0; } }

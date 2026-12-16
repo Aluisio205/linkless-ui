@@ -16,8 +16,6 @@ export class LkModal {
   readonly aberta = model(false);
   readonly titulo = input('');
   readonly tamanho = input<'pequeno' | 'medio' | 'grande'>('medio');
-  /** Fechar clicando fora (padrão: sim). */
-  readonly fecharFora = input(true, { transform: booleanAttribute });
   readonly semFechar = input(false, { transform: booleanAttribute });
   readonly fechada = output<void>();
   protected readonly textos = injetarTextos();
@@ -45,9 +43,5 @@ export class LkModal {
 
   aoCancelar(evento: Event): void {
     if (this.semFechar()) evento.preventDefault();
-  }
-
-  cliqueNoFundo(evento: MouseEvent): void {
-    if (this.fecharFora() && evento.target === this.dialogo().nativeElement) this.fechar();
   }
 }

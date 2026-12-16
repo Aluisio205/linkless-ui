@@ -1,6 +1,6 @@
-import { booleanAttribute, ChangeDetectionStrategy, Component, computed, effect, ElementRef, forwardRef, inject, input, signal, viewChild } from '@angular/core';
+import { afterRenderEffect, booleanAttribute, ChangeDetectionStrategy, Component, computed, effect, ElementRef, forwardRef, inject, input, signal, viewChild } from '@angular/core';
 import { NG_VALUE_ACCESSOR } from '@angular/forms';
-import { LkControle, LkEstado } from '@linkless/ui/core';
+import { LkControle, LkEstado, mostrarPainel } from '@linkless/ui/core';
 import { lkId } from '@linkless/ui/core';
 import { injetarTextos } from '@linkless/ui/core';
 import { LkMensagem } from '@linkless/ui/mensagem';
@@ -23,7 +23,10 @@ export class LkSelecao extends LkControle<unknown> {
   readonly opcoes = input<LkOpcao[]>([]);
   readonly multiplo = input(false, { transform: booleanAttribute });
   readonly busca = input(false, { transform: booleanAttribute });
+  readonly tamanho = input<'pequeno' | 'medio' | 'grande'>('medio');
   readonly rotulo = input('');
+  /** Nome lido pelo leitor de tela quando não há rótulo visível. */
+  readonly rotuloAcessivel = input('');
   readonly ajuda = input('');
   readonly placeholder = input<string | null>(null);
   readonly estado = input<LkEstado>('normal');
@@ -35,6 +38,7 @@ export class LkSelecao extends LkControle<unknown> {
   private readonly elemento = inject(ElementRef<HTMLElement>);
   private readonly campoBusca = viewChild<ElementRef<HTMLInputElement>>('campoBusca');
   private readonly gatilho = viewChild.required<ElementRef<HTMLButtonElement>>('gatilho');
+  private readonly painel = viewChild<ElementRef<HTMLElement>>('painel');
 
   readonly aberta = signal(false);
   readonly termo = signal('');
@@ -57,12 +61,20 @@ export class LkSelecao extends LkControle<unknown> {
     return habilitadas.length > 0 && habilitadas.every((o) => this.selecionados().includes(o.valor));
   });
   protected readonly mostraMensagem = computed(() => this.estado() !== 'normal' && !!this.mensagem());
-  readonly classes = computed(() => [this.estado(), this.inativo() ? 'inativo' : '', this.aberta() ? 'aberta' : ''].join(' '));
+  readonly classes = computed(() => [this.estado(), this.tamanho(), this.inativo() ? 'inativo' : '', this.aberta() ? 'aberta' : ''].join(' '));
 
   constructor() {
     super();
     effect(() => {
       if (this.aberta() && this.busca()) queueMicrotask(() => this.campoBusca()?.nativeElement.focus());
+    });
+    // A lista vai para a camada de cima (popover), com a largura do campo: não é cortada por modal, cartão ou rolagem.
+    afterRenderEffect((aoLimpar) => {
+      const painel = this.painel()?.nativeElement;
+      if (!painel) return;
+      const gatilho = this.gatilho().nativeElement;
+      painel.style.width = `${gatilho.offsetWidth}px`;
+      aoLimpar(mostrarPainel(painel, gatilho));
     });
   }
 

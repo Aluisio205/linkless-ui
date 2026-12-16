@@ -1,5 +1,6 @@
 import { booleanAttribute, ChangeDetectionStrategy, Component, computed, input, model } from '@angular/core';
 import { injetarTextos } from '@linkless/ui/core';
+import { LkSelecao, type LkOpcao } from '@linkless/ui/selecao';
 import { paginasVisiveis, totalDePaginas } from './paginas';
 
 /**
@@ -10,6 +11,7 @@ import { paginasVisiveis, totalDePaginas } from './paginas';
   selector: 'lk-paginacao',
   templateUrl: './paginacao.component.html',
   styleUrl: './paginacao.component.scss',
+  imports: [LkSelecao],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { '[class.compacta]': 'compacta()' }
 })
@@ -31,8 +33,10 @@ export class LkPaginacao {
     if (destino !== this.pagina()) this.pagina.set(destino);
   }
 
-  mudarPorPagina(evento: Event): void {
-    this.porPagina.set(Number((evento.target as HTMLSelectElement).value));
+  protected readonly opcoesSelecao = computed<LkOpcao<number>[]>(() => this.opcoesPorPagina().map((n) => ({ valor: n, rotulo: String(n) })));
+
+  mudarPorPagina(valor: unknown): void {
+    this.porPagina.set(Number(valor));
     this.pagina.set(1);
   }
 }

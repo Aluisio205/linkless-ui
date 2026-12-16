@@ -1,6 +1,6 @@
 {
   "name": "@linkless/ui",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Componentes Angular do Linkless, baseados no Padrão Digital de Governo (DSGOV), com identidade própria, tema claro e escuro e textos em português e inglês.",
   "license": "MIT",
   "author": "Linkless",
