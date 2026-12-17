@@ -99,9 +99,26 @@ describe('posição da dica', () => {
   const alvo = { top: 100, bottom: 120, left: 100, right: 160, width: 60, height: 20 } as DOMRect;
   const tela = { width: 400, height: 400 };
   it('em cima e centralizada', () => {
-    expect(posicionarDica(alvo, { width: 80, height: 30 }, 'cima', tela)).toEqual({ top: 62, left: 90 });
+    expect(posicionarDica(alvo, { width: 80, height: 30 }, 'cima', tela)).toEqual({ top: 62, left: 90, posicao: 'cima', seta: 40 });
   });
   it('não sai da tela', () => {
     expect(posicionarDica({ ...alvo, left: 0, right: 20, width: 20 } as DOMRect, { width: 120, height: 30 }, 'cima', tela).left).toBe(4);
+  });
+  it('perto da borda direita fica dentro da área visível e a seta aponta para o elemento', () => {
+    const r = posicionarDica({ ...alvo, left: 360, right: 396, width: 36 } as DOMRect, { width: 200, height: 30 }, 'cima', tela);
+    expect(r.left).toBe(196);
+    expect(r.left + 200).toBeLessThanOrEqual(396);
+    expect(r.seta).toBe(182);
+  });
+  it('usa a área visível, não a largura da página (celular com algo mais largo que a tela)', () => {
+    const r = posicionarDica({ ...alvo, left: 300, right: 380, width: 80 } as DOMRect, { width: 260, height: 50 }, 'cima', { x: 0, y: 0, width: 393, height: 800 });
+    expect(r.left + 260).toBeLessThanOrEqual(393 - 4);
+    const rolada = posicionarDica({ ...alvo, left: 500, right: 540, width: 40 } as DOMRect, { width: 100, height: 30 }, 'cima', { x: 300, y: 0, width: 393, height: 800 });
+    expect(rolada.left).toBe(470);
+  });
+  it('troca de lado quando não cabe e cabe no oposto', () => {
+    expect(posicionarDica({ ...alvo, top: 10, bottom: 30 } as DOMRect, { width: 80, height: 30 }, 'cima', tela).posicao).toBe('baixo');
+    expect(posicionarDica({ ...alvo, left: 330, right: 390, width: 60 } as DOMRect, { width: 80, height: 30 }, 'direita', tela).posicao).toBe('esquerda');
+    expect(posicionarDica(alvo, { width: 80, height: 30 }, 'baixo', tela).posicao).toBe('baixo');
   });
 });
