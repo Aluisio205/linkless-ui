@@ -56,7 +56,7 @@
             [class.multiplo]="multiplo()"
             [attr.aria-selected]="marcada(o)"
             [attr.aria-disabled]="o.desabilitada || null"
-            (click)="escolher(o)"
+            (pointerdown)="$event.preventDefault()" (click)="escolher(o)"
             (mousemove)="ativo.set(i)"
           >
             @if (multiplo()) {

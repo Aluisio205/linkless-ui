@@ -144,7 +144,8 @@ export class LkPeriodoDeDatas extends LkControle<LkPeriodo> {
 
   saiuDoComponente(evento: FocusEvent): void {
     const destino = evento.relatedTarget as Node | null;
-    if (destino && this.elemento.nativeElement.contains(destino)) return;
+    // Foco que vai para dentro ou para um contêiner (a modal, ao clicar em algo sem foco) não fecha o painel.
+    if (destino && (this.elemento.nativeElement.contains(destino) || destino.contains(this.elemento.nativeElement))) return;
     if (this.aberta() && destino) this.fechar();
     else if (!this.aberta()) this.tocar();
   }
