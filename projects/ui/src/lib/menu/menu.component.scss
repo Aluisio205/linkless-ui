@@ -34,3 +34,5 @@ ul { display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 0; lis
   :host(.fixo) .gaveta { position: sticky; top: 0; height: 100dvh; transform: none; box-shadow: none; border-right: 1px solid var(--lk-borda); z-index: auto; }
   :host(.fixo) .fundo, :host(.fixo) .fechar { display: none; }
 }
+.grupo { padding: var(--lk-espaco-4) var(--lk-espaco-3) var(--lk-espaco-1); color: var(--lk-texto-3); font: var(--lk-peso-forte) var(--lk-tamanho-xs) var(--lk-fonte); letter-spacing: .04em; text-transform: uppercase; }
+.grupo:not(:first-child) { margin-top: var(--lk-espaco-2); border-top: 1px solid var(--lk-borda); }

@@ -3,9 +3,9 @@ import {
   input, signal, untracked, viewChild
 } from '@angular/core';
 import { NG_VALUE_ACCESSOR } from '@angular/forms';
+import { LkCalendario } from '@linkless/ui/calendario';
 import {
-  LkControle, LkDiaDaGrade, LkEstado, dentroDoLimite, formatarData, gradeDoMes, hojeIso, injetarTextos, lerData, lkId,
-  mascararData, mostrarPainel, mudarMesAno, partesDaData, prenderNoLimite, somarDias, somarMeses
+  LkControle, LkEstado, formatarData, hojeIso, injetarTextos, lerData, lkId, mascararData, mostrarPainel, partesDaData, prenderNoLimite
 } from '@linkless/ui/core';
 import { LkMensagem } from '@linkless/ui/mensagem';
 
@@ -17,7 +17,7 @@ import { LkMensagem } from '@linkless/ui/mensagem';
  */
 @Component({
   selector: 'lk-data',
-  imports: [LkMensagem],
+  imports: [LkCalendario, LkMensagem],
   templateUrl: './data.component.html',
   styleUrl: './data.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -47,26 +47,11 @@ export class LkData extends LkControle<string> {
   protected readonly texto = signal('');
   /** Dia com o foco no calendário; o mês mostrado é o dele. */
   protected readonly foco = signal(hojeIso());
-  private focarDepois = false;
 
   protected readonly hoje = hojeIso();
   protected readonly idPainel = computed(() => `${this.id()}-calendario`);
   protected readonly ordem = computed(() => this.textos().formatoData);
-  protected readonly visivel = computed(() => partesDaData(this.foco())!);
-  protected readonly semanas = computed(() => {
-    const { ano, mes } = this.visivel();
-    const dias = gradeDoMes(ano, mes);
-    return Array.from({ length: 6 }, (_, i) => dias.slice(i * 7, i * 7 + 7));
-  });
-  protected readonly podeVoltar = computed(() => {
-    const min = this.minimo();
-    const { ano, mes } = this.visivel();
-    return !min || somarDias(`${String(ano).padStart(4, '0')}-${String(mes).padStart(2, '0')}-01`, -1) >= min;
-  });
-  protected readonly podeAvancar = computed(() => {
-    const max = this.maximo();
-    return !max || somarMeses(this.foco(), 1).slice(0, 7) + '-01' <= max;
-  });
+  protected readonly focarAoAbrir = signal(false);
   protected readonly mostraMensagem = computed(() => this.estado() !== 'normal' && !!this.mensagem());
   readonly classes = computed(() => [this.estado(), this.inativo() ? 'inativo' : '', this.aberta() ? 'aberta' : ''].join(' '));
 
@@ -84,11 +69,6 @@ export class LkData extends LkControle<string> {
       const painel = this.painel()?.nativeElement;
       if (!painel) return;
       aoLimpar(mostrarPainel(painel, this.moldura().nativeElement));
-    });
-    afterRenderEffect(() => {
-      this.foco();
-      if (!this.aberta() || !this.focarDepois) return;
-      this.painel()?.nativeElement.querySelector<HTMLElement>('.dia[tabindex="0"]')?.focus();
     });
   }
 
@@ -125,70 +105,21 @@ export class LkData extends LkControle<string> {
     if (this.inativo()) return;
     const v = this.value();
     this.foco.set(partesDaData(v) ? v : prenderNoLimite(this.hoje, this.minimo(), this.maximo()));
-    this.focarDepois = focar;
+    this.focarAoAbrir.set(focar);
     this.aberta.set(true);
   }
 
   fechar(devolverFoco = false): void {
     if (!this.aberta()) return;
     this.aberta.set(false);
-    this.focarDepois = false;
     if (devolverFoco) this.campo().nativeElement.focus();
     else this.tocar();
   }
 
-  permitido(iso: string): boolean {
-    return dentroDoLimite(iso, this.minimo(), this.maximo());
-  }
-
-  escolher(dia: LkDiaDaGrade): void {
-    if (!this.permitido(dia.iso)) return;
-    this.texto.set(formatarData(dia.iso, this.ordem()));
-    this.alterar(dia.iso);
+  escolher(iso: string): void {
+    this.texto.set(formatarData(iso, this.ordem()));
+    this.alterar(iso);
     this.fechar(true);
-  }
-
-  extenso(iso: string): string {
-    const p = partesDaData(iso)!;
-    const t = this.textos();
-    const texto = t.dataPorExtenso(p.dia, p.mes, p.ano);
-    return iso === this.hoje ? `${texto}, ${t.hoje}` : texto;
-  }
-
-  mudarMes(meses: number): void {
-    this.focarDepois = false;
-    this.foco.update((f) => somarMeses(f, meses));
-  }
-
-  escolherMes(evento: Event): void {
-    const mes = Number((evento.target as HTMLSelectElement).value);
-    this.focarDepois = false;
-    this.foco.update((f) => mudarMesAno(f, partesDaData(f)!.ano, mes));
-  }
-
-  escolherAno(evento: Event): void {
-    const ano = Math.floor(Number((evento.target as HTMLInputElement).value));
-    if (!Number.isFinite(ano) || ano < 1 || ano > 9999) return;
-    this.focarDepois = false;
-    this.foco.update((f) => mudarMesAno(f, ano, partesDaData(f)!.mes));
-  }
-
-  teclarDia(evento: KeyboardEvent, dia: LkDiaDaGrade): void {
-    const passos: Record<string, () => string> = {
-      ArrowLeft: () => somarDias(dia.iso, -1),
-      ArrowRight: () => somarDias(dia.iso, 1),
-      ArrowUp: () => somarDias(dia.iso, -7),
-      ArrowDown: () => somarDias(dia.iso, 7),
-      Home: () => somarDias(dia.iso, -new Date(dia.iso + 'T00:00:00Z').getUTCDay()),
-      End: () => somarDias(dia.iso, 6 - new Date(dia.iso + 'T00:00:00Z').getUTCDay()),
-      PageUp: () => somarMeses(dia.iso, evento.shiftKey ? -12 : -1),
-      PageDown: () => somarMeses(dia.iso, evento.shiftKey ? 12 : 1)
-    };
-    const passo = passos[evento.key];
-    if (!passo) return;
-    evento.preventDefault();
-    this.focarDepois = true;
-    this.foco.set(passo());
   }
 
   teclarPainel(evento: KeyboardEvent): void {

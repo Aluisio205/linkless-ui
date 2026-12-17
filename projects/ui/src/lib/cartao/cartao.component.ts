@@ -1,8 +1,11 @@
-import { booleanAttribute, ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { booleanAttribute, ChangeDetectionStrategy, Component, input, model } from '@angular/core';
+import { injetarTextos, lkId } from '@linkless/ui/core';
 
 /**
  * Cartão (DSGOV: Card). Partes opcionais: `lkCartaoCapa` (imagem), `lkCartaoCabecalho`, o conteúdo e `lkCartaoRodape`.
  * `interativo` dá o efeito de passar o mouse (use quando o cartão inteiro é um link).
+ * `expansivel`: o que estiver em `lkCartaoMais` só aparece ao clicar em "Mostrar mais" (`[(aberto)]`).
+ * `alturaMaxima` (ex.: "240px"): o conteúdo rola dentro do cartão.
  */
 @Component({
   selector: 'lk-cartao',
@@ -16,4 +19,9 @@ export class LkCartao {
   /** Sem sombra, só a borda. */
   readonly plano = input(false, { transform: booleanAttribute });
   readonly desabilitado = input(false, { transform: booleanAttribute });
+  readonly expansivel = input(false, { transform: booleanAttribute });
+  readonly aberto = model(false);
+  readonly alturaMaxima = input<string | null>(null);
+  protected readonly textos = injetarTextos();
+  protected readonly idMais = lkId('cartao-mais');
 }

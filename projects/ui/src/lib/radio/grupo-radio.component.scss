@@ -1,4 +1,6 @@
-:host { display: block; font: var(--lk-tamanho-md) var(--lk-fonte); color: var(--lk-texto); }
-.rotulo { display: block; margin-bottom: var(--lk-espaco-2); font-weight: var(--lk-peso-forte); }
+:host { display: flex; flex-direction: column; gap: var(--lk-espaco-2); font: var(--lk-tamanho-md) var(--lk-fonte); color: var(--lk-texto); }
+.rotulo { display: block; margin-bottom: var(--lk-espaco-1); font-weight: var(--lk-peso-forte); }
 .opcoes { display: flex; flex-direction: column; gap: var(--lk-espaco-2); }
 :host(.horizontal) .opcoes { flex-direction: row; flex-wrap: wrap; gap: var(--lk-espaco-4); }
+.ajuda { display: block; margin-bottom: var(--lk-espaco-2); color: var(--lk-texto-3); font-size: var(--lk-tamanho-sm); }
+:host(.horizontal) .opcoes { gap: var(--lk-espaco-2) var(--lk-espaco-6); }

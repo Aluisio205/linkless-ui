@@ -3,3 +3,9 @@
 .nativo { height: auto; min-height: 60px; resize: vertical; line-height: 1.5; }
 .linha-ajuda { display: flex; justify-content: space-between; gap: var(--lk-espaco-3); }
 .contador { margin-left: auto; white-space: nowrap; }
+:host(.pequeno) .moldura { padding: var(--lk-espaco-1) var(--lk-espaco-2); }
+:host(.pequeno) .nativo { font-size: var(--lk-tamanho-sm); min-height: 40px; }
+:host(.grande) .moldura { padding: var(--lk-espaco-3) var(--lk-espaco-4); }
+:host(.grande) .nativo { font-size: var(--lk-tamanho-lg); }
+:host(.rotulo-ao-lado) { align-items: start; }
+:host(.rotulo-ao-lado) > .rotulo { padding-top: var(--lk-espaco-2); }

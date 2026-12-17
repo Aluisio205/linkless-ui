@@ -1,4 +1,15 @@
 <ng-content select="[lkCartaoCapa]" />
 <div class="cabecalho"><ng-content select="[lkCartaoCabecalho]" /></div>
-<div class="conteudo"><ng-content /></div>
+<div class="conteudo" [class.rola]="!!alturaMaxima()" [style.max-height]="alturaMaxima()" [attr.tabindex]="alturaMaxima() ? 0 : null">
+  <ng-content />
+  @if (expansivel()) {
+    <div class="mais" [id]="idMais" [hidden]="!aberto()"><ng-content select="[lkCartaoMais]" /></div>
+  }
+</div>
+@if (expansivel()) {
+  <button type="button" class="expandir" [attr.aria-expanded]="aberto()" [attr.aria-controls]="idMais" (click)="aberto.set(!aberto())">
+    {{ aberto() ? textos().mostrarMenos : textos().mostrarMais }}
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg>
+  </button>
+}
 <div class="rodape"><ng-content select="[lkCartaoRodape]" /></div>

@@ -6,6 +6,7 @@ import { LkAssistentePasso } from './assistente-passo.component';
 
 /**
  * Assistente (DSGOV: Wizard): fluxo em etapas com Voltar, Avançar e Concluir.
+ * `vertical`: os passos ficam numa coluna à esquerda (DSGOV: wizard vertical; em tela estreita volta para cima).
  * `<lk-assistente (concluir)="salvar()"><lk-assistente-passo rotulo="Dados">...</lk-assistente-passo>...</lk-assistente>`
  */
 @Component({
@@ -13,10 +14,12 @@ import { LkAssistentePasso } from './assistente-passo.component';
   imports: [LkPassos, LkBotao],
   templateUrl: './assistente.component.html',
   styleUrl: './assistente.component.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { '[class.vertical]': 'vertical()' }
 })
 export class LkAssistente {
   readonly atual = model(0);
+  readonly vertical = input(false, { transform: booleanAttribute });
   readonly textoConcluir = input<string | null>(null);
   readonly concluindo = input(false, { transform: booleanAttribute });
   readonly concluir = output<void>();

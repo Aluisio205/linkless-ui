@@ -24,3 +24,12 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
   :host(.buscando) .busca { position: absolute; left: var(--lk-espaco-3); right: var(--lk-espaco-3); width: auto; background: var(--lk-superficie); }
   :host(.buscando) .busca input { width: auto; }
 }
+
+/* Compacto (DSGOV: header compacto). */
+.barra { transition: min-height var(--lk-duracao), padding var(--lk-duracao); }
+:host(.compacto) .barra { min-height: 48px; padding-top: calc(env(safe-area-inset-top, 0px) + 4px); padding-bottom: 4px; }
+:host(.compacto) .titulo { font-size: var(--lk-tamanho-md); }
+:host(.compacto) .subtitulo { display: none; }
+:host(.compacto) .busca { height: 32px; }
+:host(.compacto) .icone { width: 32px; height: 32px; margin-left: -4px; }
+:host(.compacto) .marca { max-height: 32px; overflow: hidden; }

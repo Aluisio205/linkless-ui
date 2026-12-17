@@ -33,55 +33,7 @@
 </div>
 @if (aberta()) {
   <div #painel class="painel" popover="manual" role="dialog" [id]="idPainel()" [attr.aria-label]="rotulo() || textos().abrirCalendario" (keydown)="teclarPainel($event)">
-    <div class="topo">
-      <button type="button" class="seta" [disabled]="!podeVoltar()" [attr.aria-label]="textos().mesAnterior" (click)="mudarMes(-1)">
-        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"></path></svg>
-      </button>
-      <div class="mes-ano">
-      <select class="mes" [attr.aria-label]="textos().mes" (change)="escolherMes($event)">
-        @for (nome of textos().meses; track $index) {
-          <option [value]="$index + 1" [selected]="$index + 1 === visivel().mes">{{ nome }}</option>
-        }
-      </select>
-      <input class="ano" type="number" inputmode="numeric" min="1" max="9999" [attr.aria-label]="textos().ano" [value]="visivel().ano" (change)="escolherAno($event)">
-      </div>
-      <button type="button" class="seta" [disabled]="!podeAvancar()" [attr.aria-label]="textos().proximoMes" (click)="mudarMes(1)">
-        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"></path></svg>
-      </button>
-    </div>
-    <table class="grade" role="grid" [attr.aria-label]="textos().meses[visivel().mes - 1] + ' ' + visivel().ano">
-      <thead>
-        <tr>
-          @for (curto of textos().diasDaSemanaCurtos; track $index) {
-            <th scope="col" [attr.abbr]="textos().diasDaSemana[$index]">{{ curto }}</th>
-          }
-        </tr>
-      </thead>
-      <tbody>
-        @for (semana of semanas(); track $index) {
-          <tr>
-            @for (dia of semana; track dia.iso) {
-              <td>
-                <button
-                  type="button"
-                  class="dia"
-                  [class.fora]="!dia.doMes"
-                  [class.hoje]="dia.iso === hoje"
-                  [class.escolhido]="dia.iso === value()"
-                  [attr.tabindex]="dia.iso === foco() ? 0 : -1"
-                  [attr.aria-selected]="dia.iso === value()"
-                  [attr.aria-current]="dia.iso === hoje ? 'date' : null"
-                  [attr.aria-disabled]="!permitido(dia.iso) || null"
-                  [attr.aria-label]="extenso(dia.iso)"
-                  (click)="escolher(dia)"
-                  (keydown)="teclarDia($event, dia)"
-                >{{ dia.dia }}</button>
-              </td>
-            }
-          </tr>
-        }
-      </tbody>
-    </table>
+    <lk-calendario [(foco)]="foco" [escolhido]="value() || null" [minimo]="minimo()" [maximo]="maximo()" [focar]="focarAoAbrir()" (dia)="escolher($event)" />
   </div>
 }
 @if (ajuda()) {

@@ -1,9 +1,10 @@
-import { ChangeDetectionStrategy, Component, ElementRef, computed, contentChildren, effect, input, model, signal, viewChild } from '@angular/core';
+import { booleanAttribute, ChangeDetectionStrategy, Component, ElementRef, computed, contentChildren, effect, input, model, signal, viewChild } from '@angular/core';
 import { injetarTextos } from '@linkless/ui/core';
 import { LkCarrosselSlide } from './carrossel-slide.component';
 
 /**
  * Carrossel (DSGOV: Carousel): slides com setas, bolinhas e arrastar no toque (rolagem com encaixe).
+ * `circular`: do último volta ao primeiro pelas setas (e vice-versa). Slides com texto: `titulo` e `texto` no `lk-carrossel-slide`.
  * `automatico` (em ms) passa sozinho, para no mouse, no foco e com "reduzir movimento" do sistema.
  */
 @Component({
@@ -17,6 +18,7 @@ export class LkCarrossel {
   readonly rotulo = input('');
   readonly atual = model(0);
   readonly automatico = input<number | null>(null);
+  readonly circular = input(false, { transform: booleanAttribute });
   readonly slides = contentChildren(LkCarrosselSlide, { read: ElementRef });
   protected readonly textos = injetarTextos();
   protected readonly pausado = signal(false);
@@ -34,6 +36,14 @@ export class LkCarrossel {
     effect(() => {
       this.slides().forEach((s, i) => (s.nativeElement as HTMLElement).setAttribute('aria-label', this.textos().slide(i + 1, this.total())));
     });
+  }
+
+  anterior(): void {
+    this.ir(this.circular() && this.atual() === 0 ? this.total() - 1 : this.atual() - 1);
+  }
+
+  proximo(): void {
+    this.ir(this.circular() && this.atual() === this.total() - 1 ? 0 : this.atual() + 1);
   }
 
   ir(i: number): void {

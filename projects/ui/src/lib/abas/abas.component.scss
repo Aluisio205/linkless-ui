@@ -22,3 +22,10 @@ button:focus-visible { outline: none; box-shadow: inset var(--lk-foco); }
 button:disabled { opacity: .45; cursor: not-allowed; }
 .contador { min-width: 20px; height: 20px; padding: 0 6px; border-radius: var(--lk-raio-pill); background: var(--lk-superficie-2); color: var(--lk-texto-2); font-size: var(--lk-tamanho-xs); line-height: 20px; text-align: center; }
 button[aria-selected='true'] .contador { background: var(--lk-primaria-suave); color: var(--lk-primaria); }
+:host(.alta) button { min-height: 40px; padding: 0 var(--lk-espaco-4); font-size: var(--lk-tamanho-md); }
+:host(.baixa) button { min-height: 64px; padding: 0 var(--lk-espaco-8); }
+.icone { display: inline-flex; }
+.icone ::ng-deep svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.icones-em-cima button { flex-direction: column; justify-content: center; gap: 2px; padding-block: var(--lk-espaco-2); font-size: var(--lk-tamanho-md); }
+.icones-em-cima .contador { position: absolute; top: 6px; right: 8px; }
+.icones-em-cima button { position: relative; }

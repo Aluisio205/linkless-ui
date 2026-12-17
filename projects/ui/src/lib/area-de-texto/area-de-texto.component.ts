@@ -23,12 +23,15 @@ export class LkAreaDeTexto extends LkControle<string> {
   readonly placeholder = input('');
   readonly obrigatorio = input(false, { transform: booleanAttribute });
   readonly linhas = input(4);
+  readonly tamanho = input<'pequeno' | 'medio' | 'grande'>('medio');
+  readonly destaque = input(false, { transform: booleanAttribute });
+  readonly rotuloAoLado = input(false, { transform: booleanAttribute });
   readonly maximo = input<number | null>(null);
   readonly id = input(lkId('area'));
   protected readonly textos = injetarTextos();
   protected readonly idAjuda = computed(() => `${this.id()}-ajuda`);
   protected readonly mostraMensagem = computed(() => this.estado() !== 'normal' && !!this.mensagem());
-  readonly classes = computed(() => [this.estado(), this.inativo() ? 'inativo' : ''].join(' '));
+  readonly classes = computed(() => [this.estado(), this.tamanho(), this.destaque() ? 'destaque' : '', this.rotuloAoLado() ? 'rotulo-ao-lado' : '', this.inativo() ? 'inativo' : ''].join(' '));
 
   protected valorInicial(): string {
     return '';

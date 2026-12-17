@@ -3,10 +3,10 @@
     <ng-content />
   </div>
   @if (total() > 1) {
-    <button type="button" class="seta anterior" [disabled]="atual() === 0" [attr.aria-label]="textos().slideAnterior" (click)="ir(atual() - 1)">
+    <button type="button" class="seta anterior" [disabled]="!circular() && atual() === 0" [attr.aria-label]="textos().slideAnterior" (click)="anterior()">
       <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"></path></svg>
     </button>
-    <button type="button" class="seta proxima" [disabled]="atual() === total() - 1" [attr.aria-label]="textos().proximoSlide" (click)="ir(atual() + 1)">
+    <button type="button" class="seta proxima" [disabled]="!circular() && atual() === total() - 1" [attr.aria-label]="textos().proximoSlide" (click)="proximo()">
       <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"></path></svg>
     </button>
   }

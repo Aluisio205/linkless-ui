@@ -1,1 +1,18 @@
-<ng-content />
+<div class="midia">
+  <ng-content />
+  @if (legenda() === 'sobre') {
+    <ng-container [ngTemplateOutlet]="textoDaLegenda" />
+  }
+</div>
+@if (legenda() === 'abaixo') {
+  <ng-container [ngTemplateOutlet]="textoDaLegenda" />
+}
+
+<ng-template #textoDaLegenda>
+  @if (titulo() || texto()) {
+    <div class="legenda">
+      @if (titulo()) { <strong>{{ titulo() }}</strong> }
+      @if (texto()) { <p>{{ texto() }}</p> }
+    </div>
+  }
+</ng-template>

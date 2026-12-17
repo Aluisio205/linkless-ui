@@ -1,21 +1,28 @@
-import { ChangeDetectionStrategy, Component, computed, contentChildren, effect, input, model } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
+import { booleanAttribute, ChangeDetectionStrategy, Component, computed, contentChildren, effect, input, model } from '@angular/core';
 import { lkId } from '@linkless/ui/core';
 import { LkAba } from './aba.component';
 
 /**
  * Abas (DSGOV: Tab). `<lk-abas [(ativa)]="aba"><lk-aba rotulo="Estudos" valor="estudos">...</lk-aba></lk-abas>`.
  * Teclado: setas, Home e End (padrão de abas do WAI-ARIA). Rola na horizontal quando não cabe.
+ * Ícone na aba com `<ng-template lkAbaIcone>` (com `iconesEmCima`, o ícone fica sobre o texto).
+ * `densidade`: alta (40 px), normal (56 px) ou baixa (64 px).
  */
 @Component({
   selector: 'lk-abas',
   templateUrl: './abas.component.html',
   styleUrl: './abas.component.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  imports: [NgTemplateOutlet],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { '[class]': 'densidade()' }
 })
 export class LkAbas {
   /** Valor (ou posição) da aba ativa. */
   readonly ativa = model<string | number>(0);
   readonly rotulo = input('');
+  readonly densidade = input<'alta' | 'normal' | 'baixa'>('normal');
+  readonly iconesEmCima = input(false, { transform: booleanAttribute });
   readonly abas = contentChildren(LkAba);
   private readonly id = lkId('abas');
   protected readonly indiceAtivo = computed(() => {

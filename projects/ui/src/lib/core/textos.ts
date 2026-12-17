@@ -12,6 +12,9 @@ export interface LkTextos {
   proxima: string;
   paginacao: string;
   pagina: (n: number) => string;
+  paginaRotulo: string;
+  irParaPagina: string;
+  deTotal: (n: number) => string;
   itensPorPagina: string;
   intervalo: (inicio: number, fim: number, total: number) => string;
   voltar: string;
@@ -20,6 +23,7 @@ export interface LkTextos {
   abrirMenu: string;
   fecharMenu: string;
   menu: string;
+  maisAcoes: string;
   irParaConteudo: string;
   irParaMenu: string;
   irParaRodape: string;
@@ -71,6 +75,12 @@ export interface LkTextos {
   diasDaSemanaCurtos: string[];
   dataPorExtenso: (dia: number, mes: number, ano: number) => string;
   hoje: string;
+  mostrarMais: string;
+  mostrarMenos: string;
+  de: string;
+  ate: string;
+  escolhaOInicio: string;
+  escolhaOFim: string;
   abrirRelogio: string;
   hora: string;
   minutos: string;
@@ -88,6 +98,9 @@ export const LK_TEXTOS_PT: LkTextos = {
   proxima: 'Próxima',
   paginacao: 'Paginação',
   pagina: (n) => `Página ${n}`,
+  paginaRotulo: 'Página',
+  irParaPagina: 'Ir para a página',
+  deTotal: (n) => `de ${n}`,
   itensPorPagina: 'Itens por página',
   intervalo: (i, f, t) => `${i}–${f} de ${t}`,
   voltar: 'Voltar',
@@ -96,6 +109,7 @@ export const LK_TEXTOS_PT: LkTextos = {
   abrirMenu: 'Abrir menu',
   fecharMenu: 'Fechar menu',
   menu: 'Menu',
+  maisAcoes: 'Mais ações',
   irParaConteudo: 'Ir para o conteúdo',
   irParaMenu: 'Ir para o menu',
   irParaRodape: 'Ir para o rodapé',
@@ -145,6 +159,12 @@ export const LK_TEXTOS_PT: LkTextos = {
   diasDaSemanaCurtos: ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'],
   dataPorExtenso: (d, m, a) => `${d} de ${LK_MESES_PT[m - 1].toLowerCase()} de ${a}`,
   hoje: 'hoje',
+  mostrarMais: 'Mostrar mais',
+  mostrarMenos: 'Mostrar menos',
+  de: 'De',
+  ate: 'até',
+  escolhaOInicio: 'Escolha o primeiro dia',
+  escolhaOFim: 'Agora escolha o último dia',
   abrirRelogio: 'Escolher a hora',
   hora: 'Hora',
   minutos: 'Minutos',
@@ -159,6 +179,9 @@ export const LK_TEXTOS_EN: LkTextos = {
   proxima: 'Next',
   paginacao: 'Pagination',
   pagina: (n) => `Page ${n}`,
+  paginaRotulo: 'Page',
+  irParaPagina: 'Go to page',
+  deTotal: (n) => `of ${n}`,
   itensPorPagina: 'Items per page',
   intervalo: (i, f, t) => `${i}–${f} of ${t}`,
   voltar: 'Back',
@@ -167,6 +190,7 @@ export const LK_TEXTOS_EN: LkTextos = {
   abrirMenu: 'Open menu',
   fecharMenu: 'Close menu',
   menu: 'Menu',
+  maisAcoes: 'More actions',
   irParaConteudo: 'Skip to content',
   irParaMenu: 'Skip to menu',
   irParaRodape: 'Skip to footer',
@@ -216,6 +240,12 @@ export const LK_TEXTOS_EN: LkTextos = {
   diasDaSemanaCurtos: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
   dataPorExtenso: (d, m, a) => `${LK_MESES_EN[m - 1]} ${d}, ${a}`,
   hoje: 'today',
+  mostrarMais: 'Show more',
+  mostrarMenos: 'Show less',
+  de: 'From',
+  ate: 'to',
+  escolhaOInicio: 'Choose the first day',
+  escolhaOFim: 'Now choose the last day',
   abrirRelogio: 'Choose the time',
   hora: 'Hour',
   minutos: 'Minutes',

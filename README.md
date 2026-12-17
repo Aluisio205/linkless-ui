@@ -70,42 +70,42 @@ Para criar a sua marca, basta redefinir as variáveis `--lk-primaria`, `--lk-des
 
 | DSGOV | Linkless UI |
 |---|---|
-| Avatar | `lk-avatar` |
+| Avatar | `lk-avatar` (com menu: dentro do `lkMenuGatilho` do `lk-menu-de-contexto`) |
 | Breadcrumb | `lk-trilha` |
 | Button | `button[lkBotao]`, `a[lkBotao]` |
-| Card | `lk-cartao` |
-| Carousel | `lk-carrossel`, `lk-carrossel-slide` |
-| Checkbox | `lk-caixa-de-selecao` |
+| Card | `lk-cartao` (`expansivel` com `[lkCartaoMais]`, `alturaMaxima` com rolagem) |
+| Carousel | `lk-carrossel` (`circular`), `lk-carrossel-slide` (`titulo`, `texto`, `legenda`) |
+| Checkbox | `lk-caixa-de-selecao`, `lk-grupo-de-caixas` |
 | Collapse / Accordion | `lk-acordeao`, `lk-acordeao-item` |
 | Cookiebar | `lk-aviso-de-cookies` |
-| Datetimepicker | `lk-data` (calendário próprio, máscara dd/mm/aaaa), `lk-hora` (hh:mm, setas, `passo`) e `lk-data-hora` (seletor nativo do navegador) |
-| Divider | `lk-divisor` |
+| Datetimepicker | `lk-data` (calendário próprio, máscara dd/mm/aaaa), `lk-periodo` (intervalo de datas), `lk-hora` (hh:mm, setas, `passo`), `lk-calendario` (só a grade) e `lk-data-hora` (seletor nativo do navegador) |
+| Divider | `lk-divisor` (`estilo` contínuo/tracejado/pontilhado, `espessura` 1 a 4) |
 | Footer | `lk-rodape` |
-| Header | `lk-cabecalho` |
-| Input | `lk-campo` |
+| Header | `lk-cabecalho` (`compacto`, `compactarAoRolar`) |
+| Input | `lk-campo` (`destaque`, `rotuloAoLado`) |
 | Item | `lk-item` |
-| List | `lk-lista` |
+| List | `lk-lista` (`densidade`), `lk-grupo-da-lista` |
 | Loading | `lk-carregamento` |
 | Magic button | `button[lkBotaoMagico]` |
-| Menu | `lk-menu` |
+| Menu | `lk-menu` (itens com `grupo`), `lk-menu-de-contexto` (ações, ⋮) |
 | Message | `lk-mensagem` |
 | Modal | `lk-modal` |
 | Notification | `lk-notificacao` |
-| Pagination | `lk-paginacao` |
-| Radio | `lk-grupo-radio`, `lk-radio` |
+| Pagination | `lk-paginacao` (`compacta`, `contextual`, `tamanho`) |
+| Radio | `lk-grupo-radio` (`ajuda`, `mensagem`), `lk-radio` |
 | Scrim | `lk-sobreposicao` |
 | Select | `lk-selecao` |
 | Sign-in | `lk-entrar` |
 | Skiplink | `lk-links-de-atalho` |
-| Step | `lk-passos` |
-| Switch | `lk-interruptor` |
-| Tab | `lk-abas`, `lk-aba` |
-| Table | `lk-tabela` (+ `ng-template[lkCelula]`) |
-| Tag | `lk-tag` |
-| Textarea | `lk-area-de-texto` |
-| Tooltip | `[lkDica]` |
+| Step | `lk-passos` (`vertical`, `vazio`, ícone por passo) |
+| Switch | `lk-interruptor` (`tamanho` até grande, `icone`, `textoEmCima`, `textoLigado`/`textoDesligado`) |
+| Tab | `lk-abas` (`densidade`, `iconesEmCima`), `lk-aba` (+ `ng-template[lkAbaIcone]`) |
+| Table | `lk-tabela` (+ `ng-template[lkCelula]`; coluna com `grupo` faz o cabeçalho agrupado) |
+| Tag | `lk-tag` (`tamanho`, `contador`, `status`), `lk-grupo-de-tags` (escolha) |
+| Textarea | `lk-area-de-texto` (`tamanho`, `destaque`, `rotuloAoLado`) |
+| Tooltip | `[lkDica]` (`lkDicaTipo`, `lkDicaTempo`), `lk-popover` + `[lkPopover]` |
 | Upload | `lk-envio` |
-| Wizard | `lk-assistente`, `lk-assistente-passo` |
+| Wizard | `lk-assistente` (`vertical`), `lk-assistente-passo` |
 
 ## Desenvolvimento
 

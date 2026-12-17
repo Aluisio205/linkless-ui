@@ -11,6 +11,8 @@ export interface LkMenuItem {
   /** Contador ou rótulo curto à direita (ex.: 3). */
   selo?: string | number;
   filhos?: LkMenuItem[];
+  /** Título da seção: aparece acima do primeiro item de cada grupo (DSGOV: menu com grupos). */
+  grupo?: string;
 }
 
 /**
@@ -46,6 +48,13 @@ export class LkMenu {
     if (s.has(item.rotulo)) s.delete(item.rotulo);
     else s.add(item.rotulo);
     this.expandidos.set(s);
+  }
+
+  /** Mostra o título do grupo quando o item abre uma seção nova. */
+  novoGrupo(i: number): string | null {
+    const lista = this.itens();
+    const g = lista[i]?.grupo;
+    return g && (i === 0 || lista[i - 1].grupo !== g) ? g : null;
   }
 
   navegou(): void {

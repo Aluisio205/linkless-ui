@@ -1,0 +1,9 @@
+@if (expansivel()) {
+  <button type="button" class="titulo" [attr.aria-expanded]="aberto()" [attr.aria-controls]="id" (click)="aberto.set(!aberto())">
+    <span>{{ titulo() }}</span>
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg>
+  </button>
+} @else {
+  <span class="titulo" [id]="id + '-titulo'">{{ titulo() }}</span>
+}
+<div class="itens" role="list" [id]="id" [attr.aria-labelledby]="expansivel() ? null : id + '-titulo'" [hidden]="expansivel() && !aberto()"><ng-content /></div>

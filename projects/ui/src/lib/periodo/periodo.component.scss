@@ -1,0 +1,10 @@
+@use '../campo/campo-moldura';
+@use '../core/painel';
+
+:host { position: relative; }
+.moldura > .acao { color: var(--lk-primaria); }
+:host(.aberta) .moldura { border-color: var(--lk-primaria); }
+.moldura .nativo { flex: 1 1 0; min-width: 9ch; }
+.ate { flex: none; color: var(--lk-texto-3); font-size: var(--lk-tamanho-sm); }
+.painel { width: 332px; }
+.dica { margin: 0 0 var(--lk-espaco-2); color: var(--lk-texto-2); font-size: var(--lk-tamanho-sm); text-align: center; }

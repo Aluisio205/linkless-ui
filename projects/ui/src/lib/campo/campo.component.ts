@@ -30,6 +30,10 @@ export class LkCampo extends LkControle<string> {
   readonly somenteLeitura = input(false, { transform: booleanAttribute });
   readonly limpavel = input(false, { transform: booleanAttribute });
   readonly tamanho = input<'pequeno' | 'medio' | 'grande'>('medio');
+  /** Fundo cinza e sem borda (DSGOV: highlight). */
+  readonly destaque = input(false, { transform: booleanAttribute });
+  /** Rótulo à esquerda do campo (DSGOV: inline). */
+  readonly rotuloAoLado = input(false, { transform: booleanAttribute });
   readonly autocomplete = input<string | null>(null);
   readonly inputmode = input<string | null>(null);
   readonly maximo = input<number | null>(null);
@@ -44,7 +48,7 @@ export class LkCampo extends LkControle<string> {
     () => [this.ajuda() ? this.idAjuda() : '', this.mostraMensagem() ? this.idMensagem() : ''].filter(Boolean).join(' ') || null
   );
   protected readonly mostraMensagem = computed(() => this.estado() !== 'normal' && !!this.mensagem());
-  readonly classes = computed(() => [this.estado(), this.tamanho(), this.inativo() ? 'inativo' : ''].join(' '));
+  readonly classes = computed(() => [this.estado(), this.tamanho(), this.destaque() ? 'destaque' : '', this.rotuloAoLado() ? 'rotulo-ao-lado' : '', this.inativo() ? 'inativo' : ''].join(' '));
 
   protected valorInicial(): string {
     return '';

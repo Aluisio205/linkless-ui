@@ -1,4 +1,4 @@
-<div class="lista" role="tablist" [attr.aria-label]="rotulo() || null">
+<div class="lista" [class.icones-em-cima]="iconesEmCima()" role="tablist" [attr.aria-label]="rotulo() || null">
   @for (aba of abas(); track aba; let i = $index) {
     <button
       type="button"
@@ -11,7 +11,10 @@
       (click)="escolher(i)"
       (keydown)="teclar($event, i)"
     >
-      {{ aba.rotulo() }}
+      @if (aba.icone(); as icone) {
+        <span class="icone" aria-hidden="true"><ng-container [ngTemplateOutlet]="icone" /></span>
+      }
+      <span class="texto">{{ aba.rotulo() }}</span>
       @if (aba.contador() !== null) {
         <span class="contador">{{ aba.contador() }}</span>
       }

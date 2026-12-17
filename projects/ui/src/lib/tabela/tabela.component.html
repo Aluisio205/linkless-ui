@@ -4,25 +4,34 @@
       <caption>{{ titulo() }}</caption>
     }
     <thead>
-      <tr>
-        @if (selecionavel()) {
-          <th class="selecao" scope="col">
-            <input type="checkbox" [checked]="todas()" [indeterminate]="algumas()" [attr.aria-label]="textos().selecionarTodos" (change)="alternarTodas()">
-          </th>
-        }
-        @for (c of colunas(); track c.chave) {
-          <th scope="col" [class]="c.alinhamento ?? 'esquerda'" [class.celular-oculta]="c.esconderNoCelular" [attr.aria-sort]="direcao(c)">
-            @if (c.ordenavel) {
-              <button type="button" class="ordenar" [attr.aria-label]="textos().ordenarPor(c.titulo)" (click)="ordenar(c)">
-                {{ c.titulo }}
-                <svg aria-hidden="true" viewBox="0 0 24 24" [class]="direcao(c)"><path class="cima" d="m8 10 4-4 4 4"></path><path class="baixo" d="m8 14 4 4 4-4"></path></svg>
-              </button>
+      @if (grupos(); as grupos) {
+        <tr>
+          @if (selecionavel()) {
+            <ng-container *ngTemplateOutlet="caixaDeTodas; context: { $implicit: 2 }" />
+          }
+          @for (g of grupos; track $index) {
+            @if ('grupo' in g) {
+              <th scope="colgroup" class="grupo" [attr.colspan]="g.colunas">{{ g.grupo }}</th>
             } @else {
-              {{ c.titulo }}
+              <ng-container *ngTemplateOutlet="tituloDaColuna; context: { $implicit: g.coluna, linhas: 2 }" />
             }
-          </th>
-        }
-      </tr>
+          }
+        </tr>
+        <tr>
+          @for (c of colunasDosGrupos(); track c.chave) {
+            <ng-container *ngTemplateOutlet="tituloDaColuna; context: { $implicit: c, linhas: 1 }" />
+          }
+        </tr>
+      } @else {
+        <tr>
+          @if (selecionavel()) {
+            <ng-container *ngTemplateOutlet="caixaDeTodas; context: { $implicit: 1 }" />
+          }
+          @for (c of colunas(); track c.chave) {
+            <ng-container *ngTemplateOutlet="tituloDaColuna; context: { $implicit: c, linhas: 1 }" />
+          }
+        </tr>
+      }
     </thead>
     <tbody>
       @for (linha of visiveis(); track rastrear()(linha)) {
@@ -57,3 +66,22 @@
     <div class="carregando"><lk-carregamento tamanho="medio" /></div>
   }
 </div>
+
+<ng-template #caixaDeTodas let-linhas>
+  <th class="selecao" scope="col" [attr.rowspan]="linhas > 1 ? linhas : null">
+    <input type="checkbox" [checked]="todas()" [indeterminate]="algumas()" [attr.aria-label]="textos().selecionarTodos" (change)="alternarTodas()">
+  </th>
+</ng-template>
+
+<ng-template #tituloDaColuna let-c let-linhas="linhas">
+  <th scope="col" [class]="c.alinhamento ?? 'esquerda'" [class.celular-oculta]="c.esconderNoCelular" [attr.rowspan]="linhas > 1 ? linhas : null" [attr.aria-sort]="direcao(c)">
+    @if (c.ordenavel) {
+      <button type="button" class="ordenar" [attr.aria-label]="textos().ordenarPor(c.titulo)" (click)="ordenar(c)">
+        {{ c.titulo }}
+        <svg aria-hidden="true" viewBox="0 0 24 24" [class]="direcao(c)"><path class="cima" d="m8 10 4-4 4 4"></path><path class="baixo" d="m8 14 4 4 4-4"></path></svg>
+      </button>
+    } @else {
+      {{ c.titulo }}
+    }
+  </th>
+</ng-template>

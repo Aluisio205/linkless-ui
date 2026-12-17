@@ -1,0 +1,20 @@
+@if (rotulo()) {
+  <span class="rotulo" aria-hidden="true">{{ rotulo() }}</span>
+}
+<div class="tags" role="group" [attr.aria-label]="rotulo() || null">
+  @for (o of opcoes(); track $index) {
+    <button
+      type="button"
+      class="tag"
+      [class.marcada]="marcada(o)"
+      [attr.aria-pressed]="marcada(o)"
+      [disabled]="o.desabilitada || inativo()"
+      (click)="alternar(o)"
+    >
+      {{ o.rotulo }}
+      @if (marcada(o)) {
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"></path></svg>
+      }
+    </button>
+  }
+</div>

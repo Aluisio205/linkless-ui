@@ -1,0 +1,18 @@
+@use '../core/painel';
+
+:host { position: relative; display: inline-block; font: var(--lk-tamanho-base) var(--lk-fonte); color: var(--lk-texto); }
+.gatilho { display: inline-flex; align-items: center; justify-content: center; gap: var(--lk-espaco-2); min-width: 40px; height: 40px; padding: 0; border: 0; border-radius: var(--lk-raio-pill); background: none; color: var(--lk-primaria); font: inherit; cursor: pointer; }
+.gatilho.proprio { padding: 0 var(--lk-espaco-2) 0 4px; color: var(--lk-texto); }
+.gatilho:hover { background: var(--lk-superficie-2); }
+.gatilho:focus-visible { outline: none; box-shadow: var(--lk-foco); }
+.gatilho > svg { width: 20px; height: 20px; fill: currentColor; }
+.conteudo { display: contents; }
+.painel { min-width: 200px; padding: var(--lk-espaco-1) 0; list-style: none; }
+.painel:popover-open { position: fixed; inset: auto; margin: 0; }
+li.separar { margin-top: var(--lk-espaco-1); padding-top: var(--lk-espaco-1); border-top: 1px solid var(--lk-borda); }
+button[role='menuitem'] { display: flex; align-items: center; gap: var(--lk-espaco-3); width: 100%; min-height: 40px; padding: 0 var(--lk-espaco-4); border: 0; background: none; color: var(--lk-texto); font: inherit; text-align: left; cursor: pointer; }
+button[role='menuitem']:hover:not(:disabled), button[role='menuitem']:focus-visible { outline: none; background: var(--lk-superficie-2); }
+button[role='menuitem']:focus-visible { box-shadow: inset 0 0 0 2px var(--lk-primaria); }
+button[role='menuitem']:disabled { opacity: .45; cursor: not-allowed; }
+button[role='menuitem'].perigo { color: var(--lk-perigo); }
+button[role='menuitem'] svg { flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }

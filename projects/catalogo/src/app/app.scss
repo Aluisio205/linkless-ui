@@ -30,3 +30,7 @@ h2 small { margin-left: 6px; color: var(--lk-texto-3); font: var(--lk-tamanho-sm
 .rodape-marca { display: flex; flex-direction: column; gap: 6px; }
 .rodape-marca p { margin: 0; }
 @media (max-width: 767px) { .grade { grid-template-columns: 1fr; } .preferencias lk-entrar { display: none; } }
+.slide.alto { height: 220px; }
+.avatar-menu { display: inline-flex; align-items: center; gap: var(--lk-espaco-2); }
+h3 { margin: var(--lk-espaco-6) 0 var(--lk-espaco-3); font: var(--lk-peso-titulo) var(--lk-tamanho-md) var(--lk-fonte-titulo); }
+lk-passos, lk-paginacao, lk-abas, lk-lista, lk-cartao, lk-carrossel, lk-tabela { margin-bottom: var(--lk-espaco-6); }

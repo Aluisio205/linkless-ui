@@ -6,7 +6,14 @@
           @switch (estados()[i]) {
             @case ('feito') { <svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"></path></svg> }
             @case ('erro') { ! }
-            @default { {{ i + 1 }} }
+            @default {
+              @if (vazio()) {
+              } @else if (p.icone) {
+                <svg viewBox="0 0 24 24"><path [attr.d]="p.icone"></path></svg>
+              } @else {
+                {{ i + 1 }}
+              }
+            }
           }
         </span>
         <span class="textos">

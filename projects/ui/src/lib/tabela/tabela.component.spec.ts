@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { LkCelula } from './coluna';
+import { gruposDeColunas, LkCelula } from './coluna';
 import { LkTabela } from './tabela.component';
 
 @Component({
@@ -30,5 +30,25 @@ describe('LkTabela', () => {
     (f.nativeElement.querySelector('thead input') as HTMLInputElement).click();
     await f.whenStable();
     expect(f.componentInstance.marcadas).toHaveLength(2);
+  });
+});
+
+describe('gruposDeColunas', () => {
+  it('junta colunas seguidas do mesmo grupo', () => {
+    const g = gruposDeColunas([
+      { chave: 'nome', titulo: 'Nome' },
+      { chave: 'a', titulo: 'A', grupo: 'Notas' },
+      { chave: 'b', titulo: 'B', grupo: 'Notas' },
+      { chave: 'total', titulo: 'Total' }
+    ]);
+    expect(g).toEqual([
+      { coluna: { chave: 'nome', titulo: 'Nome' } },
+      { grupo: 'Notas', colunas: 2 },
+      { coluna: { chave: 'total', titulo: 'Total' } }
+    ]);
+  });
+
+  it('sem grupo nenhum devolve null', () => {
+    expect(gruposDeColunas([{ chave: 'a', titulo: 'A' }])).toBeNull();
   });
 });

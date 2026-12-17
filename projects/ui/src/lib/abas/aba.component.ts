@@ -1,4 +1,8 @@
-import { booleanAttribute, ChangeDetectionStrategy, Component, input, signal } from '@angular/core';
+import { booleanAttribute, ChangeDetectionStrategy, Component, contentChild, Directive, input, signal, TemplateRef } from '@angular/core';
+
+/** Ícone da aba: `<ng-template lkAbaIcone><svg>...</svg></ng-template>` dentro do `lk-aba`. */
+@Directive({ selector: 'ng-template[lkAbaIcone]' })
+export class LkAbaIcone {}
 
 /** Uma aba do `lk-abas`. O conteúdo só aparece quando ela está ativa. */
 @Component({
@@ -15,6 +19,7 @@ export class LkAba {
   readonly desabilitada = input(false, { transform: booleanAttribute });
   /** Valor da aba para `[(ativa)]` do grupo (padrão: a posição). */
   readonly valor = input<string | null>(null);
+  readonly icone = contentChild(LkAbaIcone, { read: TemplateRef });
   /** Controlados pelo `lk-abas`. */
   readonly ativa = signal(false);
   readonly idAba = signal('');

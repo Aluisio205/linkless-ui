@@ -6,7 +6,8 @@ import {
   LkCelula, LkColuna, LkData, LkDataHora, LkDica, LkDivisor, LkEntrar, LkEnvio, LkGrupoRadio, LkHora, LkInterruptor, LkItem, LkLinksDeAtalho,
   LkLista, LkMenu, LkMenuItem, LkMensagem, LkModal, LkNotificacao, LkNotificacaoItem, LkOpcao, LkPaginacao, LkPasso, LkPassos,
   LkRadio, LkRodape, LkRodapeColuna, LkSelecao, LkSobreposicao, LkTabela, LkTag, LkTrilha, LkTrilhaItem, LkUsuario,
-  hojeIso
+  LkAbaIcone, LkAcao, LkGrupoDaLista, LkGrupoDeCaixas, LkGrupoDeTags, LkMenuDeContexto, LkPeriodo, LkPeriodoDeDatas, LkPopover,
+  LkPopoverGatilho, LkTagDeEscolha, hojeIso
 } from '@linkless/ui';
 import { idiomaDoCatalogo } from './preferencias';
 
@@ -26,7 +27,8 @@ interface Bloco {
     LkBotao, LkBotaoMagico, LkCabecalho, LkCaixaDeSelecao, LkCampo, LkCarregamento, LkCarrossel, LkCarrosselSlide, LkCartao,
     LkCelula, LkData, LkDataHora, LkDica, LkDivisor, LkEntrar, LkEnvio, LkGrupoRadio, LkHora, LkInterruptor, LkItem, LkLinksDeAtalho, LkLista,
     LkMenu, LkMensagem, LkModal, LkNotificacao, LkPaginacao, LkPassos, LkRadio, LkRodape, LkSelecao, LkSobreposicao, LkTabela,
-    LkTag, LkTrilha
+    LkTag, LkTrilha, LkAbaIcone, LkGrupoDaLista, LkGrupoDeCaixas, LkGrupoDeTags, LkMenuDeContexto, LkPeriodoDeDatas, LkPopover,
+    LkPopoverGatilho
   ],
   templateUrl: './app.html',
   styleUrl: './app.scss',
@@ -63,6 +65,25 @@ export class App {
   readonly mensagemVisivel = signal(true);
   readonly tagsMaterias = signal(['Português', 'Direito', 'Matemática']);
   readonly selecionadas = signal<Bloco[]>([]);
+  readonly periodo = signal<LkPeriodo>({ de: '2027-03-01', ate: '2027-03-15' });
+  readonly categorias: LkTagDeEscolha[] = [
+    { valor: 'remedio', rotulo: 'Remédio' }, { valor: 'transporte', rotulo: 'Transporte' },
+    { valor: 'consulta', rotulo: 'Consulta' }, { valor: 'exame', rotulo: 'Exame', desabilitada: true }
+  ];
+  readonly categoriasMarcadas = signal<unknown>(['remedio']);
+  readonly categoria = signal<unknown>('consulta');
+  readonly acao = signal<string>('');
+  readonly acoesDaConta: LkAcao[] = [
+    { rotulo: 'Minha conta', valor: 'conta', icone: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 4-6 8-6s8 2 8 6' },
+    { rotulo: 'Minhas áreas', valor: 'areas', icone: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z' },
+    { rotulo: 'Sair', valor: 'sair', separar: true, icone: 'M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10' }
+  ];
+  readonly acoesDoConcurso: LkAcao[] = [
+    { rotulo: 'Editar', valor: 'editar' },
+    { rotulo: 'Compartilhar', valor: 'compartilhar' },
+    { rotulo: 'Arquivar', valor: 'arquivar', desabilitado: true },
+    { rotulo: 'Excluir', valor: 'excluir', perigo: true, separar: true }
+  ];
 
   readonly email = new FormControl('pessoa@', [Validators.required, Validators.email]);
   readonly emailErro = computed(() => (this.emailInvalido() ? 'erro' : 'sucesso'));
@@ -72,14 +93,14 @@ export class App {
     'Acordeão', 'Avatar', 'Trilha', 'Botão', 'Cartão', 'Carrossel', 'Caixa de seleção', 'Aviso de cookies', 'Data e hora',
     'Divisor', 'Rodapé', 'Cabeçalho', 'Campo', 'Item', 'Lista', 'Carregamento', 'Botão mágico', 'Menu', 'Mensagem', 'Modal',
     'Notificação', 'Paginação', 'Radio', 'Sobreposição', 'Seleção', 'Entrar', 'Links de atalho', 'Passos', 'Interruptor', 'Abas',
-    'Tabela', 'Tag', 'Área de texto', 'Dica', 'Envio', 'Assistente'
-  ];
+    'Tabela', 'Tag', 'Área de texto', 'Dica', 'Envio', 'Assistente', 'Período', 'Grupo de tags', 'Popover', 'Menu de contexto'
+  ].sort((a, b) => a.localeCompare(b, 'pt-BR'));
   readonly ancora = (nome: string) => nome.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().replace(/\s+/g, '-');
 
   readonly menu: LkMenuItem[] = [
     { rotulo: 'Começar', href: '#comecar' },
-    { rotulo: 'Fundamentos', filhos: [{ rotulo: 'Cores', href: '#cores' }, { rotulo: 'Tipografia', href: '#tipografia' }] },
-    { rotulo: 'Componentes', selo: 36, filhos: this.componentes.map((c) => ({ rotulo: c, href: '#' + this.ancora(c) })) }
+    { rotulo: 'Fundamentos', grupo: 'Guia', filhos: [{ rotulo: 'Cores', href: '#cores' }, { rotulo: 'Tipografia', href: '#tipografia' }] },
+    { rotulo: 'Componentes', grupo: 'Guia', selo: this.componentes.length, filhos: this.componentes.map((c) => ({ rotulo: c, href: '#' + this.ancora(c) })) }
   ];
   readonly trilha: LkTrilhaItem[] = [{ rotulo: 'Início', href: '#' }, { rotulo: 'Concursos', href: '#' }, { rotulo: 'CGU 2026', href: '#' }, { rotulo: 'Gabarito' }];
   readonly opcoes: LkOpcao[] = [
@@ -91,6 +112,19 @@ export class App {
     { valor: 'leg', rotulo: 'Legislação Específica: Lei Orgânica do Distrito Federal e Regimento Interno da Câmara Legislativa' }
   ];
   readonly passos: LkPasso[] = [{ rotulo: 'Dados' }, { rotulo: 'Matérias' }, { rotulo: 'Cronograma', descricao: '12 datas' }, { rotulo: 'Gabaritos' }];
+  readonly passosComIcone: LkPasso[] = [
+    { rotulo: 'Dados', icone: 'M5 4h14v16H5zM9 9h6M9 13h6' },
+    { rotulo: 'Matérias', icone: 'M4 5h16v14H4zM12 5v14' },
+    { rotulo: 'Cronograma', icone: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4' },
+    { rotulo: 'Gabaritos', icone: 'M5 12l4 4 10-10' }
+  ];
+  readonly colunasAgrupadas: LkColuna<Bloco>[] = [
+    { chave: 'bloco', titulo: 'Bloco' },
+    { chave: 'peso', titulo: 'Peso', alinhamento: 'direita', grupo: 'Regras do edital' },
+    { chave: 'minimo', titulo: 'Mínimo', alinhamento: 'direita', grupo: 'Regras do edital' },
+    { chave: 'pontos', titulo: 'Pontos', alinhamento: 'direita', grupo: 'Resultado' },
+    { chave: 'situacao', titulo: 'Situação', grupo: 'Resultado', valor: (l) => (l.pontos >= l.minimo ? 'Ok' : 'Abaixo') }
+  ];
   readonly colunas: LkColuna<Bloco>[] = [
     { chave: 'bloco', titulo: 'Bloco', ordenavel: true },
     { chave: 'peso', titulo: 'Peso', alinhamento: 'direita', esconderNoCelular: true },

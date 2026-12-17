@@ -2,6 +2,7 @@ import { booleanAttribute, ChangeDetectionStrategy, Component, computed, forward
 import { NG_VALUE_ACCESSOR } from '@angular/forms';
 import { LkControle, LkEstado } from '@linkless/ui/core';
 import { lkId } from '@linkless/ui/core';
+import { LkMensagem } from '@linkless/ui/mensagem';
 
 /**
  * Grupo de radios (DSGOV: Radio). O valor é o `valor` do `lk-radio` marcado.
@@ -9,6 +10,7 @@ import { lkId } from '@linkless/ui/core';
  */
 @Component({
   selector: 'lk-grupo-radio',
+  imports: [LkMensagem],
   templateUrl: './grupo-radio.component.html',
   styleUrl: './grupo-radio.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -17,6 +19,8 @@ import { lkId } from '@linkless/ui/core';
 })
 export class LkGrupoRadio extends LkControle<unknown> {
   readonly rotulo = input('');
+  readonly ajuda = input('');
+  readonly mensagem = input('');
   readonly horizontal = input(false, { transform: booleanAttribute });
   readonly estado = input<LkEstado>('normal');
   readonly nome = input(lkId('radio'));

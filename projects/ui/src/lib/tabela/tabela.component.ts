@@ -2,10 +2,11 @@ import { booleanAttribute, ChangeDetectionStrategy, Component, computed, content
 import { NgTemplateOutlet } from '@angular/common';
 import { LkCarregamento } from '@linkless/ui/carregamento';
 import { injetarTextos } from '@linkless/ui/core';
-import { LkCelula, LkColuna, LkOrdem, ordenarLinhas, proximaOrdem } from './coluna';
+import { gruposDeColunas, LkCelula, LkColuna, LkOrdem, ordenarLinhas, proximaOrdem } from './coluna';
 
 /**
  * Tabela (DSGOV: Table): colunas, ordenação ao clicar no título, seleção de linhas, carregando e "nada para mostrar".
+ * Colunas com `grupo` ganham uma linha a mais no cabeçalho (DSGOV: cabeçalho agrupado).
  * Ordena sozinha, a não ser com `ordenacaoExterna` (ex.: ordem feita na API): aí só emite `[(ordem)]`.
  */
 @Component({
@@ -31,6 +32,8 @@ export class LkTabela<T = Record<string, unknown>> {
   readonly celulas = contentChildren(LkCelula);
   protected readonly textos = injetarTextos();
 
+  protected readonly grupos = computed(() => gruposDeColunas(this.colunas()));
+  protected readonly colunasDosGrupos = computed(() => this.colunas().filter((c) => c.grupo));
   protected readonly visiveis = computed(() => (this.ordenacaoExterna() ? this.linhas() : ordenarLinhas(this.linhas(), this.colunas(), this.ordem())));
   protected readonly todas = computed(() => this.linhas().length > 0 && this.linhas().every((l) => this.selecionadas().includes(l)));
   protected readonly algumas = computed(() => this.selecionadas().length > 0 && !this.todas());

@@ -1,6 +1,6 @@
 <lk-links-de-atalho />
 
-<lk-cabecalho titulo="Linkless UI" subtitulo="Componentes Angular · baseado no DSGOV" menu [menuAberto]="menuAberto()" busca (abrirMenu)="menuAberto.set(!menuAberto())">
+<lk-cabecalho compactarAoRolar titulo="Linkless UI" subtitulo="Componentes Angular · baseado no DSGOV" menu [menuAberto]="menuAberto()" busca (abrirMenu)="menuAberto.set(!menuAberto())">
   <span lkCabecalhoMarca class="marca" aria-hidden="true"><i></i></span>
   <div lkCabecalhoAcoes class="preferencias">
     <button lkBotao variante="terciario" tamanho="pequeno" type="button" (click)="idioma.set(idioma() === 'en' ? 'pt-BR' : 'en')">{{ idioma() === 'en' ? 'PT' : 'EN' }}</button>
@@ -94,12 +94,19 @@
         <lk-campo rotulo="E-mail" tipo="email" obrigatorio [formControl]="email" [estado]="emailErro()" [mensagem]="emailErro() === 'erro' ? 'Digite um e-mail válido.' : 'Tudo certo.'" />
         <lk-campo rotulo="Senha" tipo="password" autocomplete="current-password" />
         <lk-campo rotulo="Desabilitado" desabilitado value="Não dá para mudar" />
+        <lk-campo rotulo="Destaque" destaque placeholder="Fundo cinza, sem borda" />
+        <lk-campo rotulo="Rótulo ao lado" rotuloAoLado placeholder="Cargo" />
       </div>
     </section>
 
     <section [id]="ancora('Área de texto')" class="secao">
       <h2>Área de texto <small>Textarea</small></h2>
       <lk-area-de-texto rotulo="Observações" placeholder="Ex.: levar documento com foto" [maximo]="200" [(value)]="obs" ajuda="Aparece no cronograma." />
+      <div class="pilha">
+        <lk-area-de-texto rotulo="Pequena" tamanho="pequeno" />
+        <lk-area-de-texto rotulo="Grande, com destaque" tamanho="grande" destaque />
+        <lk-area-de-texto rotulo="Rótulo ao lado" rotuloAoLado />
+      </div>
     </section>
 
     <section [id]="ancora('Seleção')" class="secao">
@@ -117,6 +124,9 @@
         <lk-hora rotulo="Horário" [passo]="5" [(value)]="hora" ajuda="Minutos de 5 em 5 nas setas." />
         <lk-data rotulo="Inscrição (até hoje)" [maximo]="hoje" [(value)]="inscricao" />
         <lk-data-hora rotulo="Nativo do navegador (lk-data-hora)" modo="data-hora" [(value)]="dataHora" />
+        <span [id]="ancora('Período')"></span>
+        <lk-periodo rotulo="Período (intervalo)" [(value)]="periodo" ajuda="Primeiro clique: início; segundo: fim." />
+        <p class="nota">Período: {{ periodo().de || '—' }} até {{ periodo().ate || '—' }}</p>
       </div>
     </section>
 
@@ -125,14 +135,29 @@
       <div class="pilha">
         <lk-caixa-de-selecao [(value)]="desconta">Cada errada anula uma certa</lk-caixa-de-selecao>
         <lk-caixa-de-selecao indeterminado>Algumas matérias (indeterminado)</lk-caixa-de-selecao>
+        <lk-grupo-de-caixas rotulo="Avisar por" ajuda="Escolha um ou mais." horizontal>
+          <lk-caixa-de-selecao [value]="true">E-mail</lk-caixa-de-selecao>
+          <lk-caixa-de-selecao>Push</lk-caixa-de-selecao>
+          <lk-caixa-de-selecao desabilitado>SMS (em breve)</lk-caixa-de-selecao>
+        </lk-grupo-de-caixas>
+        <lk-grupo-de-caixas rotulo="Termos" estado="erro" mensagem="Aceite os termos para continuar.">
+          <lk-caixa-de-selecao>Li e aceito os termos</lk-caixa-de-selecao>
+        </lk-grupo-de-caixas>
         <span [id]="ancora('Radio')"></span>
         <lk-grupo-radio rotulo="Alternativas" horizontal [(value)]="alternativas">
           <lk-radio [valor]="4">A a D</lk-radio>
           <lk-radio [valor]="5">A a E</lk-radio>
         </lk-grupo-radio>
+        <lk-grupo-radio rotulo="Tipo da prova" ajuda="Muda as letras das respostas." estado="aviso" mensagem="Mudar o tipo apaga as respostas que deixam de valer.">
+          <lk-radio valor="ce">Certo/errado</lk-radio>
+          <lk-radio valor="me">Múltipla escolha</lk-radio>
+        </lk-grupo-radio>
         <span [id]="ancora('Interruptor')"></span>
         <lk-interruptor [(value)]="lembretes">Lembretes por e-mail</lk-interruptor>
         <lk-interruptor tamanho="pequeno">Modo noturno no leitor</lk-interruptor>
+        <lk-interruptor tamanho="grande" icone>Grande, com ícone</lk-interruptor>
+        <lk-interruptor textoAntes textoLigado="Ligado" textoDesligado="Desligado">Texto antes, com estado</lk-interruptor>
+        <lk-interruptor textoEmCima>Texto em cima</lk-interruptor>
       </div>
     </section>
 
@@ -166,12 +191,38 @@
           <lk-tag removivel (remover)="removerTag(t)">{{ t }}</lk-tag>
         }
       </div>
+      <div class="linha">
+        <lk-tag tamanho="pequeno" variante="primaria">Pequena</lk-tag>
+        <lk-tag tamanho="grande" variante="primaria">Grande</lk-tag>
+        <lk-tag variante="primaria"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"></path></svg>Com ícone</lk-tag>
+        <lk-tag [contador]="7" variante="primaria" />
+        <lk-tag [contador]="150" variante="perigo" />
+        <lk-tag status variante="sucesso" rotulo="Online" />
+        <lk-tag status variante="perigo" rotulo="Fora do ar" />
+      </div>
+      <div class="pilha" [id]="ancora('Grupo de tags')">
+        <lk-grupo-de-tags rotulo="Filtrar por categoria (várias)" multiplo [opcoes]="categorias" [(value)]="categoriasMarcadas" />
+        <lk-grupo-de-tags rotulo="Uma só" tamanho="pequeno" [opcoes]="categorias" [(value)]="categoria" />
+      </div>
       <div class="linha" [id]="ancora('Avatar')">
         <lk-avatar nome="Ana Lúcia Souza" tamanho="pequeno" />
         <lk-avatar nome="Dr Focus" />
         <lk-avatar tamanho="grande" />
         <span [id]="ancora('Dica')"></span>
         <button lkBotao variante="secundario" tamanho="pequeno" type="button" lkDica="Questões de 1 a 50">Passe o mouse ou o Tab</button>
+        <button lkBotao variante="terciario" tamanho="pequeno" type="button" lkDica="Salvo agora há pouco" lkDicaTipo="sucesso" lkDicaPosicao="baixo">Dica de sucesso</button>
+        <button lkBotao variante="terciario" tamanho="pequeno" type="button" lkDica="Some em 2 segundos" lkDicaTipo="info" [lkDicaTempo]="2000">Dica com tempo</button>
+      </div>
+      <div class="linha">
+        <lk-menu-de-contexto rotulo="Conta de Ana Souza" [acoes]="acoesDaConta" (escolher)="acao.set($event)">
+          <span lkMenuGatilho class="avatar-menu"><lk-avatar nome="Ana Souza" tamanho="pequeno" /> Olá, <strong>Ana</strong> <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"></path></svg></span>
+        </lk-menu-de-contexto>
+        <span [id]="ancora('Popover')"></span>
+        <button lkBotao variante="secundario" tamanho="pequeno" type="button" [lkPopover]="pop">Abrir popover</button>
+        <lk-popover #pop titulo="Peso da matéria" tipo="info">
+          Vale só nesta prova. Sem peso, a matéria conta 1.
+          <div lkPopoverRodape><button lkBotao variante="primario" tamanho="pequeno" type="button" (click)="pop.fechar()">Entendi</button></div>
+        </lk-popover>
       </div>
     </section>
 
@@ -180,7 +231,10 @@
       <p>Antes</p>
       <lk-divisor />
       <lk-divisor texto="ou" />
-      <div class="linha">Esquerda <lk-divisor orientacao="vertical" /> Direita</div>
+      <lk-divisor estilo="tracejado" texto="tracejado" />
+      <lk-divisor estilo="pontilhado" [espessura]="2" />
+      <lk-divisor [espessura]="4" />
+      <div class="linha">Esquerda <lk-divisor orientacao="vertical" /> Meio <lk-divisor orientacao="vertical" estilo="tracejado" [espessura]="2" /> Direita</div>
     </section>
 
     <section [id]="ancora('Abas')" class="secao larga">
@@ -190,6 +244,14 @@
         <lk-aba rotulo="Cronograma" valor="cronograma">Datas do edital.</lk-aba>
         <lk-aba rotulo="Gabarito" valor="gabarito">Provas e respostas.</lk-aba>
         <lk-aba rotulo="Anexos" valor="anexos" desabilitada>Em breve.</lk-aba>
+      </lk-abas>
+      <lk-abas rotulo="Com ícones em cima" iconesEmCima densidade="baixa">
+        <lk-aba rotulo="Estudos"><ng-template lkAbaIcone><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM12 5v14"></path></svg></ng-template>Ícone acima do texto, abas de 64 px.</lk-aba>
+        <lk-aba rotulo="Agenda"><ng-template lkAbaIcone><svg viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"></path></svg></ng-template>Datas.</lk-aba>
+      </lk-abas>
+      <lk-abas rotulo="Densidade alta" densidade="alta">
+        <lk-aba rotulo="Hoje"><ng-template lkAbaIcone><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"></circle><path d="M12 8v4l3 2"></path></svg></ng-template>Abas de 40 px, ícone ao lado.</lk-aba>
+        <lk-aba rotulo="Semana">Sete dias.</lk-aba>
       </lk-abas>
     </section>
 
@@ -201,12 +263,16 @@
         </ng-template>
       </lk-tabela>
       <p class="nota">{{ selecionadas().length }} selecionada(s). Clique em "Bloco" ou "Pontos" para ordenar.</p>
+      <lk-tabela titulo="Cabeçalho agrupado" densidade="compacta" [colunas]="colunasAgrupadas" [linhas]="linhas" />
     </section>
 
     <section [id]="ancora('Paginação')" class="secao larga">
       <h2>Paginação <small>Pagination</small></h2>
       <lk-paginacao [total]="187" [(pagina)]="pagina" [(porPagina)]="porPagina" [opcoesPorPagina]="[10, 20, 50]" />
       <lk-paginacao [total]="187" [(pagina)]="pagina" [porPagina]="porPagina()" compacta />
+      <lk-paginacao [total]="187" [(pagina)]="pagina" [porPagina]="porPagina()" contextual />
+      <lk-paginacao [total]="187" [(pagina)]="pagina" [porPagina]="porPagina()" tamanho="pequeno" />
+      <lk-paginacao [total]="187" [(pagina)]="pagina" [porPagina]="porPagina()" tamanho="grande" />
     </section>
 
     <section [id]="ancora('Lista')" class="secao">
@@ -223,6 +289,15 @@
         <lk-item titulo="Resumo.pdf" descricao="Enviando…" desabilitado>
           <lk-carregamento lkItemInicio />
         </lk-item>
+      </lk-lista>
+      <lk-lista titulo="Com grupos, densidade alta" densidade="alta">
+        <lk-grupo-da-lista titulo="Básicos" expansivel>
+          <lk-item titulo="Língua Portuguesa" descricao="12 tópicos" />
+          <lk-item titulo="Raciocínio lógico" descricao="6 tópicos" />
+        </lk-grupo-da-lista>
+        <lk-grupo-da-lista titulo="Específicos" expansivel [aberto]="false">
+          <lk-item titulo="Auditoria Governamental" />
+        </lk-grupo-da-lista>
       </lk-lista>
     </section>
 
@@ -246,6 +321,16 @@
           <button lkBotao variante="primario" tamanho="pequeno" type="button">Abrir</button>
         </div>
       </lk-cartao>
+      <lk-cartao expansivel>
+        <span lkCartaoCabecalho>Expansível</span>
+        Resumo do edital: 12 matérias, prova em 15/03.
+        <div lkCartaoMais>Inscrições até 10/02, taxa de R$ 150, local definido no cartão de confirmação.</div>
+      </lk-cartao>
+      <lk-cartao alturaMaxima="96px">
+        <span lkCartaoCabecalho>Com rolagem</span>
+        Interpretação de texto. Ortografia oficial. Acentuação gráfica. Emprego das classes de palavras. Sintaxe da oração e do período.
+        Pontuação. Concordância nominal e verbal. Regência nominal e verbal. Colocação pronominal. Crase. Redação oficial.
+      </lk-cartao>
     </section>
 
     <section [id]="ancora('Carrossel')" class="secao">
@@ -255,11 +340,22 @@
         <lk-carrossel-slide><div class="slide s2">Leitor de PDF com caneta</div></lk-carrossel-slide>
         <lk-carrossel-slide><div class="slide s3">Dr. Focus conta seu tempo</div></lk-carrossel-slide>
       </lk-carrossel>
+      <lk-carrossel rotulo="Circular, com texto" circular>
+        <lk-carrossel-slide titulo="Gabarito" texto="Blocos, pesos e nota mínima de cada parte da prova."><div class="slide s1 alto"></div></lk-carrossel-slide>
+        <lk-carrossel-slide titulo="Leitor de PDF" texto="Marca-texto, caneta e notas."><div class="slide s2 alto"></div></lk-carrossel-slide>
+        <lk-carrossel-slide titulo="Dr. Focus" texto="Conta o tempo de estudo no leitor."><div class="slide s3 alto"></div></lk-carrossel-slide>
+      </lk-carrossel>
     </section>
 
     <section [id]="ancora('Passos')" class="secao larga">
       <h2>Passos <small>Step</small></h2>
       <lk-passos [passos]="passos" [(atual)]="passo" navegavel />
+      <lk-passos [passos]="passosComIcone" [(atual)]="passo" navegavel />
+      <lk-passos [passos]="passos" [(atual)]="passo" vazio />
+      <div class="grade-2">
+        <lk-passos [passos]="passos" [(atual)]="passo" vertical />
+        <lk-passos [passos]="passos" [(atual)]="passo" vertical vazio />
+      </div>
       <div class="linha">
         <button lkBotao variante="terciario" tamanho="pequeno" type="button" (click)="passo.set(Math.max(0, passo() - 1))">Voltar</button>
         <button lkBotao variante="secundario" tamanho="pequeno" type="button" (click)="passo.set(Math.min(passos.length - 1, passo() + 1))">Avançar</button>
@@ -274,6 +370,12 @@
         </lk-assistente-passo>
         <lk-assistente-passo rotulo="Conferir">Prévia: 12 matérias, 30 datas e 2 provas.</lk-assistente-passo>
         <lk-assistente-passo rotulo="Pronto">Tudo certo para importar.</lk-assistente-passo>
+      </lk-assistente>
+      <h3>Vertical</h3>
+      <lk-assistente vertical textoConcluir="Salvar">
+        <lk-assistente-passo rotulo="Concurso" descricao="Órgão e cargo">Dados do concurso.</lk-assistente-passo>
+        <lk-assistente-passo rotulo="Matérias">Conteúdo programático.</lk-assistente-passo>
+        <lk-assistente-passo rotulo="Datas">Cronograma.</lk-assistente-passo>
       </lk-assistente>
     </section>
 
@@ -308,6 +410,11 @@
         <span [id]="ancora('Entrar')"></span>
         <lk-entrar [usuario]="null" (entrar)="usuario.set({ nome: 'Ana Souza', email: 'ana@exemplo.com' })" />
       </div>
+      <p class="nota">O topo desta página fica compacto (48 px) depois de rolar (<code>compactarAoRolar</code>). Abaixo, um <code>lk-cabecalho compacto</code> com o menu de contexto:</p>
+      <lk-cabecalho compacto [fixo]="false" titulo="Concursos" subtitulo="Some no compacto">
+        <lk-menu-de-contexto lkCabecalhoAcoes [acoes]="acoesDoConcurso" (escolher)="acao.set($event)" />
+      </lk-cabecalho>
+      <p class="nota" [id]="ancora('Menu de contexto')">Última ação escolhida: {{ acao() || '—' }}</p>
     </section>
 
     <section [id]="ancora('Trilha')" class="secao">

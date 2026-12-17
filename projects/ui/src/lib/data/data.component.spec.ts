@@ -50,7 +50,7 @@ describe('LkData', () => {
     await f.whenStable();
     const painel: HTMLElement = f.nativeElement.querySelector('[role=dialog]');
     expect(painel).not.toBeNull();
-    expect((painel.querySelector('.mes') as HTMLSelectElement).value).toBe('12');
+    expect(painel.querySelector('.mes .valor')!.textContent!.trim()).toBe('Dezembro');
     let focado = painel.querySelector('.dia[tabindex="0"]')!;
     expect(focado.getAttribute('aria-label')).toBe('16 de dezembro de 2030');
     tecla(focado, 'ArrowDown');

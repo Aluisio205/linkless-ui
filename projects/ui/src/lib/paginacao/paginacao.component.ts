@@ -5,7 +5,9 @@ import { paginasVisiveis, totalDePaginas } from './paginas';
 
 /**
  * Paginação (DSGOV: Pagination). `[(pagina)]` (começa em 1), `total` de itens e `[(porPagina)]`.
- * Com `opcoesPorPagina`, mostra o seletor de itens por página. `compacta` mostra só "‹ 3 de 9 ›" (celular).
+ * Com `opcoesPorPagina`, mostra o seletor de itens por página. Modelos: números com reticências (padrão),
+ * `contextual` ("Página [3] de 9", com o seletor da página, como no rodapé de tabela) e `compacta` ("‹ 3 / 9 ›", celular).
+ * `tamanho`: pequeno (24 px), médio (32 px) ou grande (40 px).
  */
 @Component({
   selector: 'lk-paginacao',
@@ -13,7 +15,7 @@ import { paginasVisiveis, totalDePaginas } from './paginas';
   styleUrl: './paginacao.component.scss',
   imports: [LkSelecao],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { '[class.compacta]': 'compacta()' }
+  host: { '[class]': 'tamanho()', '[class.compacta]': 'compacta()', '[class.contextual]': 'contextual()' }
 })
 export class LkPaginacao {
   readonly pagina = model(1);
@@ -21,6 +23,8 @@ export class LkPaginacao {
   readonly porPagina = model(10);
   readonly opcoesPorPagina = input<number[]>([]);
   readonly compacta = input(false, { transform: booleanAttribute });
+  readonly contextual = input(false, { transform: booleanAttribute });
+  readonly tamanho = input<'pequeno' | 'medio' | 'grande'>('medio');
   protected readonly textos = injetarTextos();
 
   readonly paginas = computed(() => totalDePaginas(this.total(), this.porPagina()));
@@ -33,6 +37,7 @@ export class LkPaginacao {
     if (destino !== this.pagina()) this.pagina.set(destino);
   }
 
+  protected readonly opcoesPaginas = computed<LkOpcao<number>[]>(() => Array.from({ length: this.paginas() }, (_, i) => ({ valor: i + 1, rotulo: String(i + 1) })));
   protected readonly opcoesSelecao = computed<LkOpcao<number>[]>(() => this.opcoesPorPagina().map((n) => ({ valor: n, rotulo: String(n) })));
 
   mudarPorPagina(valor: unknown): void {

@@ -8,7 +8,10 @@
   </div>
   <ng-content select="[lkMenuTopo]" />
   <ul>
-    @for (item of itens(); track item.rotulo) {
+    @for (item of itens(); track item.rotulo; let i = $index) {
+      @if (novoGrupo(i); as g) {
+        <li class="grupo" role="presentation">{{ g }}</li>
+      }
       <li>
         @if (item.filhos?.length) {
           <button type="button" class="link" [attr.aria-expanded]="expandido(item)" (click)="alternar(item)">

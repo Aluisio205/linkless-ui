@@ -1,0 +1,46 @@
+<div class="topo">
+  <button type="button" class="seta" [disabled]="!podeVoltar()" [attr.aria-label]="textos().mesAnterior" (click)="mudarMes(-1)">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"></path></svg>
+  </button>
+  <div class="mes-ano">
+    <lk-selecao class="mes" tamanho="pequeno" [opcoes]="opcoesMeses()" [value]="visivel().mes" [rotuloAcessivel]="textos().mes" (valueChange)="escolherMes(+$any($event))" />
+    <input class="ano" type="number" inputmode="numeric" min="1" max="9999" [attr.aria-label]="textos().ano" [value]="visivel().ano" (change)="escolherAno($event)">
+  </div>
+  <button type="button" class="seta" [disabled]="!podeAvancar()" [attr.aria-label]="textos().proximoMes" (click)="mudarMes(1)">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"></path></svg>
+  </button>
+</div>
+<table class="grade" role="grid" [attr.aria-label]="textos().meses[visivel().mes - 1] + ' ' + visivel().ano" (mouseleave)="previa.set(null)">
+  <thead>
+    <tr>
+      @for (curto of textos().diasDaSemanaCurtos; track $index) {
+        <th scope="col" [attr.abbr]="textos().diasDaSemana[$index]">{{ curto }}</th>
+      }
+    </tr>
+  </thead>
+  <tbody>
+    @for (semana of semanas(); track $index) {
+      <tr>
+        @for (d of semana; track d.iso) {
+          <td [class.meio]="noMeio(d.iso)" [class]="pontaDoIntervalo(d.iso) ?? ''">
+            <button
+              type="button"
+              class="dia"
+              [class.fora]="!d.doMes"
+              [class.hoje]="d.iso === hoje"
+              [class.escolhido]="marcado(d.iso)"
+              [attr.tabindex]="d.iso === foco() ? 0 : -1"
+              [attr.aria-selected]="marcado(d.iso) || noMeio(d.iso)"
+              [attr.aria-current]="d.iso === hoje ? 'date' : null"
+              [attr.aria-disabled]="!permitido(d.iso) || null"
+              [attr.aria-label]="extenso(d.iso)"
+              (click)="escolher(d)"
+              (mouseenter)="previa.set(d.iso)"
+              (keydown)="teclarDia($event, d)"
+            >{{ d.dia }}</button>
+          </td>
+        }
+      </tr>
+    }
+  </tbody>
+</table>

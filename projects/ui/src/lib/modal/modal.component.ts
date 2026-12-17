@@ -3,7 +3,8 @@ import { lkId } from '@linkless/ui/core';
 import { injetarTextos } from '@linkless/ui/core';
 
 /**
- * Modal (DSGOV: Modal). Usa o `<dialog>` nativo: prende o foco, fecha no Esc e devolve o foco a quem abriu.
+ * Modal (DSGOV: Modal). Usa o `<dialog>` nativo: prende o foco e devolve o foco a quem abriu.
+ * Só fecha pelo X, por um botão dela ou pelo pai: nem clique fora nem Esc fecham. `semFechar` esconde o X.
  * `[(aberta)]` abre e fecha; botões vão no elemento com `lkModalRodape`.
  */
 @Component({
@@ -37,11 +38,21 @@ export class LkModal {
   }
 
   aoFechar(): void {
-    if (this.aberta()) this.aberta.set(false);
+    // Só o X, um botão da modal ou o pai (pelo `aberta`) fecham. Se o navegador fechar sozinho
+    // (Esc repetido, botão voltar do Android), a modal volta a abrir.
+    const d = this.dialogo().nativeElement;
+    if (this.aberta()) {
+      d.showModal?.();
+      return;
+    }
     this.fechada.emit();
   }
 
   aoCancelar(evento: Event): void {
-    if (this.semFechar()) evento.preventDefault();
+    evento.preventDefault();
+  }
+
+  aoEsc(evento: Event): void {
+    evento.preventDefault();
   }
 }

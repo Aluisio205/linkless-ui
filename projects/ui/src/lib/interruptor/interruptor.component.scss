@@ -1,7 +1,8 @@
 :host { --largura: 52px; --altura: 30px; display: inline-flex; font: var(--lk-tamanho-md) var(--lk-fonte); color: var(--lk-texto); }
 :host(.pequeno) { --largura: 40px; --altura: 24px; }
+:host(.grande) { --largura: 64px; --altura: 36px; }
 label { display: inline-flex; align-items: center; gap: var(--lk-espaco-3); cursor: pointer; }
-:host(.antes) label { flex-direction: row-reverse; }
+:host(.antes) .texto { order: -1; }
 :host(.inativo) label { cursor: not-allowed; opacity: .5; }
 input {
   appearance: none;
@@ -31,3 +32,9 @@ input:checked { background: var(--lk-primaria); }
 input:checked::after { transform: translateX(calc(var(--largura) - var(--altura))); }
 input:focus-visible { outline: none; box-shadow: var(--lk-foco); }
 .texto:empty { display: none; }
+.trilho { position: relative; display: inline-flex; flex: none; }
+.icone { position: absolute; top: 4px; left: 4px; width: calc(var(--altura) - 8px); height: calc(var(--altura) - 8px); padding: 3px; box-sizing: border-box; fill: none; stroke: var(--lk-texto-2); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; transition: transform var(--lk-duracao); }
+.trilho:has(input:checked) .icone { stroke: var(--lk-primaria); transform: translateX(calc(var(--largura) - var(--altura))); }
+.estado { color: var(--lk-texto-2); }
+:host(.em-cima) label { flex-direction: column-reverse; align-items: flex-start; gap: var(--lk-espaco-2); }
+:host(.em-cima) .texto { font-weight: var(--lk-peso-forte); }

@@ -26,3 +26,9 @@ small { color: var(--lk-texto-3); }
   :host(:not(.vertical)) li.atual .textos { display: flex; position: absolute; top: 46px; width: max-content; max-width: 60vw; }
   :host(:not(.vertical)) { padding-bottom: 24px; }
 }
+
+/* Só bolinhas (DSGOV: step void): círculo de 16 px, a linha encosta na borda. */
+:host(.vazio) .numero { width: 16px; height: 16px; border-width: 2px; }
+:host(.vazio) .numero svg { display: none; }
+:host(.vazio) li + li::before { top: 7px; right: calc(50% + 8px); width: calc(100% - 16px); }
+:host(.vazio.vertical) li + li::before { top: auto; left: 7px; right: auto; width: 2px; }

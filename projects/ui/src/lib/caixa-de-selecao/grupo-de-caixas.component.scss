@@ -1,0 +1,7 @@
+:host { display: flex; flex-direction: column; gap: var(--lk-espaco-2); font: var(--lk-tamanho-md) var(--lk-fonte); color: var(--lk-texto); }
+fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.rotulo { padding: 0; margin-bottom: var(--lk-espaco-1); font-weight: var(--lk-peso-forte); }
+.ajuda { display: block; margin-bottom: var(--lk-espaco-2); color: var(--lk-texto-3); font-size: var(--lk-tamanho-sm); }
+.opcoes { display: flex; flex-direction: column; gap: var(--lk-espaco-2); margin-top: var(--lk-espaco-2); }
+:host(.horizontal) .opcoes { flex-direction: row; flex-wrap: wrap; gap: var(--lk-espaco-2) var(--lk-espaco-6); }
+:host(.erro) ::ng-deep lk-caixa-de-selecao input { border-color: var(--lk-perigo); }

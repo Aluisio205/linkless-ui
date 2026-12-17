@@ -1,0 +1,70 @@
+@if (rotulo()) {
+  <span class="rotulo" [id]="id() + '-rotulo'">{{ rotulo() }}@if (obrigatorio()) {<span class="obrigatorio" aria-hidden="true">*</span>}</span>
+}
+<div class="moldura" #moldura role="group" [attr.aria-labelledby]="rotulo() ? id() + '-rotulo' : null">
+  <input
+    #campoDe
+    class="nativo"
+    type="text"
+    inputmode="numeric"
+    autocomplete="off"
+    maxlength="10"
+    [id]="id()"
+    [value]="textoDe()"
+    [placeholder]="textos().exemploData"
+    [disabled]="inativo()"
+    [required]="obrigatorio()"
+    [attr.aria-label]="textos().de"
+    [attr.aria-invalid]="estado() === 'erro' || null"
+    [attr.aria-describedby]="ajuda() ? id() + '-ajuda' : null"
+    (input)="digitar('de', $event)"
+    (keydown)="teclarCampo($event)"
+  >
+  <span class="ate" aria-hidden="true">{{ textos().ate }}</span>
+  <input
+    class="nativo"
+    type="text"
+    inputmode="numeric"
+    autocomplete="off"
+    maxlength="10"
+    [value]="textoAte()"
+    [placeholder]="textos().exemploData"
+    [disabled]="inativo()"
+    [required]="obrigatorio()"
+    [attr.aria-label]="textos().ate"
+    [attr.aria-invalid]="estado() === 'erro' || null"
+    (input)="digitar('ate', $event)"
+    (keydown)="teclarCampo($event)"
+  >
+  <button
+    type="button"
+    class="acao"
+    [disabled]="inativo()"
+    [attr.aria-label]="textos().abrirCalendario"
+    [attr.aria-expanded]="aberta()"
+    [attr.aria-controls]="idPainel()"
+    (click)="alternar()"
+  >
+    <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>
+  </button>
+</div>
+@if (aberta()) {
+  <div #painel class="painel" popover="manual" role="dialog" [id]="idPainel()" [attr.aria-label]="rotulo() || textos().abrirCalendario" (keydown)="teclarPainel($event)">
+    <p class="dica" aria-live="polite">{{ escolhendoFim() ? textos().escolhaOFim : textos().escolhaOInicio }}</p>
+    <lk-calendario
+      [(foco)]="foco"
+      [inicio]="value().de || null"
+      [fim]="escolhendoFim() ? null : value().ate || null"
+      [minimo]="minimo()"
+      [maximo]="maximo()"
+      [focar]="focarAoAbrir()"
+      (dia)="escolher($event)"
+    />
+  </div>
+}
+@if (ajuda()) {
+  <span class="ajuda" [id]="id() + '-ajuda'">{{ ajuda() }}</span>
+}
+@if (mostraMensagem()) {
+  <lk-mensagem feedback [tipo]="estado() === 'erro' ? 'perigo' : $any(estado())">{{ mensagem() }}</lk-mensagem>
+}

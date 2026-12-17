@@ -1,4 +1,14 @@
 <label [for]="id()">
-  <input type="checkbox" role="switch" [id]="id()" [checked]="value()" [disabled]="inativo()" [attr.aria-checked]="value()" (change)="mudar($event)" (blur)="sair()">
+  <span class="trilho">
+    <input type="checkbox" role="switch" [id]="id()" [checked]="value()" [disabled]="inativo()" [attr.aria-checked]="value()" (change)="mudar($event)" (blur)="sair()">
+    @if (icone()) {
+      <svg class="icone" aria-hidden="true" viewBox="0 0 24 24">
+        @if (value()) { <path d="m6 12 4 4 8-9"></path> } @else { <path d="M8 8l8 8M16 8l-8 8"></path> }
+      </svg>
+    }
+  </span>
   <span class="texto"><ng-content /></span>
+  @if (textoLigado() || textoDesligado()) {
+    <span class="estado" aria-hidden="true">{{ value() ? textoLigado() : textoDesligado() }}</span>
+  }
 </label>

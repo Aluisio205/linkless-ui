@@ -10,6 +10,24 @@ export interface LkColuna<T = Record<string, unknown>> {
   valor?: (linha: T) => unknown;
   /** Some em telas estreitas. */
   esconderNoCelular?: boolean;
+  /** Título do grupo (DSGOV: cabeçalho agrupado): colunas seguidas com o mesmo grupo ficam sob uma célula só. */
+  grupo?: string;
+}
+
+/** Célula da primeira linha do cabeçalho agrupado: um grupo (com quantas colunas cobre) ou uma coluna sem grupo. */
+export type LkCelulaDoGrupo<T> = { grupo: string; colunas: number } | { coluna: LkColuna<T> };
+
+/** Junta as colunas seguidas do mesmo grupo. Sem nenhum grupo, devolve `null` (cabeçalho de uma linha). */
+export function gruposDeColunas<T>(colunas: LkColuna<T>[]): LkCelulaDoGrupo<T>[] | null {
+  if (!colunas.some((c) => c.grupo)) return null;
+  const celulas: LkCelulaDoGrupo<T>[] = [];
+  for (const c of colunas) {
+    const ultima = celulas.at(-1);
+    if (!c.grupo) celulas.push({ coluna: c });
+    else if (ultima && 'grupo' in ultima && ultima.grupo === c.grupo) ultima.colunas++;
+    else celulas.push({ grupo: c.grupo, colunas: 1 });
+  }
+  return celulas;
 }
 
 export type LkOrdem = { chave: string; direcao: 'asc' | 'desc' } | null;

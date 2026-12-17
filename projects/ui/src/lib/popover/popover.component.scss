@@ -1,0 +1,20 @@
+@use '../core/painel';
+
+.painel { --cor: var(--lk-primaria); width: 300px; padding: var(--lk-espaco-4); font-size: var(--lk-tamanho-md); line-height: 1.5; }
+.painel.info { --cor: var(--lk-info); }
+.painel.sucesso { --cor: var(--lk-sucesso); }
+.painel.aviso { --cor: var(--lk-aviso); }
+.painel.perigo { --cor: var(--lk-perigo); }
+.painel:focus-visible { outline: none; box-shadow: var(--lk-foco), var(--lk-sombra-forte); }
+::ng-deep [lkPopoverImagem] { display: block; width: calc(100% + 32px); max-width: none; margin: -16px -16px var(--lk-espaco-3); border-radius: var(--lk-raio-md) var(--lk-raio-md) 0 0; aspect-ratio: 16 / 9; object-fit: cover; }
+.topo { display: flex; align-items: flex-start; gap: var(--lk-espaco-2); }
+.icone { display: flex; color: var(--cor); }
+.icone svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.titulo { flex: 1; min-width: 0; padding-top: 1px; font-weight: var(--lk-peso-titulo); font-size: var(--lk-tamanho-base); }
+.fechar { display: grid; place-items: center; width: 28px; height: 28px; margin: -4px -8px 0 auto; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--lk-texto-2); cursor: pointer; flex: none; }
+.fechar:hover { background: var(--lk-superficie-2); }
+.fechar:focus-visible { outline: none; box-shadow: var(--lk-foco); }
+.fechar svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.corpo { margin-top: var(--lk-espaco-2); color: var(--lk-texto-2); }
+.rodape { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--lk-espaco-2); margin-top: var(--lk-espaco-3); }
+.rodape:not(:has(*)) { display: none; }

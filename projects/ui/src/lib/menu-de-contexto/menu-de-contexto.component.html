@@ -1,0 +1,19 @@
+<button #gatilho type="button" class="gatilho" [class.proprio]="proprio.children.length" aria-haspopup="menu" [attr.aria-expanded]="aberto()" [attr.aria-controls]="id()"
+  [attr.aria-label]="proprio.children.length ? (rotulo() || null) : (rotulo() || textos().maisAcoes)" (click)="alternar()" (keydown)="teclarGatilho($event)">
+  <span #proprio class="conteudo"><ng-content select="[lkMenuGatilho]" /></span>
+  @if (!proprio.children.length) {
+    <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.6"></circle><circle cx="12" cy="12" r="1.6"></circle><circle cx="12" cy="19" r="1.6"></circle></svg>
+  }
+</button>
+@if (aberto()) {
+  <ul #painel class="painel" popover="manual" role="menu" [id]="id()" (keydown)="teclar($event)">
+    @for (a of acoes(); track $index) {
+      <li role="none" [class.separar]="a.separar">
+        <button #item type="button" role="menuitem" tabindex="-1" [class.perigo]="a.perigo" [disabled]="a.desabilitado" (click)="escolha(a)">
+          @if (a.icone) { <svg aria-hidden="true" viewBox="0 0 24 24"><path [attr.d]="a.icone"></path></svg> }
+          <span>{{ a.rotulo }}</span>
+        </button>
+      </li>
+    }
+  </ul>
+}

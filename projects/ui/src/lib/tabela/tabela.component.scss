@@ -19,3 +19,7 @@ tr.marcada td { background: var(--lk-primaria-suave); }
 .vazia td { padding: var(--lk-espaco-8); color: var(--lk-texto-3); text-align: center; }
 .carregando { position: absolute; inset: 0; display: grid; place-items: center; background: color-mix(in srgb, var(--lk-superficie) 60%, transparent); }
 @media (max-width: 575px) { .celular-oculta { display: none; } }
+
+/* Cabeçalho agrupado (DSGOV): o grupo fica centralizado sobre as colunas, com linha embaixo. */
+th.grupo { text-align: center; border-bottom: 1px solid var(--lk-borda); }
+thead:has(.grupo) th + th, thead:has(.grupo) tr + tr th { border-left: 1px solid var(--lk-borda); }

@@ -3,6 +3,7 @@ import { lkId } from '@linkless/ui/core';
 import { LkDicaBalao } from './dica.component';
 
 export type LkDicaPosicao = 'cima' | 'baixo' | 'esquerda' | 'direita';
+export type LkDicaTipo = 'neutra' | 'info' | 'sucesso' | 'aviso' | 'perigo';
 
 /** Calcula onde o balão fica em volta do elemento, sem sair da tela. */
 export function posicionarDica(alvo: DOMRect, balao: { width: number; height: number }, posicao: LkDicaPosicao, tela: { width: number; height: number }, distancia = 8) {
@@ -21,6 +22,8 @@ export function posicionarDica(alvo: DOMRect, balao: { width: number; height: nu
 /**
  * Dica (DSGOV: Tooltip): `<button lkDica="Questões de 1 a 50">`. Aparece no mouse e no foco do teclado, some no Esc.
  * Para textos importantes, prefira deixá-los visíveis na tela: a dica não aparece no toque.
+ * `lkDicaTipo` colore o balão (info, sucesso, aviso, perigo); `lkDicaTempo` (ms) a esconde sozinha.
+ * Para conteúdo rico (título, ícone, imagem, botões), use o `lk-popover`.
  */
 @Directive({
   selector: '[lkDica]',
@@ -36,6 +39,9 @@ export function posicionarDica(alvo: DOMRect, balao: { width: number; height: nu
 export class LkDica implements OnDestroy {
   readonly lkDica = input('');
   readonly lkDicaPosicao = input<LkDicaPosicao>('cima');
+  readonly lkDicaTipo = input<LkDicaTipo>('neutra');
+  readonly lkDicaTempo = input<number | null>(null);
+  private relogio: ReturnType<typeof setTimeout> | null = null;
   private readonly elemento = inject(ElementRef<HTMLElement>);
   private readonly app = inject(ApplicationRef);
   private readonly injetor = inject(EnvironmentInjector);
@@ -48,6 +54,7 @@ export class LkDica implements OnDestroy {
     this.balao.setInput('texto', this.lkDica());
     this.balao.setInput('id', this.id);
     this.balao.setInput('posicao', this.lkDicaPosicao());
+    this.balao.setInput('tipo', this.lkDicaTipo());
     this.app.attachView(this.balao.hostView);
     const no = this.balao.location.nativeElement as HTMLElement;
     document.body.appendChild(no);
@@ -55,9 +62,13 @@ export class LkDica implements OnDestroy {
     const { top, left } = posicionarDica(this.elemento.nativeElement.getBoundingClientRect(), no.getBoundingClientRect(), this.lkDicaPosicao(), { width: innerWidth, height: innerHeight });
     no.style.top = `${top}px`;
     no.style.left = `${left}px`;
+    const tempo = this.lkDicaTempo();
+    if (tempo) this.relogio = setTimeout(() => this.esconder(), tempo);
   }
 
   esconder(): void {
+    if (this.relogio) clearTimeout(this.relogio);
+    this.relogio = null;
     if (!this.balao) return;
     this.app.detachView(this.balao.hostView);
     this.balao.destroy();

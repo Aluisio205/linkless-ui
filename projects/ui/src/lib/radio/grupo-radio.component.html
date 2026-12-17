@@ -2,5 +2,11 @@
   @if (rotulo()) {
     <span class="rotulo" aria-hidden="true">{{ rotulo() }}</span>
   }
+  @if (ajuda()) {
+    <span class="ajuda">{{ ajuda() }}</span>
+  }
   <div class="opcoes"><ng-content /></div>
 </div>
+@if (estado() !== 'normal' && mensagem()) {
+  <lk-mensagem feedback [tipo]="estado() === 'erro' ? 'perigo' : $any(estado())">{{ mensagem() }}</lk-mensagem>
+}

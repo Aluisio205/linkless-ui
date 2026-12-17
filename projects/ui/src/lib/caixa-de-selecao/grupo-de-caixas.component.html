@@ -1,0 +1,12 @@
+<fieldset [attr.aria-describedby]="ajuda() ? id() + '-ajuda' : null" [attr.aria-invalid]="estado() === 'erro' || null">
+  @if (rotulo()) {
+    <legend class="rotulo">{{ rotulo() }}</legend>
+  }
+  @if (ajuda()) {
+    <span class="ajuda" [id]="id() + '-ajuda'">{{ ajuda() }}</span>
+  }
+  <div class="opcoes"><ng-content /></div>
+</fieldset>
+@if (mostraMensagem()) {
+  <lk-mensagem feedback [tipo]="estado() === 'erro' ? 'perigo' : $any(estado())">{{ mensagem() }}</lk-mensagem>
+}

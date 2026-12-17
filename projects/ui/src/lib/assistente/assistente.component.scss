@@ -1,3 +1,11 @@
 :host { display: flex; flex-direction: column; gap: var(--lk-espaco-5); font: var(--lk-tamanho-base)/1.5 var(--lk-fonte); color: var(--lk-texto); }
+.corpo { display: flex; flex-direction: column; gap: var(--lk-espaco-5); min-width: 0; }
 .etapa { min-height: 120px; }
 .acoes { display: flex; justify-content: space-between; gap: var(--lk-espaco-3); padding-top: var(--lk-espaco-4); border-top: 1px solid var(--lk-borda); }
+
+:host(.vertical) { display: grid; grid-template-columns: minmax(180px, 240px) 1fr; align-items: start; }
+:host(.vertical) lk-passos { padding-right: var(--lk-espaco-5); border-right: 1px solid var(--lk-borda); }
+@media (max-width: 640px) {
+  :host(.vertical) { display: flex; }
+  :host(.vertical) lk-passos { padding-right: 0; border-right: 0; }
+}
