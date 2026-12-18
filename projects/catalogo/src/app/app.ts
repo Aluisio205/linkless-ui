@@ -98,7 +98,7 @@ export class App {
   readonly ancora = (nome: string) => nome.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().replace(/\s+/g, '-');
 
   readonly menu: LkMenuItem[] = [
-    { rotulo: 'Começar', href: '#comecar' },
+    { rotulo: 'Começar', href: '#comecar', icone: 'M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5h-5v5H5a1 1 0 0 1-1-1Z' },
     { rotulo: 'Fundamentos', grupo: 'Guia', filhos: [{ rotulo: 'Cores', href: '#cores' }, { rotulo: 'Tipografia', href: '#tipografia' }] },
     { rotulo: 'Componentes', grupo: 'Guia', selo: this.componentes.length, filhos: this.componentes.map((c) => ({ rotulo: c, href: '#' + this.ancora(c) })) }
   ];

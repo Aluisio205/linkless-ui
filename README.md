@@ -87,7 +87,7 @@ Para criar a sua marca, basta redefinir as variáveis `--lk-primaria`, `--lk-des
 | List | `lk-lista` (`densidade`), `lk-grupo-da-lista` |
 | Loading | `lk-carregamento` |
 | Magic button | `button[lkBotaoMagico]` |
-| Menu | `lk-menu` (itens com `grupo`), `lk-menu-de-contexto` (ações, ⋮) |
+| Menu | `lk-menu` (itens com `grupo`, `icone` e `exato`; `fixo` ao lado do conteúdo, abaixo do cabeçalho com `--lk-menu-topo`), `lk-menu-de-contexto` (ações, ⋮) |
 | Message | `lk-mensagem` |
 | Modal | `lk-modal` |
 | Notification | `lk-notificacao` |
