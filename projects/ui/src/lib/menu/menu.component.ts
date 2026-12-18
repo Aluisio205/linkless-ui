@@ -13,11 +13,17 @@ export interface LkMenuItem {
   filhos?: LkMenuItem[];
   /** Título da seção: aparece acima do primeiro item de cada grupo (DSGOV: menu com grupos). */
   grupo?: string;
+  /** Só marca como atual na rota exata (ex.: o "Início" em `/`, que senão ficaria marcado em todas as páginas). */
+  exato?: boolean;
+  /** Ícone à esquerda: o `d` de um `<path>` 24×24 com traço. */
+  icone?: string;
 }
 
 /**
  * Menu (DSGOV: Menu): gaveta lateral com os itens (até dois níveis), por cima da tela e com a sobreposição.
- * `[(aberto)]` abre e fecha; Esc e clique fora fecham. `fixo` deixa sempre aberto ao lado do conteúdo em telas largas.
+ * `[(aberto)]` abre e fecha; Esc e clique fora fecham. `fixo` deixa sempre aberto ao lado do conteúdo em telas largas
+ * (a partir de 992 px). Com um cabeçalho fixo em cima, `--lk-menu-topo` (altura dele) faz o menu fixo começar abaixo;
+ * `--lk-menu-largura` muda a largura.
  */
 @Component({
   selector: 'lk-menu',
@@ -25,7 +31,7 @@ export interface LkMenuItem {
   templateUrl: './menu.component.html',
   styleUrl: './menu.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { '[class.aberto]': 'aberto()', '[class.fixo]': 'fixo()', '(document:keydown.escape)': 'fechar()' }
+  host: { '[class.aberto]': 'aberto()', '[class.fixo]': 'fixo()', '[class.sem-titulo]': '!titulo()', '(document:keydown.escape)': 'fechar()' }
 })
 export class LkMenu {
   readonly itens = input<LkMenuItem[]>([]);

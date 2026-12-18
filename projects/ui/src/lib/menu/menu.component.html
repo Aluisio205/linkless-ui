@@ -38,14 +38,21 @@
 
 <ng-template #link let-item>
   @if (item.rota) {
-    <a class="link" [routerLink]="item.rota" routerLinkActive="ativo" ariaCurrentWhenActive="page" (click)="navegou()">
-      <span>{{ item.rotulo }}</span>
+    <a class="link" [routerLink]="item.rota" routerLinkActive="ativo" [routerLinkActiveOptions]="{ exact: !!item.exato }" ariaCurrentWhenActive="page" (click)="navegou()">
+      <ng-container *ngTemplateOutlet="rotulo; context: { $implicit: item }" />
       @if (item.selo !== undefined) { <span class="selo">{{ item.selo }}</span> }
     </a>
   } @else {
     <a class="link" [href]="item.href" (click)="navegou()">
-      <span>{{ item.rotulo }}</span>
+      <ng-container *ngTemplateOutlet="rotulo; context: { $implicit: item }" />
       @if (item.selo !== undefined) { <span class="selo">{{ item.selo }}</span> }
     </a>
   }
+</ng-template>
+
+<ng-template #rotulo let-item>
+  <span class="texto">
+    @if (item.icone) { <svg class="icone" aria-hidden="true" viewBox="0 0 24 24"><path [attr.d]="item.icone"></path></svg> }
+    {{ item.rotulo }}
+  </span>
 </ng-template>
