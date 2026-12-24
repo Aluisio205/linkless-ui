@@ -21,6 +21,7 @@ Sempre que surgir uma regra, definição ou planejamento novo nas conversas, atu
 - Todo `input` booleano usa `{ transform: booleanAttribute }` (para funcionar como atributo solto).
 - Campo de formulário estende `LkControle<T>` (`core/controle.ts`) e registra `NG_VALUE_ACCESSOR`.
 - Nenhum texto fixo na interface: entra em `LkTextos` (`core/textos.ts`) em português e inglês.
+- **Nada de `::ng-deep`** (regra do dono; o CI recusa). O que a pessoa projeta dentro de um componente (ícone, botão, item, imagem) é estilizado no CSS global `projects/ui/styles/linkless-ui.css`, no bloco "Conteúdo projetado", sempre com o seletor do componente na frente (`lk-modal footer > *`, `[lkBotao] svg`). Por isso o `linkless-ui.css` é obrigatório em quem usa a lib.
 - Cores, espaços e raios só pelos tokens `--lk-*` de `projects/ui/styles/linkless-ui.css`. Token novo entra nas quatro variações (Petróleo claro/escuro e reserva claro/escuro).
 - Acessibilidade: papéis ARIA, teclado (setas, Home/End, Esc) e foco visível como no DSGOV. Nada de identidade visual do gov.br.
 - **Forma e tamanho seguem o DSGOV** (comparado em 16/12/2026 com o `@govbr-ds/core` 3.7): caixa de seleção e radio de 24 px, interruptor 52×30 (pequeno 40×24), abas de 56 px, células da tabela 16/24 px, páginas de 32 px redondas, passos de 40 px, tag de 24 px, mensagem sem faixa lateral e envio em barra de 40 px. Ficam da marca: cores, raios (`--lk-raio-*`), fonte e a escala de texto (base 15 px; o DSGOV usa 16,8 px).

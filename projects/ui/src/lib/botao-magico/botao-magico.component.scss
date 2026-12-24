@@ -23,4 +23,3 @@
 :host(:disabled) { opacity: .5; cursor: not-allowed; transform: none; }
 :host(.flutuante) { position: fixed; right: calc(var(--lk-espaco-6) + env(safe-area-inset-right, 0px)); bottom: calc(var(--lk-espaco-6) + env(safe-area-inset-bottom, 0px)); z-index: var(--lk-z-cabecalho); }
 .conteudo { display: inline-flex; align-items: center; gap: var(--lk-espaco-2); }
-.conteudo ::ng-deep svg { width: 24px; height: 24px; }

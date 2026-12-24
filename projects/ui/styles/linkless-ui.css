@@ -83,6 +83,37 @@
 .lk-base { margin: 0; background: var(--lk-fundo); color: var(--lk-texto); font: var(--lk-peso-normal) var(--lk-tamanho-base)/1.5 var(--lk-fonte); -webkit-font-smoothing: antialiased; }
 .lk-visualmente-oculto { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
+/* ---- Conteúdo projetado nos componentes ----
+   O que a pessoa põe dentro de um componente (ícone, botão, item, imagem) não recebe o CSS encapsulado dele, e a
+   lib não fura o encapsulamento. Essas regras ficam aqui, sempre com o seletor do componente na frente. */
+[lkBotao] svg { width: 1.25em; height: 1.25em; flex: none; }
+[lkBotaoMagico] .conteudo svg { width: 24px; height: 24px; }
+lk-tag > svg { width: 14px; height: 14px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+lk-abas .icone svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+:is(lk-campo, lk-area-de-texto, lk-selecao, lk-data, lk-hora, lk-data-hora, lk-periodo) :is([lkPrefixo], [lkSufixo]) { display: inline-flex; align-items: center; color: var(--lk-texto-2); }
+lk-grupo-de-caixas.erro lk-caixa-de-selecao input { border-color: var(--lk-perigo); }
+lk-item [lkItemFim] { margin-left: auto; flex: none; }
+lk-lista.dividida:not(.horizontal) > .itens > lk-item + lk-item,
+lk-lista.dividida:not(.horizontal) > .itens > lk-grupo-da-lista + lk-grupo-da-lista { border-top: 1px solid var(--lk-borda); }
+lk-lista.horizontal.dividida > .itens > lk-item + lk-item { border-left: 1px solid var(--lk-borda); }
+lk-lista.alta lk-item { min-height: 40px; padding-block: var(--lk-espaco-2); }
+lk-lista.media lk-item { min-height: 48px; padding-block: var(--lk-espaco-3); }
+lk-lista.baixa lk-item { min-height: 64px; padding-block: var(--lk-espaco-4); }
+lk-grupo-da-lista .itens > lk-item { padding-left: var(--lk-espaco-8); }
+lk-acordeao > lk-acordeao-item + lk-acordeao-item { border-top: 1px solid var(--lk-borda); }
+lk-cartao [lkCartaoCapa] { display: block; width: 100%; aspect-ratio: 16 / 7; object-fit: cover; }
+lk-popover [lkPopoverImagem] { display: block; width: calc(100% + 32px); max-width: none; margin: -16px -16px var(--lk-espaco-3); border-radius: var(--lk-raio-md) var(--lk-raio-md) 0 0; aspect-ratio: 16 / 9; object-fit: cover; }
+lk-entrar .itens > :is(a, button) { display: block; padding: 10px 12px; border: 0; border-radius: var(--lk-raio-md); background: none; color: var(--lk-texto); font: inherit; text-align: left; text-decoration: none; cursor: pointer; }
+lk-entrar .itens > :is(a, button):hover { background: var(--lk-superficie-2); }
+
+/* No celular os botões do rodapé da modal e do aviso de cookies dividem a linha. O `lkModalRodape` pode estar em
+   cada botão ou num elemento que os envolve: nesse caso, os botões de dentro é que dividem a linha. */
+@media (max-width: 575px) {
+  lk-modal footer > *, lk-aviso-de-cookies .acoes > * { flex: 1; }
+  lk-modal footer > [lkModalRodape]:not(button, a) { display: flex; flex-wrap: wrap; gap: var(--lk-espaco-2); }
+  lk-modal footer > [lkModalRodape]:not(button, a) > * { flex: 1; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   :root { --lk-duracao: 0s; }
 }

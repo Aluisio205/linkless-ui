@@ -30,7 +30,6 @@
 .acao:hover { background: var(--lk-superficie-2); }
 .acao:focus-visible { outline: none; box-shadow: var(--lk-foco); }
 svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
-::ng-deep [lkPrefixo], ::ng-deep [lkSufixo] { display: inline-flex; align-items: center; color: var(--lk-texto-2); }
 // Destaque (DSGOV: input "highlight"): fundo cinza, sem borda até receber o foco.
 :host(.destaque) .moldura { border-color: transparent; background: var(--lk-superficie-2); }
 :host(.destaque) .moldura:hover { border-color: var(--lk-borda); }

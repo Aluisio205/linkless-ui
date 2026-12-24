@@ -5,5 +5,5 @@
 .texto p { margin: 2px 0 0; color: var(--lk-texto-2); }
 a { color: var(--lk-primaria); font-weight: var(--lk-peso-forte); }
 .acoes { display: flex; gap: var(--lk-espaco-2); margin-left: auto; }
-@media (max-width: 575px) { .acoes { width: 100%; } .acoes ::ng-deep > * { flex: 1; } }
+@media (max-width: 575px) { .acoes { width: 100%; } }
 @keyframes lk-subir { from { opacity: 0; transform: translateY(16px); } }

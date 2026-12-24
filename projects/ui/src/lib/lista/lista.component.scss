@@ -2,9 +2,3 @@
 .titulo { margin: 0 0 var(--lk-espaco-2); padding: 0 var(--lk-espaco-4); font: var(--lk-peso-titulo) var(--lk-tamanho-sm) var(--lk-fonte); color: var(--lk-texto-3); text-transform: uppercase; letter-spacing: .05em; }
 .itens { display: flex; flex-direction: column; }
 :host(.horizontal) .itens { flex-direction: row; flex-wrap: wrap; }
-:host(.dividida:not(.horizontal)) .itens ::ng-deep > lk-item + lk-item { border-top: 1px solid var(--lk-borda); }
-:host(.alta) ::ng-deep lk-item { min-height: 40px; padding-block: var(--lk-espaco-2); }
-:host(.media) ::ng-deep lk-item { min-height: 48px; padding-block: var(--lk-espaco-3); }
-:host(.baixa) ::ng-deep lk-item { min-height: 64px; padding-block: var(--lk-espaco-4); }
-:host(.dividida:not(.horizontal)) .itens ::ng-deep > lk-grupo-da-lista + lk-grupo-da-lista { border-top: 1px solid var(--lk-borda); }
-:host(.horizontal.dividida) .itens ::ng-deep > lk-item + lk-item { border-left: 1px solid var(--lk-borda); }

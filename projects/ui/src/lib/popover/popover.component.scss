@@ -6,7 +6,6 @@
 .painel.aviso { --cor: var(--lk-aviso); }
 .painel.perigo { --cor: var(--lk-perigo); }
 .painel:focus-visible { outline: none; box-shadow: var(--lk-foco), var(--lk-sombra-forte); }
-::ng-deep [lkPopoverImagem] { display: block; width: calc(100% + 32px); max-width: none; margin: -16px -16px var(--lk-espaco-3); border-radius: var(--lk-raio-md) var(--lk-raio-md) 0 0; aspect-ratio: 16 / 9; object-fit: cover; }
 .topo { display: flex; align-items: flex-start; gap: var(--lk-espaco-2); }
 .icone { display: flex; color: var(--cor); }
 .icone svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }

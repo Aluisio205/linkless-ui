@@ -15,7 +15,6 @@
 :host(.interativo:hover) { border-color: var(--lk-primaria); box-shadow: var(--lk-sombra-forte); transform: translateY(-2px); }
 :host(.interativo:focus-within) { box-shadow: var(--lk-foco), var(--lk-sombra); }
 :host(.desabilitado) { opacity: .5; pointer-events: none; }
-::ng-deep [lkCartaoCapa] { display: block; width: 100%; aspect-ratio: 16 / 7; object-fit: cover; }
 .cabecalho { padding: var(--lk-espaco-4) var(--lk-espaco-4) 0; font: var(--lk-peso-titulo) var(--lk-tamanho-lg)/1.3 var(--lk-fonte-titulo); }
 .conteudo { flex: 1; padding: var(--lk-espaco-3) var(--lk-espaco-4) var(--lk-espaco-4); color: var(--lk-texto-2); }
 .rodape { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--lk-espaco-2); padding: var(--lk-espaco-3) var(--lk-espaco-4); border-top: 1px solid var(--lk-borda); }

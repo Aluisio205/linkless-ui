@@ -8,4 +8,3 @@
 .textos { display: flex; flex-direction: column; flex: 1; min-width: 0; }
 .titulo { font-weight: var(--lk-peso-forte); overflow: hidden; text-overflow: ellipsis; }
 .descricao { color: var(--lk-texto-3); font-size: var(--lk-tamanho-sm); }
-::ng-deep [lkItemFim] { margin-left: auto; flex: none; }
