@@ -24,7 +24,6 @@ h2 { flex: 1; margin: 0; font: var(--lk-peso-titulo) var(--lk-tamanho-lg)/1.3 va
 footer { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--lk-espaco-2); padding: var(--lk-espaco-3) var(--lk-espaco-5); border-top: 1px solid var(--lk-borda); }
 footer:not(:has(*)) { display: none; }
 @media (max-width: 575px) {
-  dialog { width: 100vw; max-width: 100vw; margin: auto 0 0; border-radius: var(--lk-raio-lg) var(--lk-raio-lg) 0 0; }
-  footer ::ng-deep > * { flex: 1; }
+  dialog, dialog.pequeno, dialog.grande { width: 100vw; max-width: 100vw; margin: auto 0 0; border-radius: var(--lk-raio-lg) var(--lk-raio-lg) 0 0; }
 }
 @keyframes lk-modal-entrar { from { opacity: 0; transform: translateY(12px) scale(.98); } }
